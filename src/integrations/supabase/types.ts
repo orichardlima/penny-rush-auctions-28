@@ -8096,6 +8096,13 @@ export type Database = {
           contract_id: string
         }[]
       }
+      partner_get_referral_level_counts: {
+        Args: never
+        Returns: {
+          level: number
+          people: number
+        }[]
+      }
       partner_get_withdrawal_balances: {
         Args: { _user_id?: string }
         Returns: Json

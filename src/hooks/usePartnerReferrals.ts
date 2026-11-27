@@ -165,6 +165,20 @@ export const usePartnerReferrals = () => {
     }
   }, [profile?.user_id, fetchReferralData]);
 
+  // Pessoas posicionadas na rede por nível (inclui contas Demo, que não geram bônus)
+  const [networkCounts, setNetworkCounts] = useState<Record<number, number> | null>(null);
+  useEffect(() => {
+    if (!profile?.user_id) return;
+    (supabase.rpc as any)('partner_get_referral_level_counts').then(({ data, error }: any) => {
+      if (error || !Array.isArray(data)) return;
+      const map: Record<number, number> = {};
+      data.forEach((r: { level: number; people: number }) => { map[r.level] = r.people; });
+      setNetworkCounts(map);
+    });
+  }, [profile?.user_id]);
+  const peopleAt = (lvl: number, fallback: number) =>
+    networkCounts ? Math.max(networkCounts[lvl] ?? 0, fallback) : fallback;
+
   // Estatísticas por nível — excluem bônus CANCELLED dos totais agregados
   // (o histórico continua exibindo a linha com o badge "Cancelado")
   const activeBonuses = bonuses.filter(b => b.status !== 'CANCELLED');
@@ -188,17 +202,17 @@ export const usePartnerReferrals = () => {
     // Estatísticas por nível (count = pessoas únicas, bonusCount = registros de bônus)
     byLevel: {
       level1: {
-        count: uniquePeople(level1Bonuses),
+        count: peopleAt(1, uniquePeople(level1Bonuses)),
         bonusCount: level1Bonuses.length,
         value: level1Bonuses.reduce((sum, b) => sum + b.bonus_value, 0),
       },
       level2: {
-        count: uniquePeople(level2Bonuses),
+        count: peopleAt(2, uniquePeople(level2Bonuses)),
         bonusCount: level2Bonuses.length,
         value: level2Bonuses.reduce((sum, b) => sum + b.bonus_value, 0),
       },
       level3: {
-        count: uniquePeople(level3Bonuses),
+        count: peopleAt(3, uniquePeople(level3Bonuses)),
         bonusCount: level3Bonuses.length,
         value: level3Bonuses.reduce((sum, b) => sum + b.bonus_value, 0),
       },
