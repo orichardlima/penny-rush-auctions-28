@@ -1009,6 +1009,32 @@ export function AdminAffiliateManagement() {
                       />
                     </div>
                   </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 border rounded-lg bg-muted/30">
+                    <div>
+                      <Label>Afiliado — Primeira Compra (%)</Label>
+                      <Input
+                        type="number"
+                        className="mt-1"
+                        value={getSettingValue("affiliate_basic_commission_rate", "40")}
+                        onChange={(e) => updateSetting("affiliate_basic_commission_rate", e.target.value)}
+                        step="0.5"
+                        min="0"
+                        max="100"
+                      />
+                    </div>
+                    <div>
+                      <Label>Afiliado — Recompras (%)</Label>
+                      <Input
+                        type="number"
+                        className="mt-1"
+                        value={getSettingValue("affiliate_basic_repurchase_rate", "10")}
+                        onChange={(e) => updateSetting("affiliate_basic_repurchase_rate", e.target.value)}
+                        step="0.5"
+                        min="0"
+                        max="100"
+                      />
+                    </div>
+                  </div>
                   <div className="flex items-center justify-between p-4 border rounded-lg">
                     <div>
                       <Label>Override do Manager sobre Influencers (%)</Label>

@@ -28,6 +28,7 @@ export function AffiliateOnboarding({ profile, seoHead, setLoading, fetchAffilia
 
   const isManager = eligibility?.eligible === true && eligibility.role === 'manager';
   const isInfluencer = eligibility?.eligible === true && eligibility.role === 'influencer';
+  const isBasic = eligibility?.eligible === true && eligibility.role === 'affiliate';
   const isBlocked = eligibility?.eligible === false;
 
   return (
@@ -45,7 +46,7 @@ export function AffiliateOnboarding({ profile, seoHead, setLoading, fetchAffilia
               Programa de Afiliados
             </h1>
             <p className="text-xl text-muted-foreground">
-              Programa exclusivo para Parceiros de Expansão e convidados de Gerentes de Afiliados.
+              Aberto a todos os cadastrados: divulgue seu link e ganhe comissões.
             </p>
           </div>
 
@@ -79,6 +80,20 @@ export function AffiliateOnboarding({ profile, seoHead, setLoading, fetchAffilia
                     <CardTitle>Você foi convidado por um Gerente!</CardTitle>
                     <CardDescription>
                       Está habilitado a ativar sua conta como <strong>Influencer</strong>.
+                    </CardDescription>
+                  </div>
+                </div>
+              </CardHeader>
+            </Card>
+          ) : isBasic ? (
+            <Card className="border-primary/40 bg-primary/5">
+              <CardHeader>
+                <div className="flex items-center gap-3">
+                  <CheckCircle className="h-8 w-8 text-primary" />
+                  <div>
+                    <CardTitle>Você pode ativar sua conta de Afiliado</CardTitle>
+                    <CardDescription>
+                      Ative sua conta, divulgue seu link e ganhe comissões pelas compras dos seus indicados.
                     </CardDescription>
                   </div>
                 </div>
@@ -153,7 +168,7 @@ export function AffiliateOnboarding({ profile, seoHead, setLoading, fetchAffilia
           <Card>
             <CardHeader>
               <CardTitle className="text-2xl">Como Funciona?</CardTitle>
-              <CardDescription>Dois caminhos exclusivos para entrar no programa</CardDescription>
+              <CardDescription>Três caminhos para entrar no programa</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="flex items-start gap-4">
@@ -180,11 +195,23 @@ export function AffiliateOnboarding({ profile, seoHead, setLoading, fetchAffilia
                   </p>
                 </div>
               </div>
+              <div className="flex items-start gap-4">
+                <div className="flex-shrink-0 w-10 h-10 bg-primary text-primary-foreground rounded-full flex items-center justify-center font-bold">
+                  <Users className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-lg mb-1">Usuário cadastrado → Afiliado</h3>
+                  <p className="text-muted-foreground">
+                    Qualquer pessoa cadastrada pode ativar sua conta de Afiliado, divulgar seu link e ganhar
+                    comissões pelas compras dos seus indicados.
+                  </p>
+                </div>
+              </div>
             </CardContent>
           </Card>
 
           {/* CTA Button */}
-          {(isManager || isInfluencer) && (
+          {(isManager || isInfluencer || isBasic) && (
             <div className="text-center">
               <Button 
                 size="lg" 
@@ -195,7 +222,7 @@ export function AffiliateOnboarding({ profile, seoHead, setLoading, fetchAffilia
                   
                   if (result.success) {
                     toast({
-                      title: isManager ? "🎉 Conta de Manager Ativada!" : "🎉 Conta de Influencer Ativada!",
+                      title: isManager ? "🎉 Conta de Manager Ativada!" : isInfluencer ? "🎉 Conta de Influencer Ativada!" : "🎉 Conta de Afiliado Ativada!",
                       description: `Seu código de afiliado é: ${result.code}`,
                     });
                     fetchAffiliateData();
@@ -210,7 +237,7 @@ export function AffiliateOnboarding({ profile, seoHead, setLoading, fetchAffilia
                 }}
               >
                 <Users className="mr-2 h-5 w-5" />
-                {isManager ? 'Ativar Conta de Manager' : 'Ativar Conta de Influencer'}
+                {isManager ? 'Ativar Conta de Manager' : isInfluencer ? 'Ativar Conta de Influencer' : 'Ativar Conta de Afiliado'}
               </Button>
               <p className="text-sm text-muted-foreground mt-4">
                 Sem custos. Ative agora e comece a ganhar!

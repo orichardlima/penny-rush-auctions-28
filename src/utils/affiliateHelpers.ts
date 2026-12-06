@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 export type AffiliateEligibility =
   | { eligible: true; role: 'manager'; managerAffiliateId: null }
   | { eligible: true; role: 'influencer'; managerAffiliateId: string; managerCode: string }
+  | { eligible: true; role: 'affiliate'; managerAffiliateId: null }
   | { eligible: false; reason: 'already_affiliate' | 'not_eligible' };
 
 /**
@@ -55,7 +56,8 @@ export const checkAffiliateEligibility = async (userId: string): Promise<Affilia
     }
   }
 
-  return { eligible: false, reason: 'not_eligible' };
+  // 4. Qualquer usuário cadastrado -> afiliado comum (taxa própria)
+  return { eligible: true, role: 'affiliate', managerAffiliateId: null };
 };
 
 /**
@@ -130,15 +132,13 @@ export const createAffiliateAccount = async (
     }
 
     // Buscar taxas conforme tipo
-    const isManager = eligibility.role === 'manager';
-    const commissionRate = await fetchNumberSetting(
-      isManager ? 'affiliate_manager_commission_rate' : 'affiliate_influencer_commission_rate',
-      isManager ? 50 : 10
-    );
-    const repurchaseRate = await fetchNumberSetting(
-      isManager ? 'affiliate_manager_repurchase_rate' : 'affiliate_influencer_repurchase_rate',
-      isManager ? 10 : 5
-    );
+    const rateKeys = eligibility.role === 'manager'
+      ? { c: 'affiliate_manager_commission_rate', cf: 50, r: 'affiliate_manager_repurchase_rate', rf: 10 }
+      : eligibility.role === 'influencer'
+        ? { c: 'affiliate_influencer_commission_rate', cf: 10, r: 'affiliate_influencer_repurchase_rate', rf: 5 }
+        : { c: 'affiliate_basic_commission_rate', cf: 40, r: 'affiliate_basic_repurchase_rate', rf: 10 };
+    const commissionRate = await fetchNumberSetting(rateKeys.c, rateKeys.cf);
+    const repurchaseRate = await fetchNumberSetting(rateKeys.r, rateKeys.rf);
 
     const insertPayload: any = {
       user_id: userId,
