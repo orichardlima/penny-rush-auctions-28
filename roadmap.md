@@ -86,7 +86,7 @@
 
 # Contas Demo sem investimento — 08/12
 - [ ] Selecionar os 68 contratos ativos sem PIX confirmado; Richard marca nos cartões quem entrou sem investimento.
-- [x] Cartões 1-5 respondidos: Adailton Mascarenhas, Operação Rio, Luiz Claudio Macedo dos Santos, Luis Paulo Mota de Oliveira, Victor Neiva, Alex de Oliveira Bispo da Cruz, João Batista Sena Nascimento, Ramon miranda dos santos, Tadeu Santos, Ariane Vaz, Jackson Tupinamba de Souza, Antônio Damasceno da Costa (12 marcados).
+- [x] Cartões 1-6 respondidos: Adailton Mascarenhas, Operação Rio, Luiz Claudio Macedo dos Santos, Luis Paulo Mota de Oliveira, Victor Neiva, Alex de Oliveira Bispo da Cruz, João Batista Sena Nascimento, Ramon miranda dos santos, Tadeu Santos, Ariane Vaz, Jackson Tupinamba de Souza, Antônio Damasceno da Costa, Maria Marta Silva Pacheco, Geane Teixeira de Souza, Priscila Sena (15 marcados).
 - [ ] Aguardar cartões 6, 7 e 8 e as duas rodadas seguintes (36 nomes restantes).
 - [ ] Converter os marcados em conta Demo, sem apagar registros, com auditoria da autorização.
 - [ ] Conferir que Demo não gera pontos, repasses, bônus de indicação nem de equipe, mas continua visível na rede.
