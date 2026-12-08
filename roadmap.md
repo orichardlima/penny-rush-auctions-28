@@ -85,7 +85,7 @@
 - [ ] Completar auditoria histórica e conciliação de métricas — depende de logs históricos externos e extratos; diferenças não provam fraude
 
 # Contas Demo sem investimento — 08/12
-- [ ] Selecionar os 68 contratos ativos sem PIX confirmado; Richard marca nos cartões quem entrou sem investimento.
+- [x] Selecionar os candidatos sem PIX confirmado; 40 parceiros marcados em 18 cartões, abrangendo 41 contratos ativos.
 - [x] Cartões 1-8 respondidos: Adailton Mascarenhas, Operação Rio, Luiz Claudio Macedo dos Santos, Luis Paulo Mota de Oliveira, Victor Neiva, Alex de Oliveira Bispo da Cruz, João Batista Sena Nascimento, Ramon miranda dos santos, Tadeu Santos, Ariane Vaz, Jackson Tupinamba de Souza, Antônio Damasceno da Costa, Maria Marta Silva Pacheco, Geane Teixeira de Souza, Priscila Sena, Reinaldo Pereira ds Silva, Javier Santos de Assis, Rodrigo Andrade tosta, Teste de saldo (19 marcados).
 - [x] Cartões 9-16 enviados: posições 33-64 da lista (32 nomes), de Teste de Saldo 2 a ABRAÃO SANTOS MACEDO.
 - [x] Cartão 9 respondido: Tadeu Araújo da Psnha (20 marcados).
@@ -98,8 +98,9 @@
 - [x] Cartões 17-18 enviados: DNGG MARKETING LTDA, Ruan augusto da Silva, Amanda Soares da Silva, Rubem pacheco dos Santos junior, Paulo Vitor Almeida de Araújo (5 nomes).
 - [x] Cartão 17 respondido: Amanda Soares da Silva (39 marcados).
 - [x] Cartão 18 respondido: Paulo Vitor Almeida de Araújo (40 marcados). Seleção concluída: 18/18 cartões.
-- [ ] Conversão: aplicar is_demo=true + registro em admin_audit_log só nos marcados; relatório por conta com valores históricos para decisão de estorno.
-- [ ] Aguardar cartões 6, 7 e 8 e as duas rodadas seguintes (36 nomes restantes).
-- [ ] Converter os marcados em conta Demo, sem apagar registros, com auditoria da autorização.
-- [ ] Conferir que Demo não gera pontos, repasses, bônus de indicação nem de equipe, mas continua visível na rede.
-- [ ] Enviar relatório dos valores já gerados por cada conta convertida, sem estorno automático.
+- [x] Conversão: 41 contratos dos 40 nomes marcados convertidos; 41 registros de auditoria com autorização de Richard e valores anteriores/posteriores.
+- [x] Richard autorizou em 08/12 converter os dois contratos Diamond da Maria Marta (13/05 e 18/08).
+- [x] Converter os marcados em conta Demo, sem apagar registros: consulta final confirmou 41 ativos Demo e nenhuma alteração nos demais campos dos contratos, exceto updated_at.
+- [x] Conferir exclusões Demo nas rotinas de repasses, origem dos bônus de indicação, pontos e fechamento de expansão; posição e todos os pontos históricos preservados, sem recálculo retroativo.
+- [x] Relatório por contrato com saldos, reservas, valores contabilizados no teto, repasses, bônus recebidos e gerados acima, saques e créditos manuais: Relatorio_Contas_Demo_08-12-2026.xlsx, sem estorno automático.
+- [x] Comparação integral antes/depois: repasses, bônus de indicação/binários/expansão, saques, créditos manuais, carteiras de rede, memberships, pontos de expansão/binários e demais contratos inalterados.
