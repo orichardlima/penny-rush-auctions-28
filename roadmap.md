@@ -97,6 +97,7 @@
 - [x] Cartão 16 respondido: Rosangela Santos de Jesus, Samara de Jesus Santos, Edjavan Leandro Cordeiro Reis, ABRAÃO SANTOS MACEDO (38 marcados).
 - [x] Cartões 17-18 enviados: DNGG MARKETING LTDA, Ruan augusto da Silva, Amanda Soares da Silva, Rubem pacheco dos Santos junior, Paulo Vitor Almeida de Araújo (5 nomes).
 - [x] Cartão 17 respondido: Amanda Soares da Silva (39 marcados).
+- [x] Cartão 18 respondido: Paulo Vitor Almeida de Araújo (40 marcados). Seleção concluída: 18/18 cartões.
 - [ ] Conversão: aplicar is_demo=true + registro em admin_audit_log só nos marcados; relatório por conta com valores históricos para decisão de estorno.
 - [ ] Aguardar cartões 6, 7 e 8 e as duas rodadas seguintes (36 nomes restantes).
 - [ ] Converter os marcados em conta Demo, sem apagar registros, com auditoria da autorização.
