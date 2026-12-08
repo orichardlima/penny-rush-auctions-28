@@ -45,6 +45,7 @@ import { PartnerCareerRankBadge } from './PartnerCareerRankBadge';
 import { usePartnerReferrals } from '@/hooks/usePartnerReferrals';
 import { useExpansionCareer } from '@/hooks/useExpansionCareer';
 import { FileText, GraduationCap, GitBranch, HelpCircle, Megaphone } from 'lucide-react';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
 import ExpansionProgramSection from './Expansion/ExpansionProgramSection';
 
@@ -619,15 +620,6 @@ const PartnerDashboard: React.FC<PartnerDashboardProps> = ({ preselectedPlanId }
 
   return (
     <div className="space-y-6">
-      {/* Demo notice - discreet single line */}
-      {isDemo && (
-        <p className="flex items-start gap-1.5 text-xs leading-snug text-muted-foreground">
-          <Info className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
-          <span>
-            Conta de posicionamento: sem repasses semanais e sem propagação de pontos. Bônus de indicação e pontos de equipe seguem normais.
-          </span>
-        </p>
-      )}
       {/* Financial Status Banner */}
       {contract.financial_status && contract.financial_status !== 'paid' && (
         <Alert className={cn(
@@ -714,7 +706,16 @@ const PartnerDashboard: React.FC<PartnerDashboardProps> = ({ preselectedPlanId }
                 <div className="flex items-center gap-2 mb-2 flex-wrap">
                   <PartnerBadge planName={contract.plan_name} size="md" />
                   {isDemo && (
-                    <Badge className="bg-amber-500/20 text-amber-700 border-amber-500/30 dark:text-amber-300">DEMO</Badge>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <button type="button" aria-label="Informações da conta" className="inline-flex items-center text-muted-foreground hover:text-foreground">
+                          <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-64 p-3 text-xs text-muted-foreground">
+                        Conta de posicionamento: sem repasses semanais. Bônus de indicação e pontos de equipe seguem normais.
+                      </PopoverContent>
+                    </Popover>
                   )}
                   {contract.bonus_bids_received > 0 && (
                     <Badge variant="outline" className="gap-1 text-yellow-600 border-yellow-500/30">
@@ -729,7 +730,6 @@ const PartnerDashboard: React.FC<PartnerDashboardProps> = ({ preselectedPlanId }
                   {contract.cotas > 1 && (
                     <p>Cotas: <span className="font-medium text-foreground">{contract.cotas}x {contract.plan_name}</span></p>
                   )}
-                  {isDemo && <p className="text-xs italic text-amber-600">Valores simulados</p>}
                 </div>
               </div>
             </div>
@@ -902,14 +902,6 @@ const PartnerDashboard: React.FC<PartnerDashboardProps> = ({ preselectedPlanId }
 
         {/* Tab de Repasses */}
         <TabsContent value="payouts" className="space-y-4">
-          {isDemo && (
-            <p className="flex items-start gap-1.5 text-xs leading-snug text-muted-foreground">
-              <Lock className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
-              <span>
-                Repasses não se aplicam a esta conta.
-              </span>
-            </p>
-          )}
           {/* Alert explicativo sobre Repasses */}
           <Alert className="bg-blue-50 border-blue-200 dark:bg-blue-950/50 dark:border-blue-800">
             <DollarSign className="h-4 w-4 text-blue-600" />
