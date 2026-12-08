@@ -88,6 +88,7 @@
 - [ ] Selecionar os 68 contratos ativos sem PIX confirmado; Richard marca nos cartões quem entrou sem investimento.
 - [x] Cartões 1-8 respondidos: Adailton Mascarenhas, Operação Rio, Luiz Claudio Macedo dos Santos, Luis Paulo Mota de Oliveira, Victor Neiva, Alex de Oliveira Bispo da Cruz, João Batista Sena Nascimento, Ramon miranda dos santos, Tadeu Santos, Ariane Vaz, Jackson Tupinamba de Souza, Antônio Damasceno da Costa, Maria Marta Silva Pacheco, Geane Teixeira de Souza, Priscila Sena, Reinaldo Pereira ds Silva, Javier Santos de Assis, Rodrigo Andrade tosta, Teste de saldo (19 marcados).
 - [x] Cartões 9-16 enviados: posições 33-64 da lista (32 nomes), de Teste de Saldo 2 a ABRAÃO SANTOS MACEDO.
+- [x] Cartão 9 respondido: Tadeu Araújo da Psnha (20 marcados).
 - [ ] Cartões 17-18 a enviar após as respostas: DNGG MARKETING LTDA, Ruan augusto da Silva, Amanda Soares da Silva, Rubem pacheco dos Santos junior, Paulo Vitor Almeida de Araújo (5 nomes).
 - [ ] Conversão: aplicar is_demo=true + registro em admin_audit_log só nos marcados; relatório por conta com valores históricos para decisão de estorno.
 - [ ] Aguardar cartões 6, 7 e 8 e as duas rodadas seguintes (36 nomes restantes).
