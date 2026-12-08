@@ -11,3 +11,4 @@
 - Any signed-up user may self-activate as affiliate role `affiliate` (no manager); its rates are forced server-side from `affiliate_basic_*` settings by `trg_affiliates_force_basic_rates`. Why: client-supplied rates must never be trusted.
 - Retroactive Demo corrections use a service-written reconciliation ledger for withdrawal-component debt and retain original records in the admin audit; point-only snapshot rebuilding preserves financial bonus values. Why: mixed withdrawals and historical point consumption must not erase actual payments or unrelated bonuses.
 - Admin investment totals use a pure contract calculator independently of contract counts and payout totals. Why: excluding non-investments must not hide network members or rewrite financial records.
+- Demo contracts show weekly repasses only via read-only `partner_get_display_payouts` (computed, never stored or withdrawable). Why: the partner screen looks normal while financial records stay untouched.

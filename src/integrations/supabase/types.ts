@@ -8352,6 +8352,23 @@ export type Database = {
           contract_id: string
         }[]
       }
+      partner_get_display_payouts: {
+        Args: { p_contract_id: string }
+        Returns: {
+          amount: number
+          calculated_amount: number
+          created_at: string
+          final_amount: number
+          id: string
+          paid_at: string
+          partner_contract_id: string
+          period_end: string
+          period_start: string
+          status: string
+          total_cap_applied: boolean
+          weekly_cap_applied: boolean
+        }[]
+      }
       partner_get_referral_level_counts: {
         Args: Record<PropertyKey, never>
         Returns: {

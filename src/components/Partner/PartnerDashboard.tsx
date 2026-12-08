@@ -1,3 +1,4 @@
+import { useQuery } from '@tanstack/react-query';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -67,7 +68,7 @@ const PartnerDashboard: React.FC<PartnerDashboardProps> = ({ preselectedPlanId }
   const { user, profile } = useAuth();
   const { 
     contract, 
-    payouts, 
+    payouts: rawPayouts, 
     plans, 
     loading, 
     submitting,
@@ -93,6 +94,25 @@ const PartnerDashboard: React.FC<PartnerDashboardProps> = ({ preselectedPlanId }
   // Current week revenue for animated bars
   const currentWeekRevenue = useCurrentWeekRevenue(contract);
   const { weekProgress } = useAdCenter(contract?.id);
+
+  // Contas de posicionamento: repasses apenas para exibição (não creditados, não sacáveis)
+  const isDisplayOnly = contract?.is_demo === true;
+  const { data: displayPayouts } = useQuery({
+    queryKey: ['partner-display-payouts', contract?.id],
+    enabled: !!contract?.id && isDisplayOnly,
+    queryFn: async () => {
+      const { data, error } = await (supabase.rpc as any)('partner_get_display_payouts', { p_contract_id: contract!.id });
+      if (error) throw error;
+      return (data || []) as any[];
+    },
+  });
+  const payouts = useMemo(
+    () => (isDisplayOnly ? ([...(displayPayouts || [])].reverse() as typeof rawPayouts) : rawPayouts),
+    [isDisplayOnly, displayPayouts, rawPayouts]
+  );
+  const displayReceived = isDisplayOnly
+    ? (displayPayouts || []).reduce((sum, p) => sum + Number(p.amount || 0), 0)
+    : contract?.total_received ?? 0;
 
   // Buscar pontos de carreira por plano
   const [planCareerPoints, setPlanCareerPoints] = useState<Record<string, number>>({});
@@ -613,7 +633,12 @@ const PartnerDashboard: React.FC<PartnerDashboardProps> = ({ preselectedPlanId }
     );
   }
 
-  const progress = getProgress();
+  const progress = isDisplayOnly && contract
+    ? {
+        percentage: Math.min((displayReceived / contract.total_cap) * 100, 100),
+        remaining: Math.max(contract.total_cap - displayReceived, 0),
+      }
+    : getProgress();
   const lastPayout = getLastPayout();
   const isDemo = contract?.is_demo === true;
 
@@ -705,18 +730,6 @@ const PartnerDashboard: React.FC<PartnerDashboardProps> = ({ preselectedPlanId }
                 <p className="text-sm text-muted-foreground mb-1">Plano Contratado</p>
                 <div className="flex items-center gap-2 mb-2 flex-wrap">
                   <PartnerBadge planName={contract.plan_name} size="md" />
-                  {isDemo && (
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <button type="button" aria-label="Informações da conta" className="inline-flex items-center text-muted-foreground hover:text-foreground">
-                          <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                        </button>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-64 p-3 text-xs text-muted-foreground">
-                        Conta de posicionamento: sem repasses semanais. Bônus de indicação e pontos de equipe seguem normais.
-                      </PopoverContent>
-                    </Popover>
-                  )}
                   {contract.bonus_bids_received > 0 && (
                     <Badge variant="outline" className="gap-1 text-yellow-600 border-yellow-500/30">
                       <Zap className="h-3 w-3" />
@@ -724,7 +737,7 @@ const PartnerDashboard: React.FC<PartnerDashboardProps> = ({ preselectedPlanId }
                     </Badge>
                   )}
                 </div>
-                <div className={cn("text-sm text-muted-foreground space-y-0.5", isDemo && "opacity-50")}>
+                <div className="text-sm text-muted-foreground space-y-0.5">
                   <p>Aporte: <span className="font-medium text-foreground">{formatPrice(contract.aporte_value)}</span></p>
                   <p>Teto: <span className="font-medium text-foreground">{formatPrice(contract.total_cap)}</span></p>
                   {contract.cotas > 1 && (
@@ -786,14 +799,7 @@ const PartnerDashboard: React.FC<PartnerDashboardProps> = ({ preselectedPlanId }
       </Card>
 
       {/* Cards de Estatísticas */}
-      <div className={cn("grid grid-cols-1 md:grid-cols-4 gap-4", isDemo && "opacity-50 pointer-events-none")}>
-        {isDemo && (
-          <div className="col-span-full text-center">
-            <Badge className="bg-amber-500/20 text-amber-700 border-amber-500/30 dark:text-amber-300">
-              Valores abaixo são simulados — conta Demo
-            </Badge>
-          </div>
-        )}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Valor Aportado</CardTitle>
@@ -811,9 +817,9 @@ const PartnerDashboard: React.FC<PartnerDashboardProps> = ({ preselectedPlanId }
             <TrendingUp className="h-4 w-4 text-green-600" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-green-600">{formatPrice(contract.total_received)}</div>
+            <div className="text-2xl font-bold text-green-600">{formatPrice(displayReceived)}</div>
             <p className="text-xs text-muted-foreground">
-              {((contract.total_received / contract.aporte_value) * 100).toFixed(1)}% do aporte
+              {((displayReceived / contract.aporte_value) * 100).toFixed(1)}% do aporte
             </p>
           </CardContent>
         </Card>
@@ -860,16 +866,13 @@ const PartnerDashboard: React.FC<PartnerDashboardProps> = ({ preselectedPlanId }
             Limite semanal: {formatPrice(contract.weekly_cap)} | Teto total: {formatPrice(contract.total_cap)}
           </CardDescription>
         </CardHeader>
-        <CardContent className={cn("space-y-4", isDemo && "opacity-50")}>
+        <CardContent className="space-y-4">
           <Progress value={progress.percentage} className="h-4" />
           <div className="flex justify-between text-sm">
-            <span>{formatPrice(contract.total_received)} recebido</span>
+            <span>{formatPrice(displayReceived)} recebido</span>
             <span className="font-medium">{progress.percentage.toFixed(1)}%</span>
             <span>{formatPrice(contract.total_cap)} teto</span>
           </div>
-          {isDemo && (
-            <p className="text-xs text-center italic text-amber-600">Progresso simulado — conta Demo</p>
-          )}
         </CardContent>
       </Card>
 
@@ -1265,14 +1268,6 @@ const PartnerDashboard: React.FC<PartnerDashboardProps> = ({ preselectedPlanId }
 
         {/* Tab de Saques */}
         <TabsContent value="withdrawals" className="space-y-4">
-          {isDemo && (
-            <Alert className="border-amber-400 bg-amber-50 dark:bg-amber-950 dark:border-amber-700">
-              <Lock className="h-4 w-4 text-amber-600" />
-              <AlertDescription className="text-amber-800 dark:text-amber-200">
-                <strong>Saques desativados.</strong> Esta é uma conta de demonstração. Os saques serão habilitados após a regularização do contrato.
-              </AlertDescription>
-            </Alert>
-          )}
           <PartnerWithdrawalSection contract={contract} onRefresh={refreshData} />
         </TabsContent>
 
