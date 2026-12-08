@@ -14,6 +14,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Switch } from '@/components/ui/switch';
 import { useAdminPartners, ManualPayoutOptions, getWeeksGroupedByMonth, formatWeekRange, getContractEligibleDays, formatLocalDate } from '@/hooks/useAdminPartners';
+import { filterPartnerContracts } from '@/lib/partnerContractFilters';
 import { useSystemSettings } from '@/hooks/useSystemSettings';
 import { PartnerAnalyticsCharts } from './PartnerAnalyticsCharts';
 import ReferralLevelConfigManager from './ReferralLevelConfigManager';
@@ -134,6 +135,7 @@ const AdminPartnerManagement = () => {
   const [contractStatusFilter, setContractStatusFilter] = useState('all');
   const [contractPlanFilter, setContractPlanFilter] = useState('all');
   const [financialStatusFilter, setFinancialStatusFilter] = useState('all');
+  const [contractDemoFilter, setContractDemoFilter] = useState('all');
   
   // Financial status dialog state
   const [financialStatusDialogOpen, setFinancialStatusDialogOpen] = useState(false);
@@ -420,21 +422,16 @@ const AdminPartnerManagement = () => {
 
   // Filtered contracts
   const filteredContracts = useMemo(() => {
-    return contracts.filter(contract => {
-      const searchLower = contractSearch.toLowerCase();
-      const matchesSearch = !contractSearch || 
-        contract.user_name?.toLowerCase().includes(searchLower) ||
-        contract.user_email?.toLowerCase().includes(searchLower);
-      const matchesStatus = contractStatusFilter === 'all' || contract.status === contractStatusFilter;
-      const matchesPlan = contractPlanFilter === 'all' || contract.plan_name === contractPlanFilter;
-      const matchesFinancial = financialStatusFilter === 'all' || contract.financial_status === financialStatusFilter;
-
-      return matchesSearch && matchesStatus && matchesPlan && matchesFinancial;
+    return filterPartnerContracts(contracts, {
+      search: contractSearch,
+      status: contractStatusFilter,
+      plan: contractPlanFilter,
+      financial: financialStatusFilter,
+      demo: contractDemoFilter,
     });
+  }, [contracts, contractSearch, contractStatusFilter, contractPlanFilter, financialStatusFilter, contractDemoFilter]);
 
-  }, [contracts, contractSearch, contractStatusFilter, contractPlanFilter, financialStatusFilter]);
-
-  const hasActiveFilters = contractSearch !== '' || contractStatusFilter !== 'all' || contractPlanFilter !== 'all' || financialStatusFilter !== 'all';
+  const hasActiveFilters = contractSearch !== '' || contractStatusFilter !== 'all' || contractPlanFilter !== 'all' || financialStatusFilter !== 'all' || contractDemoFilter !== 'all';
 
   const uniquePlanNames = useMemo(() => {
     return [...new Set(contracts.map(c => c.plan_name))].sort();
@@ -896,6 +893,16 @@ const AdminPartnerManagement = () => {
                     <SelectItem value="overdue">Inadimplente</SelectItem>
                   </SelectContent>
                 </Select>
+                <Select value={contractDemoFilter} onValueChange={setContractDemoFilter}>
+                  <SelectTrigger className="w-full sm:w-[160px]">
+                    <SelectValue placeholder="Conta" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">Todas as Contas</SelectItem>
+                    <SelectItem value="demo">Só Demo</SelectItem>
+                    <SelectItem value="real">Só com Investimento</SelectItem>
+                  </SelectContent>
+                </Select>
                 {hasActiveFilters && (
                   <Button
                     variant="ghost"
@@ -905,6 +912,7 @@ const AdminPartnerManagement = () => {
                       setContractStatusFilter('all');
                       setContractPlanFilter('all');
                       setFinancialStatusFilter('all');
+                      setContractDemoFilter('all');
                     }}
                     className="shrink-0"
                   >
