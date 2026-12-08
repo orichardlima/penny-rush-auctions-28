@@ -83,3 +83,11 @@
 - [ ] Ativar confirmação de e-mail e Turnstile — depende de configuração administrativa e chaves Cloudflare, sem prejudicar clientes existentes
 - [ ] Revisar defaults do owner reservado supabase_admin — depende de caminho administrativo autorizado para configuração gerenciada
 - [ ] Completar auditoria histórica e conciliação de métricas — depende de logs históricos externos e extratos; diferenças não provam fraude
+
+# Contas Demo sem investimento — 08/12
+- [ ] Selecionar os 68 contratos ativos sem PIX confirmado; Richard marca nos cartões quem entrou sem investimento.
+- [x] Cartões 1-5 respondidos: Adailton Mascarenhas, Operação Rio, Luiz Claudio Macedo dos Santos, Luis Paulo Mota de Oliveira, Victor Neiva, Alex de Oliveira Bispo da Cruz, João Batista Sena Nascimento, Ramon miranda dos santos, Tadeu Santos, Ariane Vaz, Jackson Tupinamba de Souza, Antônio Damasceno da Costa (12 marcados).
+- [ ] Aguardar cartões 6, 7 e 8 e as duas rodadas seguintes (36 nomes restantes).
+- [ ] Converter os marcados em conta Demo, sem apagar registros, com auditoria da autorização.
+- [ ] Conferir que Demo não gera pontos, repasses, bônus de indicação nem de equipe, mas continua visível na rede.
+- [ ] Enviar relatório dos valores já gerados por cada conta convertida, sem estorno automático.
