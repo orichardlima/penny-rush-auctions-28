@@ -31,7 +31,8 @@ import {
   BanknoteIcon,
   Timer,
   Zap,
-  Lock
+  Lock,
+  Info
 } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import { PartnerPlanCard } from './PartnerPlanCard';
@@ -618,16 +619,14 @@ const PartnerDashboard: React.FC<PartnerDashboardProps> = ({ preselectedPlanId }
 
   return (
     <div className="space-y-6">
-      {/* Demo Banner */}
+      {/* Demo notice - discreet single line */}
       {isDemo && (
-        <Alert className="border-amber-400 bg-amber-50 dark:bg-amber-950 dark:border-amber-700">
-          <AlertTriangle className="h-5 w-5 text-amber-600" />
-          <AlertDescription className="text-amber-800 dark:text-amber-200">
-            <strong className="text-base">⚠️ Conta de Posicionamento</strong>
-            <br />
-            Esta é uma conta de posicionamento. Seu contrato <strong>não gera</strong> repasses semanais pela plataforma e <strong>não propaga</strong> pontos ou bônus para quem indicou você. Porém, você recebe normalmente bônus de indicação e pontos de equipe da sua rede.
-          </AlertDescription>
-        </Alert>
+        <p className="flex items-start gap-1.5 text-xs leading-snug text-muted-foreground">
+          <Info className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
+          <span>
+            Conta de posicionamento: sem repasses semanais e sem propagação de pontos. Bônus de indicação e pontos de equipe seguem normais.
+          </span>
+        </p>
       )}
       {/* Financial Status Banner */}
       {contract.financial_status && contract.financial_status !== 'paid' && (
@@ -904,12 +903,12 @@ const PartnerDashboard: React.FC<PartnerDashboardProps> = ({ preselectedPlanId }
         {/* Tab de Repasses */}
         <TabsContent value="payouts" className="space-y-4">
           {isDemo && (
-            <Alert className="border-amber-400 bg-amber-50 dark:bg-amber-950 dark:border-amber-700">
-              <Lock className="h-4 w-4 text-amber-600" />
-              <AlertDescription className="text-amber-800 dark:text-amber-200">
-                <strong>Repasses desativados.</strong> Esta é uma conta de demonstração. Os repasses serão ativados após a regularização do contrato.
-              </AlertDescription>
-            </Alert>
+            <p className="flex items-start gap-1.5 text-xs leading-snug text-muted-foreground">
+              <Lock className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
+              <span>
+                Repasses não se aplicam a esta conta.
+              </span>
+            </p>
           )}
           {/* Alert explicativo sobre Repasses */}
           <Alert className="bg-blue-50 border-blue-200 dark:bg-blue-950/50 dark:border-blue-800">
