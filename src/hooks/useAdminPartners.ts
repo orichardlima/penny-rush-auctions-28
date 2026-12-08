@@ -1,12 +1,14 @@
 import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { calculateTotalPartnerInvestment } from '@/lib/partnerInvestmentTotals';
 
 export interface PartnerContractWithUser {
   id: string;
   user_id: string;
   plan_name: string;
   aporte_value: number;
+  is_demo?: boolean | null;
   weekly_cap: number;
   total_cap: number;
   total_received: number;
@@ -1406,7 +1408,7 @@ export const useAdminPartners = () => {
   const stats = {
     totalContracts: contracts.length,
     activeContracts: contracts.filter(c => c.status === 'ACTIVE').length,
-    totalAportes: contracts.filter(c => c.status === 'ACTIVE').reduce((sum, c) => sum + c.aporte_value, 0),
+    totalAportes: calculateTotalPartnerInvestment(contracts),
     totalPaid: contracts.reduce((sum, c) => sum + c.total_received, 0),
     pendingPayouts: 0,
     pendingTerminations: terminations.filter(t => t.status === 'PENDING').length,
