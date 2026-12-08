@@ -104,3 +104,15 @@
 - [x] Conferir exclusões Demo nas rotinas de repasses, origem dos bônus de indicação, pontos e fechamento de expansão; posição e todos os pontos históricos preservados, sem recálculo retroativo.
 - [x] Relatório por contrato com saldos, reservas, valores contabilizados no teto, repasses, bônus recebidos e gerados acima, saques e créditos manuais: Relatorio_Contas_Demo_08-12-2026.xlsx, sem estorno automático.
 - [x] Comparação integral antes/depois: repasses, bônus de indicação/binários/expansão, saques, créditos manuais, carteiras de rede, memberships, pontos de expansão/binários e demais contratos inalterados.
+
+# Anulação retroativa dos repasses e pontos das contas Demo — 08/12
+- [x] Levantar exclusivamente repasses semanais e pontos originados nos 41 contratos convertidos, separando valores sacados/reservados e créditos de outras origens.
+- [x] Anulados 698 repasses semanais (R$ 166.307,605) e três créditos manuais de repasse (R$ 16.883); saldos de repasse e total contabilizado no teto zerados nos 41 contratos, com auditoria e histórico real dos pagamentos preservado.
+- [x] Dívida bruta da parcela de repasse já sacada registrada em partner_demo_reconciliations: R$ 12.139,18 em cinco contas, sem incluir bônus e sem movimentar dinheiro.
+- [x] Levantamento inicial: 698 repasses weekly_aporte/partnership_weekly_repass somam R$ 166.307,605 em créditos; 25 eventos de Expansão CONFIRMED somam 39.450 pontos; 412 registros binários originados nesses contratos somam 692.100 pontos propagados.
+- [x] Richard confirmou os créditos manuais João Batista R$ 941 e Geane R$ 15.000 como repasses a anular; incluir também Simara R$ 942, explicitamente repasse retroativo. Tadeu R$ 13.000 é bônus e fica preservado.
+- [x] Anulados 39.450 pontos de origem em 25 eventos de Expansão; zeradas 412 contribuições binárias (692.100 pontos propagados), com ajuste de 65 destinatários e sem mover a rede; registros originais preservados na auditoria.
+- [x] Reconstruídos cronologicamente os pontos/consumos de 174 fotografias semanais em 15 contas acima; valores financeiros dos bônus de equipe preservados.
+- [x] Cancelados nove pedidos ainda não pagos com repasses anulados; R$ 64.998,04 de bônus retornaram às carteiras para nova solicitação. Bônus de R$ 13.000 de Tadeu e seu pedido preservados.
+- [x] Dez verificações financeiras SQL passaram (supabase/tests/demo-retroactive-reconciliation.sql); comparação com o relatório anterior confirmou saldo+reserva de bônus preservados nas 41 contas. Correções têm marcadores de lote para evitar reaplicação; teste adicional de permissões do registro de dívida incluído.
+- [x] Relatório final: Relatorio_Anulacao_Demo_08-12-2026.xlsx, com resultado por contrato, dívidas e conferências; nenhuma cobrança automática ou alteração de interface.

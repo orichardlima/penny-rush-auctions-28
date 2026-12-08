@@ -3837,6 +3837,55 @@ export type Database = {
           },
         ]
       }
+      partner_demo_reconciliations: {
+        Row: {
+          batch_key: string
+          contract_id: string
+          created_at: string
+          created_by: string
+          debt_withdrawals: NonNullable<Json>
+          original_contract: NonNullable<Json>
+          outstanding_debt: number
+          reversed_manual_amount: number
+          reversed_weekly_amount: number
+          reversed_weekly_calculated_amount: number
+          updated_at: string
+          user_id: string
+          withdrawn_weekly_debt: number
+        }
+        ComputedFields: never
+        Insert: {
+          batch_key: string
+          contract_id: string
+          created_at?: string
+          created_by: string
+          debt_withdrawals?: NonNullable<Json>
+          original_contract: NonNullable<Json>
+          outstanding_debt?: number
+          reversed_manual_amount?: number
+          reversed_weekly_amount?: number
+          reversed_weekly_calculated_amount?: number
+          updated_at?: string
+          user_id: string
+          withdrawn_weekly_debt?: number
+        }
+        Update: {
+          batch_key?: string
+          contract_id?: string
+          created_at?: string
+          created_by?: string
+          debt_withdrawals?: NonNullable<Json>
+          original_contract?: NonNullable<Json>
+          outstanding_debt?: number
+          reversed_manual_amount?: number
+          reversed_weekly_amount?: number
+          reversed_weekly_calculated_amount?: number
+          updated_at?: string
+          user_id?: string
+          withdrawn_weekly_debt?: number
+        }
+        Relationships: []
+      }
       partner_early_terminations: {
         Row: {
           admin_notes: string | null
