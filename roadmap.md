@@ -91,6 +91,7 @@
 - [x] Cartão 9 respondido: Tadeu Araújo da Psnha (20 marcados).
 - [x] Cartões 10-11 respondidos: Maria Eduarda Mota de Lima, Maria Augusta Souza de Assis, Angelo silva santiago, SIMARA SERRA DOS SANTOS SANTIAGO, Abraão Resende Silveira, Janssen santos macedo (26 marcados).
 - [x] Cartão 12 respondido: Elielson Lobo Sales, Eliel Lopes Pereira, Islã Carlos de Santana (29 marcados).
+- [x] Cartão 13 respondido: Carlos Henrique Aguiar da Silva, Edimilson Souza de Oliveira (31 marcados).
 - [ ] Cartões 17-18 a enviar após as respostas: DNGG MARKETING LTDA, Ruan augusto da Silva, Amanda Soares da Silva, Rubem pacheco dos Santos junior, Paulo Vitor Almeida de Araújo (5 nomes).
 - [ ] Conversão: aplicar is_demo=true + registro em admin_audit_log só nos marcados; relatório por conta com valores históricos para decisão de estorno.
 - [ ] Aguardar cartões 6, 7 e 8 e as duas rodadas seguintes (36 nomes restantes).
