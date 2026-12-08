@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogDescription } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, SelectGroup, SelectLabel } from '@/components/ui/select';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
@@ -15,6 +15,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Switch } from '@/components/ui/switch';
 import { useAdminPartners, ManualPayoutOptions, getWeeksGroupedByMonth, formatWeekRange, getContractEligibleDays, formatLocalDate } from '@/hooks/useAdminPartners';
 import { filterPartnerContracts } from '@/lib/partnerContractFilters';
+import { sumPartnerContractValues } from '@/lib/partnerContractTotals';
 import { useSystemSettings } from '@/hooks/useSystemSettings';
 import { PartnerAnalyticsCharts } from './PartnerAnalyticsCharts';
 import ReferralLevelConfigManager from './ReferralLevelConfigManager';
@@ -430,6 +431,11 @@ const AdminPartnerManagement = () => {
       demo: contractDemoFilter,
     });
   }, [contracts, contractSearch, contractStatusFilter, contractPlanFilter, financialStatusFilter, contractDemoFilter]);
+
+  const filteredTotals = useMemo(
+    () => sumPartnerContractValues(filteredContracts),
+    [filteredContracts],
+  );
 
   const hasActiveFilters = contractSearch !== '' || contractStatusFilter !== 'all' || contractPlanFilter !== 'all' || financialStatusFilter !== 'all' || contractDemoFilter !== 'all';
 
@@ -1208,6 +1214,28 @@ const AdminPartnerManagement = () => {
                     );
                   })}
                 </TableBody>
+                {filteredContracts.length > 0 && (
+                  <TableFooter>
+                    <TableRow className="bg-muted/40">
+                      <TableCell className="font-semibold align-top">
+                        Total
+                        <span className="block text-xs font-normal text-muted-foreground">
+                          {filteredTotals.count} {filteredTotals.count === 1 ? 'contrato' : 'contratos'}
+                        </span>
+                        <span className="block text-xs font-normal text-muted-foreground sm:hidden">
+                          Aporte {formatPrice(filteredTotals.aporte)} · Recebido {formatPrice(filteredTotals.received)} · Teto {formatPrice(filteredTotals.cap)}
+                        </span>
+                      </TableCell>
+                      <TableCell className="hidden md:table-cell" />
+                      <TableCell className="font-semibold">{formatPrice(filteredTotals.aporte)}</TableCell>
+                      <TableCell className="text-green-700 font-semibold hidden sm:table-cell">{formatPrice(filteredTotals.received)}</TableCell>
+                      <TableCell className="font-semibold hidden lg:table-cell">{formatPrice(filteredTotals.cap)}</TableCell>
+                      <TableCell className="hidden lg:table-cell" />
+                      <TableCell />
+                      <TableCell />
+                    </TableRow>
+                  </TableFooter>
+                )}
               </Table>
               {contracts.length === 0 && (
                 <div className="text-center py-8 text-muted-foreground">
