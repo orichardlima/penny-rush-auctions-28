@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
-import { saveInfluencerInviteFromUrl } from '@/lib/influencerInvite';
+import { parseInfluencerInvite, saveInfluencerInviteFromUrl } from '@/lib/influencerInvite';
 import { createAffiliateClickCapture, getAffiliateVisitorId } from '@/lib/affiliateClickCapture';
 
 const captureClick = createAffiliateClickCapture(async body => {
@@ -21,6 +21,12 @@ export const useReferralTracking = () => {
     // Não afeta o fluxo de afiliados abaixo.
     try { capturePerfUtmsFromUrl(); } catch { /* noop */ }
     saveInfluencerInviteFromUrl(window.location.search);
+    // Influencer invites go straight to the affiliate signup flow instead of the Home.
+    if (window.location.pathname === '/' && parseInfluencerInvite(window.location.search)) {
+      void supabase.auth.getSession().then(({ data }) => {
+        window.location.replace(data.session ? '/afiliado' : '/auth?tab=signup&redirect=%2Fafiliado');
+      });
+    }
 
     // Capture access independently of cached attribution and without reading affiliates.
     const accessCode = new URLSearchParams(window.location.search).get('ref');
