@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { Crown, Users, UserPlus, Eye, Pause, Play, Ban, Unlink, MoreHorizontal, Copy } from 'lucide-react';
+import { Crown, Users, UserPlus, Eye, Pause, Play, Ban, Unlink, MoreHorizontal, Copy, Percent } from 'lucide-react';
 import { formatPrice } from '@/lib/utils';
 import { toast } from '@/hooks/use-toast';
 import { InfluencerKPICards } from './InfluencerKPICards';
@@ -12,6 +12,7 @@ import { InfluencerDetailModal } from './InfluencerDetailModal';
 import { InfluencerRanking } from './InfluencerRanking';
 import { ManagerRecruitmentLinkCard } from './ManagerRecruitmentLinkCard';
 import { ManagerAuditHistory } from './ManagerAuditHistory';
+import { ManagerCommissionRatesDialog } from './ManagerCommissionRatesDialog';
 import { useManagerInfluencerMetrics, type InfluencerMetric } from '@/hooks/useManagerInfluencerMetrics';
 
 interface Props {
@@ -33,9 +34,16 @@ const statusBadge = (status: InfluencerMetric['status']) => {
 };
 
 export const ManagerInfluencersTab = ({ managerAffiliateId, managerAffiliateCode, onInvite, onUnlink }: Props) => {
-  const { metrics, stats, loading, updateInfluencerStatus } = useManagerInfluencerMetrics(managerAffiliateId);
+  const { metrics, stats, loading, updateInfluencerStatus, updateInfluencerCommissionRates } = useManagerInfluencerMetrics(managerAffiliateId);
   const [detailInfluencer, setDetailInfluencer] = useState<InfluencerMetric | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
+  const [commissionInfluencer, setCommissionInfluencer] = useState<InfluencerMetric | null>(null);
+  const [commissionOpen, setCommissionOpen] = useState(false);
+
+  const openCommissionRates = (inf: InfluencerMetric) => {
+    setCommissionInfluencer(inf);
+    setCommissionOpen(true);
+  };
 
   const openDetail = (inf: InfluencerMetric) => {
     setDetailInfluencer(inf);
@@ -92,6 +100,7 @@ export const ManagerInfluencersTab = ({ managerAffiliateId, managerAffiliateCode
                     <TableHead className="text-right">Compradores</TableHead>
                     <TableHead className="text-right">Conversão</TableHead>
                     <TableHead className="text-right">Vendas</TableHead>
+                    <TableHead className="text-right">Comissões</TableHead>
                     <TableHead className="text-right">Override</TableHead>
                     <TableHead className="w-[60px]"></TableHead>
                   </TableRow>
@@ -124,6 +133,10 @@ export const ManagerInfluencersTab = ({ managerAffiliateId, managerAffiliateCode
                         </span>
                       </TableCell>
                       <TableCell className="text-right">{formatPrice(inf.total_sales)}</TableCell>
+                      <TableCell className="text-right whitespace-nowrap">
+                        <div className="font-medium">{inf.commission_rate}% na 1ª compra</div>
+                        <div className="text-xs text-muted-foreground">{inf.repurchase_commission_rate}% nas recompras</div>
+                      </TableCell>
                       <TableCell className="text-right font-semibold text-primary">
                         {formatPrice(inf.total_override)}
                       </TableCell>
@@ -138,6 +151,9 @@ export const ManagerInfluencersTab = ({ managerAffiliateId, managerAffiliateCode
                             <DropdownMenuLabel>Ações</DropdownMenuLabel>
                             <DropdownMenuItem onClick={() => openDetail(inf)}>
                               <Eye className="mr-2 h-4 w-4" /> Ver detalhes
+                            </DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => openCommissionRates(inf)}>
+                              <Percent className="mr-2 h-4 w-4" /> Configurar comissões
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             {inf.status !== 'active' && (
@@ -190,6 +206,12 @@ export const ManagerInfluencersTab = ({ managerAffiliateId, managerAffiliateCode
       <ManagerAuditHistory managerAffiliateId={managerAffiliateId} />
 
       <InfluencerDetailModal influencer={detailInfluencer} open={detailOpen} onOpenChange={setDetailOpen} />
+      <ManagerCommissionRatesDialog
+        influencer={commissionInfluencer}
+        open={commissionOpen}
+        onOpenChange={setCommissionOpen}
+        onSave={updateInfluencerCommissionRates}
+      />
     </div>
   );
 };

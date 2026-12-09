@@ -114,6 +114,9 @@ export const InfluencerDetailModal = ({ influencer, open, onOpenChange }: Props)
               </CardHeader>
               <CardContent>
                 <div className="text-lg font-bold">{formatPrice(influencer.total_commission)}</div>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {influencer.commission_rate}% na 1ª compra • {influencer.repurchase_commission_rate}% nas recompras
+                </p>
               </CardContent>
             </Card>
             <Card className="border-primary/40 bg-primary/5">

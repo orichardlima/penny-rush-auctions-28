@@ -118,6 +118,8 @@
 - [x] Relatório final: Relatorio_Anulacao_Demo_08-12-2026.xlsx, com resultado por contrato, dívidas e conferências; nenhuma cobrança automática ou alteração de interface.
 
 # Comissões de influencers pelo gerente — 09/12
-- [ ] Criar configuração segura das taxas individuais de primeira compra e recompra, com limites, propriedade do vínculo e auditoria.
-- [ ] Adicionar ação e diálogo na rede de influencers, exibindo as taxas vigentes sem alterar override nem registros históricos.
-- [ ] Testar permissões, limites, cálculos futuros e preservação financeira; validar build e informar limites de teste autenticado.
+- [x] Criar configuração segura das taxas individuais de primeira compra e recompra, com limites de 80%/20%, propriedade do vínculo e auditoria; operação privilegiada fora da API exposta.
+- [x] Adicionar ação e diálogo na rede de influencers, exibindo as taxas vigentes sem alterar override nem registros históricos; novos influencers mantêm o padrão geral atual de 40%/10%.
+- [x] Seis testes de limites aprovados; teste real temporário no banco confirmou salvamento, auditoria, bloqueio de outro gerente/anônimo, primeira compra de R$ 60 e recompra de R$ 15 sobre R$ 100, com rollback integral e histórico preservado.
+- [x] Fluxo visual aprovado com sessão simulada: abriu 40%/10%, salvou 65,5%/12,5%, atualizou a lista sem erros; build e verificação de tipos aprovados.
+- [ ] Validar com uma conta real de gerente no site publicado — depende de sessão de gerente no Supabase externo e publicação.

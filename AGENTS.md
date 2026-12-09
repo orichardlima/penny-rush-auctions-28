@@ -13,3 +13,4 @@
 - Admin investment totals use a pure contract calculator independently of contract counts and payout totals. Why: excluding non-investments must not hide network members or rewrite financial records.
 - Demo contracts show weekly repasses only via read-only `partner_get_display_payouts` (computed, never stored or withdrawable). Why: the partner screen looks normal while financial records stay untouched.
 - Staff roles live in `user_roles` (`app_role`); the finance director reads finance data only via `finance_*` SECURITY DEFINER RPCs that re-check the role, and can only approve/reject pending withdrawals. Why: no raw table access or balance/contract writes for staff.
+- Manager-configured influencer rates use a public SECURITY INVOKER RPC delegating to a private helper that validates the authenticated manager, link ownership and rate limits. Why: managers can change only their own influencers' future rates without exposing a privileged function through the API.

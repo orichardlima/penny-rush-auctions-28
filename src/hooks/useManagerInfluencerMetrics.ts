@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
+import { validateInfluencerCommissionRates } from '@/lib/influencerCommissionRates';
 
 export interface InfluencerMetric {
   link_id: string;
@@ -11,6 +12,8 @@ export interface InfluencerMetric {
   email: string;
   status: 'active' | 'paused' | 'blocked' | 'pending';
   override_rate: number;
+  commission_rate: number;
+  repurchase_commission_rate: number;
   recruited_at: string | null;
   total_clicks: number;
   total_signups: number;
@@ -71,6 +74,8 @@ export const useManagerInfluencerMetrics = (managerAffiliateId: string | null) =
         total_commission: Number(d.total_commission || 0),
         total_override: Number(d.total_override || 0),
         override_rate: Number(d.override_rate || 0),
+        commission_rate: Number(d.commission_rate || 0),
+        repurchase_commission_rate: Number(d.repurchase_commission_rate || 0),
       }));
 
       setMetrics(list);
@@ -142,5 +147,42 @@ export const useManagerInfluencerMetrics = (managerAffiliateId: string | null) =
     }
   };
 
-  return { metrics, stats, loading, refetch: fetchMetrics, updateInfluencerStatus };
+  const updateInfluencerCommissionRates = async (
+    influencerAffiliateId: string,
+    firstRate: number,
+    repurchaseRate: number,
+  ) => {
+    const validationError = validateInfluencerCommissionRates(firstRate, repurchaseRate);
+    if (validationError) {
+      toast({ title: 'Taxas inválidas', description: validationError, variant: 'destructive' });
+      return false;
+    }
+
+    try {
+      const { error } = await supabase.rpc('manager_set_influencer_commission_rates', {
+        p_influencer_affiliate_id: influencerAffiliateId,
+        p_first_rate: firstRate,
+        p_repurchase_rate: repurchaseRate,
+      });
+
+      if (error) throw error;
+
+      toast({
+        title: 'Comissões atualizadas',
+        description: `Primeira compra: ${firstRate}%. Recompras: ${repurchaseRate}%. Vale para as próximas compras.`,
+      });
+      await fetchMetrics();
+      return true;
+    } catch (e: any) {
+      console.error('Error updating influencer commission rates:', e);
+      toast({
+        title: 'Não foi possível atualizar',
+        description: e?.message || 'Confira as taxas e tente novamente.',
+        variant: 'destructive',
+      });
+      return false;
+    }
+  };
+
+  return { metrics, stats, loading, refetch: fetchMetrics, updateInfluencerStatus, updateInfluencerCommissionRates };
 };

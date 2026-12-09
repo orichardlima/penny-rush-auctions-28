@@ -8143,6 +8143,7 @@ export type Database = {
         Args: { p_manager_affiliate_id: string }
         Returns: {
           affiliate_code: string
+          commission_rate: number
           conversion_rate: number
           email: string
           full_name: string
@@ -8151,6 +8152,7 @@ export type Database = {
           link_id: string
           override_rate: number
           recruited_at: string
+          repurchase_commission_rate: number
           status: string
           total_clicks: number
           total_commission: number
@@ -8368,6 +8370,14 @@ export type Database = {
       magenpay_refresh_recovery: {
         Args: Record<PropertyKey, never>
         Returns: undefined
+      }
+      manager_set_influencer_commission_rates: {
+        Args: {
+          p_first_rate: number
+          p_influencer_affiliate_id: string
+          p_repurchase_rate: number
+        }
+        Returns: Json
       }
       notify_bid_expirations: {
         Args: Record<PropertyKey, never>

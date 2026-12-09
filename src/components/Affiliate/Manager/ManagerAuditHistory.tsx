@@ -15,6 +15,7 @@ const actionLabel: Record<string, { label: string; variant: 'default' | 'destruc
   unlinked: { label: 'Desvinculado', variant: 'destructive' },
   status_changed: { label: 'Status alterado', variant: 'secondary' },
   override_rate_changed: { label: 'Taxa alterada', variant: 'outline' },
+  commission_rates_changed: { label: 'Comissões alteradas', variant: 'outline' },
 };
 
 export const ManagerAuditHistory: React.FC<Props> = ({ managerAffiliateId }) => {
@@ -29,6 +30,11 @@ export const ManagerAuditHistory: React.FC<Props> = ({ managerAffiliateId }) => 
   const renderChange = (entry: any) => {
     if (entry.action_type === 'override_rate_changed') {
       return `${entry.old_value?.override_rate}% → ${entry.new_value?.override_rate}%`;
+    }
+    if (entry.action_type === 'commission_rates_changed') {
+      const oldRates = entry.old_value || {};
+      const newRates = entry.new_value || {};
+      return `1ª compra: ${oldRates.commission_rate ?? '—'}% → ${newRates.commission_rate ?? '—'}% • Recompra: ${oldRates.repurchase_commission_rate ?? '—'}% → ${newRates.repurchase_commission_rate ?? '—'}%`;
     }
     if (entry.action_type === 'status_changed') {
       return `${entry.old_value?.status} → ${entry.new_value?.status}`;
