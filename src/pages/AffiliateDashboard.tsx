@@ -17,7 +17,6 @@ import { formatPrice } from '@/lib/utils';
 import { PeriodFilter, PeriodType } from '@/components/Affiliate/PeriodFilter';
 import { useAffiliateMetrics } from '@/hooks/useAffiliateMetrics';
 import { AdvancedMetrics } from '@/components/Affiliate/AdvancedMetrics';
-import { AffiliateLevels } from '@/components/Affiliate/AffiliateLevels';
 import { PerformanceChart } from '@/components/Affiliate/PerformanceChart';
 import { ConversionPieChart } from '@/components/Affiliate/ConversionPieChart';
 import { QRCodeModal } from '@/components/Affiliate/QRCodeModal';
@@ -457,14 +456,6 @@ export default function AffiliateDashboard() {
               pending={metrics?.pending}
               growth={metrics?.growth}
             />
-
-            {/* Sistema de Níveis - Apenas para afiliados com comissão percentual */}
-            {affiliateData.commission_type === 'percentage' && (
-              <AffiliateLevels 
-                totalConversions={metrics?.allBuyers ?? 0}
-                currentCommissionRate={affiliateData.commission_rate}
-              />
-            )}
 
             {/* Como Funciona */}
             <Card>
