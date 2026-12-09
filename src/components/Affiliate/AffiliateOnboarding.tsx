@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useState } from 'react';
+import { ReactNode, useEffect, useRef, useState } from 'react';
 import { Header } from '@/components/Header';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -28,6 +28,25 @@ export function AffiliateOnboarding({ profile, seoHead, setLoading, fetchAffilia
 
   const isManager = eligibility?.eligible === true && eligibility.role === 'manager';
   const isInfluencer = eligibility?.eligible === true && eligibility.role === 'influencer';
+  const autoActivated = useRef(false);
+
+  // Influencer invites activate automatically: whoever signs up via a manager's ?convite= link
+  // becomes that manager's influencer without clicking the activation button.
+  useEffect(() => {
+    if (!isInfluencer || !profile?.user_id || autoActivated.current) return;
+    autoActivated.current = true;
+    setLoading(true);
+    createAffiliateAccount(profile.user_id, profile.full_name).then(result => {
+      if (result.success) {
+        toast({ title: "🎉 Conta de Influencer Ativada!", description: `Seu código de afiliado é: ${result.code}` });
+        fetchAffiliateData();
+      } else {
+        toast({ title: "Erro ao Ativar Conta", description: result.error || "Erro desconhecido", variant: "destructive" });
+        setLoading(false);
+      }
+    });
+  }, [isInfluencer, profile?.user_id]);
+
   const isBasic = eligibility?.eligible === true && eligibility.role === 'affiliate';
   const isBlocked = eligibility?.eligible === false;
 
