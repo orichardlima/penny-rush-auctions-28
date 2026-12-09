@@ -116,3 +116,8 @@
 - [x] Cancelados nove pedidos ainda não pagos com repasses anulados; R$ 64.998,04 de bônus retornaram às carteiras para nova solicitação. Bônus de R$ 13.000 de Tadeu e seu pedido preservados.
 - [x] Dez verificações financeiras SQL passaram (supabase/tests/demo-retroactive-reconciliation.sql); comparação com o relatório anterior confirmou saldo+reserva de bônus preservados nas 41 contas. Correções têm marcadores de lote para evitar reaplicação; teste adicional de permissões do registro de dívida incluído.
 - [x] Relatório final: Relatorio_Anulacao_Demo_08-12-2026.xlsx, com resultado por contrato, dívidas e conferências; nenhuma cobrança automática ou alteração de interface.
+
+# Comissões de influencers pelo gerente — 09/12
+- [ ] Criar configuração segura das taxas individuais de primeira compra e recompra, com limites, propriedade do vínculo e auditoria.
+- [ ] Adicionar ação e diálogo na rede de influencers, exibindo as taxas vigentes sem alterar override nem registros históricos.
+- [ ] Testar permissões, limites, cálculos futuros e preservação financeira; validar build e informar limites de teste autenticado.
