@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { saveInfluencerInviteFromUrl } from '@/lib/influencerInvite';
 import { createAffiliateClickCapture, getAffiliateVisitorId } from '@/lib/affiliateClickCapture';
 
 const captureClick = createAffiliateClickCapture(async body => {
@@ -19,6 +20,7 @@ export const useReferralTracking = () => {
     // [FASE 1A] Captura passiva de UTMs + referrer para performance de parceiros.
     // Não afeta o fluxo de afiliados abaixo.
     try { capturePerfUtmsFromUrl(); } catch { /* noop */ }
+    saveInfluencerInviteFromUrl(window.location.search);
 
     // Capture access independently of cached attribution and without reading affiliates.
     const accessCode = new URLSearchParams(window.location.search).get('ref');

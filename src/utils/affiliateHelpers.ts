@@ -35,9 +35,9 @@ export const checkAffiliateEligibility = async (userId: string): Promise<Affilia
     return { eligible: true, role: 'manager', managerAffiliateId: null };
   }
 
-  // 3. Convite de manager via referral code (URL/cookie/localStorage)?
-  const { getReferralCode } = await import('@/hooks/useReferralTracking');
-  const refCode = getReferralCode();
+  // 3. Convite de influencer (?convite=CODE) — o link de jogadores (?ref=) não vincula influencer.
+  const { getInfluencerInviteCode } = await import('@/lib/influencerInvite');
+  const refCode = getInfluencerInviteCode();
   if (refCode) {
     const { data: manager } = await supabase
       .from('affiliates')
@@ -203,7 +203,7 @@ export const createAffiliateAccount = async (
               action_type: 'linked',
               performed_by: user.id,
               new_value: { status: 'active', override_rate: overrideRate, source: 'invite_via_ref' },
-              notes: `Recrutamento via link ?ref=${eligibility.managerCode}`,
+              notes: `Recrutamento via link ?convite=${eligibility.managerCode}`,
             }) as any);
           }
         }

@@ -85,7 +85,7 @@ export const ManagerInfluencersTab = ({ managerAffiliateId, managerAffiliateCode
               <p>Nenhum influencer vinculado ainda.</p>
               <p className="text-sm mt-1">Use o botão acima para convidar pelo código de afiliado.</p>
               <p className="text-xs mt-3">
-                Ou compartilhe seu link: <code className="bg-muted px-2 py-0.5 rounded">/afiliado?ref=SEU_CODIGO</code>
+                Ou compartilhe seu link: <code className="bg-muted px-2 py-0.5 rounded">/?convite=SEU_CODIGO</code>
               </p>
             </div>
           ) : (

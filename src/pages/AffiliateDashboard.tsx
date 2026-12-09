@@ -562,7 +562,7 @@ export default function AffiliateDashboard() {
                       />
                     </div>
                     <div className="text-xs text-muted-foreground p-3 bg-muted rounded">
-                      💡 Dica: você também pode compartilhar o link <code className="bg-background px-1 rounded">/afiliado?ref={affiliateData.affiliate_code}</code> — qualquer afiliado que se cadastrar por ele será vinculado automaticamente a você.
+                      💡 Dica: você também pode compartilhar o link <code className="bg-background px-1 rounded">/?convite={affiliateData.affiliate_code}</code> — quem ativar a conta de afiliado por ele será vinculado automaticamente a você.
                     </div>
                   </div>
                   <DialogFooter>
