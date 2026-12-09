@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import FinanceDirectorAccessCard from '@/components/Admin/FinanceDirectorAccessCard';
 import { Link } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { formatPrice } from '@/lib/utils';
@@ -300,7 +301,8 @@ const AdminDashboard = () => {
             <AuctionManagementTab auctions={auctions} onRefresh={fetchAdminData} />
           </TabsContent>
 
-          <TabsContent value="users">
+          <TabsContent value="users" className="space-y-6">
+            <FinanceDirectorAccessCard />
             <UserManagementTab realUsers={realUsers} botUsers={botUsers} onRefresh={fetchAdminData} />
           </TabsContent>
 

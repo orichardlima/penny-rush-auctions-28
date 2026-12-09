@@ -6766,6 +6766,31 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
       weekly_revenue_snapshots: {
         Row: {
           closed_at: string | null
@@ -7027,6 +7052,7 @@ export type Database = {
         Returns: boolean
       }
       _is_blocked_email: { Args: { p_email: string }; Returns: boolean }
+      _is_finance_reader: { Args: { _uid: string }; Returns: boolean }
       _is_privileged_writer: {
         Args: Record<PropertyKey, never>
         Returns: boolean
@@ -7120,6 +7146,10 @@ export type Database = {
             }
             Returns: string
           }
+      admin_set_finance_director: {
+        Args: { _enabled: boolean; _user_id: string }
+        Returns: undefined
+      }
       admin_set_referral_bonus_override: {
         Args: {
           p_is_active: boolean
@@ -7887,6 +7917,30 @@ export type Database = {
         }
         Returns: Json
       }
+      finance_get_overview: { Args: Record<PropertyKey, never>; Returns: Json }
+      finance_list_affiliate_withdrawals: {
+        Args: { _limit?: number }
+        Returns: Json
+      }
+      finance_list_contracts: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      finance_list_orders: { Args: { _limit?: number }; Returns: Json }
+      finance_list_partner_withdrawals: {
+        Args: { _limit?: number }
+        Returns: Json
+      }
+      finance_list_payouts: { Args: { _limit?: number }; Returns: Json }
+      finance_list_purchases: { Args: { _limit?: number }; Returns: Json }
+      finance_reject_affiliate_withdrawal: {
+        Args: { _reason: string; _withdrawal_id: string }
+        Returns: undefined
+      }
+      finance_review_partner_withdrawal: {
+        Args: { _action: string; _reason?: string; _withdrawal_id: string }
+        Returns: undefined
+      }
       find_orphan_binary_points: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -8220,6 +8274,13 @@ export type Database = {
           tracking_code: string
           updated_at: string
         }[]
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
       }
       increment_affiliate_conversions: {
         Args: { affiliate_uuid: string }
@@ -8755,6 +8816,7 @@ export type Database = {
       }
     }
     Enums: {
+      app_role: "admin" | "finance_director"
       download_category:
         | "contrato"
         | "apresentacao"
@@ -8945,6 +9007,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      app_role: ["admin", "finance_director"],
       download_category: [
         "contrato",
         "apresentacao",

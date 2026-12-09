@@ -5,10 +5,13 @@ import { supabase } from '@/integrations/supabase/client';
 import { SEOHead } from '@/components/SEOHead';
 import UserDashboard from '@/components/UserDashboard';
 import AdminDashboard from '@/components/AdminDashboard';
+import FinanceDirectorDashboard from '@/components/Finance/FinanceDirectorDashboard';
+import { useFinanceDirector } from '@/hooks/useFinanceDirector';
 
 const Dashboard = () => {
   const { user, profile, loading } = useAuth();
   const navigate = useNavigate();
+  const { isFinanceDirector, loading: roleLoading } = useFinanceDirector();
   console.log('Dashboard render:', { user: !!user, profile: !!profile, loading });
 
   useEffect(() => {
@@ -19,7 +22,7 @@ const Dashboard = () => {
   }, [user, loading, navigate]);
 
   // Loading state
-  if (loading) {
+  if (loading || roleLoading) {
     console.log('Dashboard: Loading...');
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
@@ -64,7 +67,7 @@ const Dashboard = () => {
         title={profile.is_admin ? "Painel Administrativo" : "Meu Painel"} 
         description={profile.is_admin ? "Gerencie leilões, usuários e configurações da plataforma." : "Gerencie sua conta, veja seu histórico de lances e acompanhe seus leilões."}
       />
-      {profile.is_admin ? <AdminDashboard /> : <UserDashboard />}
+      {profile.is_admin ? <AdminDashboard /> : isFinanceDirector ? <FinanceDirectorDashboard /> : <UserDashboard />}
     </>
   );
 };
