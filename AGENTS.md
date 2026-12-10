@@ -16,3 +16,4 @@
 - Manager-configured influencer rates use a public SECURITY INVOKER RPC delegating to a private helper that validates the authenticated manager, link ownership and rate limits. Why: managers can change only their own influencers' future rates without exposing a privileged function through the API.
 
 - Manager influencer invites use `?convite=CODE`, separate from player referrals `?ref=CODE`; only the invite links a new affiliate as influencer. Why: players referred by a manager must not become influencers automatically.
+- Finance director dashboard filters/totals/status labels live in `src/lib/financeDirectorFilters.ts` and filter client-side over `finance_*` RPC lists; actions stay approve/reject only. Why: one tested definition for what each list and total shows.
