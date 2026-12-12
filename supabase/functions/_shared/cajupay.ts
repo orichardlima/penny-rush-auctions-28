@@ -13,7 +13,7 @@ async function cajuFetch(path: string, init: { method?: string; body?: unknown; 
   const headers: Record<string, string> = { 'Content-Type': 'application/json', 'X-API-Key': key, 'X-API-Secret': secret }
   if (init.idempotencyKey) headers['Idempotency-Key'] = init.idempotencyKey
   const res = await fetch(`${API}${path}`, { method: init.method || 'GET', headers, body: init.body ? JSON.stringify(init.body) : undefined, signal: AbortSignal.timeout(15000) })
-  if (!res.ok) throw new Error(`CajuPay HTTP ${res.status}`)
+  if (!res.ok) { const t = (await res.text().catch(() => '')).slice(0, 500); console.error(`CajuPay ${path} HTTP ${res.status}: ${t}`); throw new Error(`CajuPay HTTP ${res.status}`) }
   return res.json()
 }
 
