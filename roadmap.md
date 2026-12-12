@@ -137,5 +137,5 @@
 - [x] Publicar criação, consulta, aviso e recuperação usando a conta correspondente a cada cobrança; 4 testes aprovados.
 - [x] Configurar o teste restrito para richardylima@gmail.com; showdelances9@gmail.com é o e-mail da própria conta jurídica e não foi usado como pagador.
 - [x] Ativar a conta jurídica para todos os novos PIX do Mercado Pago por autorização explícita de Richard em 12/12; cobranças antigas continuam na conta que as criou.
-- [ ] Gerar e pagar um PIX real — ainda não realizado; a ativação geral foi autorizada antes desse teste.
-- [ ] Conferir nome empresarial/CNPJ no banco, pagamento, aviso, confirmação, saldo e ausência de crédito duplicado.
+- [x] PIX real pago em 12/12/2026: cobrança da conta jurídica (tx 194955567756, R$ 15) concluída e confirmada.
+- [x] Conferência: uma única confirmação, lote de 15 lances creditado como mercadopago, saldo atualizado, sem crédito duplicado; PIX abandonado (tx 193819278479) segue pendente sem crédito e para de ser verificado em 13/12 09:19.
