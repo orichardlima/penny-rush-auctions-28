@@ -123,3 +123,8 @@
 - [x] Seis testes de limites aprovados; teste real temporário no banco confirmou salvamento, auditoria, bloqueio de outro gerente/anônimo, primeira compra de R$ 60 e recompra de R$ 15 sobre R$ 100, com rollback integral e histórico preservado.
 - [x] Fluxo visual aprovado com sessão simulada: abriu 40%/10%, salvou 65,5%/12,5%, atualizou a lista sem erros; build e verificação de tipos aprovados.
 - [ ] Validar com uma conta real de gerente no site publicado — depende de sessão de gerente no Supabase externo e publicação.
+
+## CajuPay
+- [x] Integração PIX (código pronto)
+- [ ] Chaves de API e segredo do webhook (aguarda Richard)
+- [ ] Cadastro do webhook na CajuPay e teste real de R$ 2,00

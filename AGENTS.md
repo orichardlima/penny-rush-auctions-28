@@ -17,3 +17,4 @@
 
 - Manager influencer invites use `?convite=CODE`, separate from player referrals `?ref=CODE`; only the invite links a new affiliate as influencer. Why: players referred by a manager must not become influencers automatically.
 - Finance director dashboard filters/totals/status labels live in `src/lib/financeDirectorFilters.ts` and filter client-side over `finance_*` RPC lists; actions stay approve/reject only. Why: one tested definition for what each list and total shows.
+- CajuPay PIX deposits mirror MagenPay: service-only `cajupay_charges`, `cajupay_apply_paid` atomic confirmation, wake-on-enqueue recovery; the HMAC webhook only triggers a re-read of the payment from the CajuPay API. Why: signed events still never activate contracts from their own payload.
