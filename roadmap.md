@@ -128,3 +128,4 @@
 - [x] Integração PIX (código pronto)
 - [ ] Chaves de API e segredo do webhook (aguarda Richard)
 - [ ] Cadastro do webhook na CajuPay e teste real de R$ 2,00
+- [ ] Não ativar CajuPay como gateway principal até Richard concluir os testes
