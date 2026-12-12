@@ -135,5 +135,6 @@
 - [x] Preservar a conexão pessoal e marcar as cobranças existentes como antigas; teste de aviso de cobrança antiga concluída respondeu pago sem novo crédito.
 - [x] Manter novas cobranças na conta antiga por padrão; permitir jurídica apenas no teste de um usuário ou após aprovação geral.
 - [x] Publicar criação, consulta, aviso e recuperação usando a conta correspondente a cada cobrança; 4 testes aprovados.
-- [ ] Configurar a conta de teste e gerar um PIX controlado — Richard informou showdelances9@gmail.com, mas não há usuário com esse e-mail; aguarda concluir o cadastro ou indicar outra conta.
+- [x] Configurar o teste restrito para richardylima@gmail.com; showdelances9@gmail.com é o e-mail da própria conta jurídica e não foi usado como pagador.
+- [ ] Gerar e pagar um PIX real controlado — aguarda Richard concluir o teste; todos os demais clientes continuam na conta antiga.
 - [ ] Conferir nome empresarial/CNPJ no banco, pagamento, aviso, confirmação, saldo e duplicidade; liberar a jurídica para todos somente após aprovação de Richard.
