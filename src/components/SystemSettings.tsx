@@ -519,12 +519,13 @@ export const SystemSettings: React.FC = () => {
                 <SelectItem value="veopag">VeoPag</SelectItem>
                 <SelectItem value="magenpay">MagenPay</SelectItem>
                 <SelectItem value="cajupay">CajuPay</SelectItem>
+                <SelectItem value="mercadopago">Mercado Pago</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           <div className={`p-3 rounded-lg text-sm ${activeGateway === 'veopag' ? 'bg-blue-500/10 text-blue-700 border border-blue-500/20' : 'bg-purple-500/10 text-purple-700 border border-purple-500/20'}`}>
-            <strong>Ativo:</strong> {activeGateway === 'veopag' ? '🔵 VeoPag' : activeGateway === 'cajupay' ? '🟠 CajuPay' : '🟣 MagenPay'} — Todos os novos pagamentos PIX serão processados por este provedor.
+            <strong>Ativo:</strong> {activeGateway === 'veopag' ? '🔵 VeoPag' : activeGateway === 'cajupay' ? '🟠 CajuPay' : activeGateway === 'mercadopago' ? '🔷 Mercado Pago' : '🟣 MagenPay'} — Todos os novos pagamentos PIX serão processados por este provedor.
           </div>
 
           <Button
@@ -534,7 +535,7 @@ export const SystemSettings: React.FC = () => {
                 await updateSetting('active_payment_gateway', activeGateway);
                 toast({
                   title: "Gateway atualizado!",
-                  description: `Pagamentos PIX agora usam ${activeGateway === 'veopag' ? 'VeoPag' : activeGateway === 'cajupay' ? 'CajuPay' : 'MagenPay'}.`,
+                  description: `Pagamentos PIX agora usam ${activeGateway === 'veopag' ? 'VeoPag' : activeGateway === 'cajupay' ? 'CajuPay' : activeGateway === 'mercadopago' ? 'Mercado Pago' : 'MagenPay'}.`,
                 });
               } catch (error) {
                 toast({

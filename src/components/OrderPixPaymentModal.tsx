@@ -70,7 +70,7 @@ export const OrderPixPaymentModal = ({
     const pollingInterval = setInterval(async () => {
       if (paymentStatus !== 'pending') { clearInterval(pollingInterval); return; }
       try {
-        if (paymentData.gateway === 'magenpay') await supabase.functions.invoke('magen-check-status', {body: {txId: paymentData.paymentId, chargeId: paymentData.chargeId}});
+        if (['magenpay','cajupay','mercadopago'].includes(paymentData.gateway || '')) await supabase.functions.invoke('magen-check-status', {body: {txId: paymentData.paymentId, chargeId: paymentData.chargeId}});
         const { data } = await supabase
           .from('orders')
           .select('status')
@@ -107,7 +107,7 @@ export const OrderPixPaymentModal = ({
   const checkPaymentStatus = async () => {
     setChecking(true);
     try {
-      if (paymentData.gateway === 'magenpay') await supabase.functions.invoke('magen-check-status', {body: {txId: paymentData.paymentId, chargeId: paymentData.chargeId}});
+      if (['magenpay','cajupay','mercadopago'].includes(paymentData.gateway || '')) await supabase.functions.invoke('magen-check-status', {body: {txId: paymentData.paymentId, chargeId: paymentData.chargeId}});
       const { data } = await supabase
         .from('orders')
         .select('status')

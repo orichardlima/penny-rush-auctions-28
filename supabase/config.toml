@@ -93,3 +93,9 @@ verify_jwt = false
 
 [functions.cajupay-recover-payments]
 verify_jwt = false
+
+[functions.mercadopago-webhook]
+verify_jwt = false
+
+[functions.mercadopago-recover-payments]
+verify_jwt = false

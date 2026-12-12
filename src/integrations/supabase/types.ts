@@ -3491,6 +3491,92 @@ export type Database = {
         }
         Relationships: []
       }
+      mercadopago_charges: {
+        Row: {
+          amount: number
+          attempts: number
+          created_at: string
+          external_reference: string
+          id: string
+          last_error: string | null
+          lease_until: string | null
+          next_retry_at: string
+          payer_cpf: string
+          pix_copy_paste: string | null
+          processed_at: string | null
+          retry_until: string
+          snapshot: NonNullable<Json>
+          status: string
+          tx_id: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          attempts?: number
+          created_at?: string
+          external_reference: string
+          id?: string
+          last_error?: string | null
+          lease_until?: string | null
+          next_retry_at?: string
+          payer_cpf: string
+          pix_copy_paste?: string | null
+          processed_at?: string | null
+          retry_until?: string
+          snapshot: NonNullable<Json>
+          status?: string
+          tx_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          attempts?: number
+          created_at?: string
+          external_reference?: string
+          id?: string
+          last_error?: string | null
+          lease_until?: string | null
+          next_retry_at?: string
+          payer_cpf?: string
+          pix_copy_paste?: string | null
+          processed_at?: string | null
+          retry_until?: string
+          snapshot?: NonNullable<Json>
+          status?: string
+          tx_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      mercadopago_recovery_tickets: {
+        Row: {
+          created_at: string
+          expires_at: string
+          id: string
+          updated_at: string
+          used_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          updated_at?: string
+          used_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          updated_at?: string
+          used_at?: string | null
+        }
+        Relationships: []
+      }
       notifications: {
         Row: {
           created_at: string
@@ -8532,6 +8618,52 @@ export type Database = {
           p_repurchase_rate: number
         }
         Returns: Json
+      }
+      mercadopago_apply_paid: {
+        Args: {
+          p_amount: number
+          p_charge_id: string
+          p_confirmed_at?: string
+          p_cpf: string
+          p_tx_id: string
+        }
+        Returns: Json
+      }
+      mercadopago_claim_pending: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          amount: number
+          attempts: number
+          created_at: string
+          external_reference: string
+          id: string
+          last_error: string | null
+          lease_until: string | null
+          next_retry_at: string
+          payer_cpf: string
+          pix_copy_paste: string | null
+          processed_at: string | null
+          retry_until: string
+          snapshot: NonNullable<Json>
+          status: string
+          tx_id: string
+          updated_at: string
+          user_id: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "mercadopago_charges"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      mercadopago_consume_recovery_ticket: {
+        Args: { p_ticket: string }
+        Returns: boolean
+      }
+      mercadopago_refresh_recovery: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
       }
       notify_bid_expirations: {
         Args: Record<PropertyKey, never>

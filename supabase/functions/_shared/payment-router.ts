@@ -2,6 +2,7 @@ import { createVeopagDeposit } from './veopag-auth.ts'
 import { createMagenDeposit } from './magen-auth.ts'
 import { prepareMagenCharge, saveMagenCharge } from './magen-charge.ts'
 import { createCajuPix, saveCajuCharge } from './cajupay.ts'
+import { createMpPix, saveMpCharge } from './mercadopago.ts'
 
 interface DepositParams {
   amount: number
@@ -20,7 +21,7 @@ interface DepositResult {
   qrCodeBase64: string
   qrCodeUrl: string
   amount: number
-  gateway?: 'magenpay' | 'cajupay'
+  gateway?: 'magenpay' | 'cajupay' | 'mercadopago'
   chargeId?: string
   externalReference?: string
 }
@@ -47,6 +48,16 @@ export async function createDeposit(
     const r = await createCajuPix({ reference: params.externalId, amount: params.amount, description: params.description, name: prepared.payer_name, email: prepared.payer_email, document: prepared.payer_cpf, phone: prepared.payer_phone })
     const chargeId = await saveCajuCharge(supabase, prepared, params.externalId, r, params.amount)
     return { gateway: 'cajupay', chargeId, externalReference: params.externalId, transactionId: r.paymentId, status: 'pending', pixCopyPaste: r.pixCopyPaste, qrCodeBase64: '', qrCodeUrl: '', amount: params.amount }
+  }
+
+  if (gateway === 'mercadopago') {
+    const prepared = await prepareMagenCharge(supabase, params.externalId, params.amount, params.authorization, 'mercadopago_charges')
+    if (prepared.existing) {
+      return {gateway:'mercadopago',chargeId:prepared.existing.id,externalReference:params.externalId,transactionId:prepared.existing.tx_id,status:'pending',pixCopyPaste:prepared.existing.pix_copy_paste,qrCodeBase64:'',qrCodeUrl:'',amount:Number(prepared.existing.amount)}
+    }
+    const r = await createMpPix({ reference: params.externalId, amount: params.amount, description: params.description, name: prepared.payer_name, email: prepared.payer_email, document: prepared.payer_cpf })
+    const chargeId = await saveMpCharge(supabase, prepared, params.externalId, r, params.amount)
+    return { gateway: 'mercadopago', chargeId, externalReference: params.externalId, transactionId: r.paymentId, status: 'pending', pixCopyPaste: r.pixCopyPaste, qrCodeBase64: r.qrCodeBase64, qrCodeUrl: '', amount: params.amount }
   }
 
   if (gateway === 'magenpay') {
