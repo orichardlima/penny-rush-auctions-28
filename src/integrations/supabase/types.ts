@@ -1747,6 +1747,114 @@ export type Database = {
         }
         Relationships: []
       }
+      cajupay_charges: {
+        Row: {
+          amount: number
+          attempts: number
+          created_at: string
+          external_reference: string
+          id: string
+          last_error: string | null
+          lease_until: string | null
+          next_retry_at: string
+          payer_cpf: string
+          pix_copy_paste: string | null
+          processed_at: string | null
+          retry_until: string
+          snapshot: NonNullable<Json>
+          status: string
+          tx_id: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          attempts?: number
+          created_at?: string
+          external_reference: string
+          id?: string
+          last_error?: string | null
+          lease_until?: string | null
+          next_retry_at?: string
+          payer_cpf: string
+          pix_copy_paste?: string | null
+          processed_at?: string | null
+          retry_until?: string
+          snapshot: NonNullable<Json>
+          status?: string
+          tx_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          attempts?: number
+          created_at?: string
+          external_reference?: string
+          id?: string
+          last_error?: string | null
+          lease_until?: string | null
+          next_retry_at?: string
+          payer_cpf?: string
+          pix_copy_paste?: string | null
+          processed_at?: string | null
+          retry_until?: string
+          snapshot?: NonNullable<Json>
+          status?: string
+          tx_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      cajupay_recovery_tickets: {
+        Row: {
+          created_at: string
+          expires_at: string
+          id: string
+          updated_at: string
+          used_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          updated_at?: string
+          used_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          updated_at?: string
+          used_at?: string | null
+        }
+        Relationships: []
+      }
+      cajupay_webhook_events: {
+        Row: {
+          event_id: string
+          event_type: string
+          payment_id: string | null
+          received_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          event_id: string
+          event_type: string
+          payment_id?: string | null
+          received_at?: string
+        }
+        Update: {
+          event_id?: string
+          event_type?: string
+          payment_id?: string | null
+          received_at?: string
+        }
+        Relationships: []
+      }
       contract_acceptances: {
         Row: {
           accepted_at_client: string | null
@@ -7215,6 +7323,52 @@ export type Database = {
       }
       bot_tick: { Args: Record<PropertyKey, never>; Returns: undefined }
       bot_tick_safe: { Args: Record<PropertyKey, never>; Returns: undefined }
+      cajupay_apply_paid: {
+        Args: {
+          p_amount: number
+          p_charge_id: string
+          p_confirmed_at?: string
+          p_cpf: string
+          p_tx_id: string
+        }
+        Returns: Json
+      }
+      cajupay_claim_pending: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          amount: number
+          attempts: number
+          created_at: string
+          external_reference: string
+          id: string
+          last_error: string | null
+          lease_until: string | null
+          next_retry_at: string
+          payer_cpf: string
+          pix_copy_paste: string | null
+          processed_at: string | null
+          retry_until: string
+          snapshot: NonNullable<Json>
+          status: string
+          tx_id: string
+          updated_at: string
+          user_id: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "cajupay_charges"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      cajupay_consume_recovery_ticket: {
+        Args: { p_ticket: string }
+        Returns: boolean
+      }
+      cajupay_refresh_recovery: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       calculate_all_partner_weekly_scores: {
         Args: { p_week_start: string }
         Returns: Json

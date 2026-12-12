@@ -163,7 +163,7 @@ serve(async (req) => {
     const response = {
       purchaseId: purchaseData.id,
       paymentId: depositResult.transactionId,
-      ...(depositResult.gateway === 'magenpay' ? { gateway: 'magenpay', chargeId: depositResult.chargeId, externalReference: depositResult.externalReference } : {}),
+      ...(depositResult.gateway ? { gateway: depositResult.gateway, chargeId: depositResult.chargeId, externalReference: depositResult.externalReference } : {}),
       qrCodeBase64: depositResult.qrCodeBase64,
       qrCodeUrl: depositResult.qrCodeUrl,
       pixCopyPaste: depositResult.pixCopyPaste || null,

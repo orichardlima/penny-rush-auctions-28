@@ -1,6 +1,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.53.0'
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { confirmMagenCharge } from '../_shared/magen-confirm.ts'
+import { confirmCajuCharge } from '../_shared/cajupay.ts'
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), {status, headers: {...corsHeaders, 'Content-Type': 'application/json'}})
 Deno.serve(async req => {
@@ -17,7 +18,13 @@ Deno.serve(async req => {
     const sb = createClient(url,service)
     const {data: charge, error} = await sb.from('magenpay_charges').select('*').eq('tx_id',body.txId).eq('user_id',auth.user.id).maybeSingle()
     if (error) return json({error:'Charge lookup failed'},500)
-    if (!charge) return json({status:'pending',processed:false,message:'PIX não vinculado ao MagenPay'},200)
+    if (!charge) {
+      // Same status check for CajuPay charges, so the payment screens need no gateway-specific call.
+      const {data: caju} = await sb.from('cajupay_charges').select('*').eq('tx_id',body.txId).eq('user_id',auth.user.id).maybeSingle()
+      if (!caju) return json({status:'pending',processed:false,message:'PIX não vinculado ao MagenPay'},200)
+      if ((body.chargeId && body.chargeId !== caju.id) || (body.upgradeRef && body.upgradeRef !== caju.external_reference) || (body.purchaseId && body.purchaseId !== caju.snapshot.entity_id) || (body.intentId && body.intentId !== caju.snapshot.entity_id)) return json({error:'Payment reference mismatch'},400)
+      return json(await confirmCajuCharge(sb,caju))
+    }
     if ((body.chargeId && body.chargeId !== charge.id) || (body.upgradeRef && body.upgradeRef !== charge.external_reference) || (body.purchaseId && body.purchaseId !== charge.snapshot.entity_id) || (body.intentId && body.intentId !== charge.snapshot.entity_id)) return json({error:'Payment reference mismatch'},400)
     const result = await confirmMagenCharge(sb,charge)
     return json(result)

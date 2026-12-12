@@ -1,13 +1,13 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.53.0'
 
-export async function prepareMagenCharge(sb: any, reference: string, amount: number, authorization?: string) {
+export async function prepareMagenCharge(sb: any, reference: string, amount: number, authorization?: string, chargesTable = 'magenpay_charges') {
   const url = Deno.env.get('SUPABASE_URL'); const key = Deno.env.get('SUPABASE_ANON_KEY');
   if (!url || !key || !authorization?.startsWith('Bearer ')) throw new Error('Sessão obrigatória para gerar PIX MagenPay');
   const client = createClient(url, key);
   const { data, error } = await client.auth.getUser(authorization.slice(7));
   if (error || !data.user) throw new Error('Sessão inválida');
   const userId = data.user.id;
-  const { data: profile } = await sb.from('profiles').select('cpf, full_name, profile_complete, is_blocked').eq('user_id', userId).single();
+  const { data: profile } = await sb.from('profiles').select('cpf, full_name, email, phone, profile_complete, is_blocked').eq('user_id', userId).single();
   const cpf = String(profile?.cpf || '').replace(/\D/g, '');
   if (!profile?.profile_complete || profile.is_blocked || (cpf.length !== 11 && cpf.length !== 14)) throw new Error('Perfil incompleto ou bloqueado');
   const [type, id, target] = reference.split(':');
@@ -53,18 +53,18 @@ export async function prepareMagenCharge(sb: any, reference: string, amount: num
     }
   }
   if (!(expected > 0) || !Number.isFinite(amount) || Math.round(expected*100) !== Math.round(amount*100)) throw new Error('Valor do PIX divergente');
-  const {data: existing, error: lookupError} = await sb.from('magenpay_charges').select('*').eq('user_id',userId).eq('external_reference',reference).in('status',['pending','review']).order('created_at',{ascending:false}).limit(1).maybeSingle();
+  const {data: existing, error: lookupError} = await sb.from(chargesTable).select('*').eq('user_id',userId).eq('external_reference',reference).in('status',['pending','review']).order('created_at',{ascending:false}).limit(1).maybeSingle();
   if (lookupError) throw new Error('Não foi possível conferir cobranças anteriores');
   if (existing && (existing.status !== 'pending' || Number(existing.amount) !== expected || JSON.stringify(existing.snapshot) !== JSON.stringify(snapshot))) {
     // JSON object ordering is not a financial comparison; compare the source fields below instead.
     if (existing.status !== 'pending' || Number(existing.amount) !== expected || Object.entries(snapshot).some(([k,v]) => String(existing.snapshot[k]) !== String(v))) throw new Error('Cobrança anterior precisa de conferência');
   }
-  return { user_id: userId, payer_cpf: cpf, payer_name: profile.full_name, snapshot, existing };
+  return { user_id: userId, payer_cpf: cpf, payer_name: profile.full_name, payer_email: profile.email, payer_phone: profile.phone, snapshot, existing };
 }
 
 export async function saveMagenCharge(sb: any, prepared: Awaited<ReturnType<typeof prepareMagenCharge>>, reference: string, result: {transactionId: string; pixCopyPaste: string; amount: number}) {
   if (!/^[A-Za-z0-9_-]{8,100}$/.test(result.transactionId) || !result.pixCopyPaste) throw new Error('Resposta PIX MagenPay inválida');
-  const { payer_name: _name, existing: _existing, ...charge } = prepared;
+  const { payer_name: _name, payer_email: _email, payer_phone: _phone, existing: _existing, ...charge } = prepared;
   // Bind the entity before making its charge recoverable.
   const type = prepared.snapshot.type;
   const table = type === 'bid_purchase' ? 'bid_purchases' : type === 'partner_intent' ? 'partner_payment_intents' : type === 'order' ? 'orders' : null;
