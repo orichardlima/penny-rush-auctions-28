@@ -2,7 +2,7 @@ import { createVeopagDeposit } from './veopag-auth.ts'
 import { createMagenDeposit } from './magen-auth.ts'
 import { prepareMagenCharge, saveMagenCharge } from './magen-charge.ts'
 import { createCajuPix, saveCajuCharge } from './cajupay.ts'
-import { createMpPix, saveMpCharge } from './mercadopago.ts'
+import { createMpPix, saveMpCharge, selectMpConnectionSlot } from './mercadopago.ts'
 
 interface DepositParams {
   amount: number
@@ -55,8 +55,16 @@ export async function createDeposit(
     if (prepared.existing) {
       return {gateway:'mercadopago',chargeId:prepared.existing.id,externalReference:params.externalId,transactionId:prepared.existing.tx_id,status:'pending',pixCopyPaste:prepared.existing.pix_copy_paste,qrCodeBase64:'',qrCodeUrl:'',amount:Number(prepared.existing.amount)}
     }
-    const r = await createMpPix({ reference: params.externalId, amount: params.amount, description: params.description, name: prepared.payer_name, email: prepared.payer_email, document: prepared.payer_cpf })
-    const chargeId = await saveMpCharge(supabase, prepared, params.externalId, r, params.amount)
+    const { data: migrationSettings, error: migrationError } = await supabase
+      .from('system_settings')
+      .select('setting_key, setting_value')
+      .in('setting_key', ['mercadopago_account_mode', 'mercadopago_test_user_id'])
+    if (migrationError) throw new Error('Não foi possível verificar a conta do Mercado Pago')
+    const mode = migrationSettings?.find((s: any) => s.setting_key === 'mercadopago_account_mode')?.setting_value
+    const testUserId = migrationSettings?.find((s: any) => s.setting_key === 'mercadopago_test_user_id')?.setting_value
+    const connectionSlot = selectMpConnectionSlot(mode, testUserId, prepared.user_id)
+    const r = await createMpPix({ reference: params.externalId, amount: params.amount, description: params.description, name: prepared.payer_name, email: prepared.payer_email, document: prepared.payer_cpf, connectionSlot })
+    const chargeId = await saveMpCharge(supabase, prepared, params.externalId, r, params.amount, connectionSlot)
     return { gateway: 'mercadopago', chargeId, externalReference: params.externalId, transactionId: r.paymentId, status: 'pending', pixCopyPaste: r.pixCopyPaste, qrCodeBase64: r.qrCodeBase64, qrCodeUrl: '', amount: params.amount }
   }
 

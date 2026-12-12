@@ -129,3 +129,11 @@
 - [ ] Chaves de API e segredo do webhook (aguarda Richard)
 - [ ] Cadastro do webhook na CajuPay e teste real de R$ 2,00
 - [ ] Não ativar CajuPay como gateway principal até Richard concluir os testes
+
+## Migração Mercado Pago para conta jurídica — 12/12
+- [x] Conectar com segurança a nova aplicação e confirmar SHOW DE LANCES TECNOLOGIA LTDA, CNPJ 26.536.539/0001-53, pela API.
+- [x] Preservar a conexão pessoal e marcar as cobranças existentes como antigas; teste de aviso de cobrança antiga concluída respondeu pago sem novo crédito.
+- [x] Manter novas cobranças na conta antiga por padrão; permitir jurídica apenas no teste de um usuário ou após aprovação geral.
+- [x] Publicar criação, consulta, aviso e recuperação usando a conta correspondente a cada cobrança; 4 testes aprovados.
+- [ ] Configurar a conta de teste e gerar um PIX controlado — aguarda Richard informar o e-mail da conta de cliente.
+- [ ] Conferir nome empresarial/CNPJ no banco, pagamento, aviso, confirmação, saldo e duplicidade; liberar a jurídica para todos somente após aprovação de Richard.
