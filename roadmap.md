@@ -1,4 +1,5 @@
 # Acessibilidade visual — 14/12
+- [ ] Encerramento técnico aprovado em 14/12: página institucional e Central no menu/rodapé; atalho L; títulos; senha/autopreenchimento/colagem; comparativo consolidado; rotas; reversão; confirmação de ausência de mudanças no backend. Não publicar sem autorização expressa.
 - [x] Avisos para leitor de tela no leilão (próprio lance, perda de liderança, encerramento; sem fila, só leilão em foco) e resumo do leilão; 5 testes aprovados.
 - [x] Botão de lance sem nenhuma mudança de comportamento (proteção atual mantida).
 - [x] Aviso do QR Code PIX nas 3 janelas de PIX, sem ler o código; botões só com ícone com nome falado; link "Pular para o conteúdo" funcionando.
