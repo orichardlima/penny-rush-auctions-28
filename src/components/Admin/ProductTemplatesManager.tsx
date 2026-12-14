@@ -429,7 +429,7 @@ export const ProductTemplatesManager = () => {
                         alt="Preview" 
                         className="w-full h-48 object-cover rounded-lg border"
                       />
-                      <Button
+                      <Button aria-label="Remover"
                         type="button"
                         variant="destructive"
                         size="icon"
@@ -817,14 +817,14 @@ export const ProductTemplatesManager = () => {
                     </TableCell>
                     <TableCell className="text-right">
                       <div className="flex justify-end gap-1">
-                        <Button
+                        <Button aria-label="Editar"
                           variant="ghost"
                           size="icon"
                           onClick={() => handleOpenDialog(template.id)}
                         >
                           <Pencil className="h-4 w-4" />
                         </Button>
-                        <Button
+                        <Button aria-label="Excluir"
                           variant="ghost"
                           size="icon"
                           onClick={() => handleDelete(template.id)}

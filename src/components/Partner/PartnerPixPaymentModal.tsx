@@ -7,6 +7,7 @@ import { Copy, QrCode, Check, Clock, RefreshCw, Wallet, Zap } from "lucide-react
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { QRCodeSVG } from "qrcode.react";
+import { usePixAnnouncement } from "@/hooks/usePixAnnouncement";
 
 interface PartnerPixPaymentModalProps {
   open: boolean;
@@ -47,6 +48,7 @@ export const PartnerPixPaymentModal = ({
   const [checking, setChecking] = useState(false);
   const [paymentStatus, setPaymentStatus] = useState<'pending' | 'approved' | 'failed'>('pending');
   const { toast } = useToast();
+  usePixAnnouncement(open, !!paymentData.pixCopyPaste);
 
   // Real-time payment detection
   useEffect(() => {
@@ -262,7 +264,7 @@ export const PartnerPixPaymentModal = ({
                   </div>
                   <div className="flex justify-center">
                     {paymentData.pixCopyPaste && !paymentData.qrCodeBase64 ? (
-                      <QRCodeSVG value={paymentData.pixCopyPaste} size={192} />
+                      <QRCodeSVG value={paymentData.pixCopyPaste} size={192} role="img" aria-label="QR Code PIX para pagamento" />
                     ) : (
                       <img 
                         src={`data:image/png;base64,${paymentData.qrCodeBase64}`}

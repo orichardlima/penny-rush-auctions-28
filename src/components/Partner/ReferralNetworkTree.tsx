@@ -124,7 +124,7 @@ const TreeNode: React.FC<TreeNodeProps> = ({
         {/* Toggle button or spacer */}
         <div className="z-10 flex-shrink-0">
           {hasChildren ? (
-            <Button
+            <Button aria-label={isOpen ? "Ocultar indicados" : "Mostrar indicados"} aria-expanded={isOpen}
               variant="ghost"
               size="icon"
               className="h-10 w-10 rounded-full"
@@ -315,7 +315,7 @@ const ReferralNetworkTree: React.FC = () => {
               className="pl-9"
             />
           </div>
-          <Button 
+          <Button aria-label="Expandir todos" 
             variant="outline" 
             size="icon"
             onClick={expandAll}
@@ -323,7 +323,7 @@ const ReferralNetworkTree: React.FC = () => {
           >
             <ChevronsUpDown className="h-4 w-4" />
           </Button>
-          <Button 
+          <Button aria-label="Colapsar todos" 
             variant="outline" 
             size="icon"
             onClick={collapseAll}

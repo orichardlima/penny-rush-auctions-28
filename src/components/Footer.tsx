@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Gavel } from "lucide-react";
+import { AccessibilityMenu } from "@/components/AccessibilityMenu";
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -11,7 +12,7 @@ export const Footer = () => {
           {/* Logo e descrição */}
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <Gavel className="h-6 w-6" />
+              <Gavel className="h-6 w-6" aria-hidden="true" />
               <span className="text-lg font-semibold">Show de Lances</span>
             </div>
             <p className="text-sm opacity-90">
@@ -99,6 +100,8 @@ export const Footer = () => {
         {/* Copyright */}
         <div className="border-t border-primary-foreground/20 mt-8 pt-8 text-center text-sm opacity-75">
           © {currentYear} Show de Lances. Todos os direitos reservados.
+          <span className="mx-2" aria-hidden="true">·</span>
+          <AccessibilityMenu />
         </div>
       </div>
     </footer>

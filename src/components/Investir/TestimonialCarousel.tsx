@@ -99,7 +99,7 @@ export const TestimonialCarousel = () => {
 
             {/* Navigation */}
             <div className="flex items-center justify-center gap-4 pb-8">
-              <Button 
+              <Button aria-label="Anterior" 
                 variant="outline" 
                 size="icon" 
                 onClick={prevTestimonial}
@@ -122,7 +122,7 @@ export const TestimonialCarousel = () => {
                 ))}
               </div>
 
-              <Button 
+              <Button aria-label="Próximo" 
                 variant="outline" 
                 size="icon" 
                 onClick={nextTestimonial}

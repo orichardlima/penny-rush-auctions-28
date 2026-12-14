@@ -420,7 +420,7 @@ const AdCenterMaterialsManager: React.FC = () => {
                       <TableCell className="text-right">
                         <div className="flex justify-end gap-2">
                           {material.image_url && (
-                            <Button
+                            <Button aria-label="Ver"
                               variant="ghost"
                               size="icon"
                               onClick={() => window.open(material.image_url!, '_blank')}
@@ -431,7 +431,7 @@ const AdCenterMaterialsManager: React.FC = () => {
                           
                           <Dialog open={editingMaterial?.id === material.id} onOpenChange={(open) => !open && setEditingMaterial(null)}>
                             <DialogTrigger asChild>
-                              <Button
+                              <Button aria-label="Editar"
                                 variant="ghost"
                                 size="icon"
                                 onClick={() => handleEdit(material)}
@@ -545,7 +545,7 @@ const AdCenterMaterialsManager: React.FC = () => {
 
                           <AlertDialog>
                             <AlertDialogTrigger asChild>
-                              <Button variant="ghost" size="icon" className="text-red-600 hover:text-red-700">
+                              <Button aria-label="Excluir" variant="ghost" size="icon" className="text-red-600 hover:text-red-700">
                                 <Trash2 className="h-4 w-4" />
                               </Button>
                             </AlertDialogTrigger>

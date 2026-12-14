@@ -245,7 +245,7 @@ const EncerramentoDashboard: React.FC = () => {
               </div>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button variant="ghost" size="icon"><HelpCircle className="h-4 w-4" /></Button>
+                  <Button aria-label="Ajuda" variant="ghost" size="icon"><HelpCircle className="h-4 w-4" /></Button>
                 </TooltipTrigger>
                 <TooltipContent className="max-w-xs">
                   <p className="text-xs">

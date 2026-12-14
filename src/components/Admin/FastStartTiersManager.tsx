@@ -117,7 +117,7 @@ const FastStartTiersManager: React.FC = () => {
                     />
                   </TableCell>
                   <TableCell>
-                    <Button
+                    <Button aria-label="Excluir"
                       variant="ghost"
                       size="icon"
                       onClick={() => deleteTier(tier.id)}

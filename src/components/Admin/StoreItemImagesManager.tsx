@@ -176,10 +176,10 @@ export function StoreItemImagesManager({ itemId, onMainChange }: { itemId: strin
             <div key={r.id} className="relative group border rounded overflow-hidden">
               <img src={r.url} alt={r.alt || "Imagem do produto"} className="h-24 w-full object-cover" />
               <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
-                <Button type="button" size="icon" variant="secondary" className="h-7 w-7" onClick={() => setAsMain(r.url)} title="Definir como principal">
+                <Button aria-label="Definir como principal" type="button" size="icon" variant="secondary" className="h-7 w-7" onClick={() => setAsMain(r.url)} title="Definir como principal">
                   <Star className="h-3 w-3" />
                 </Button>
-                <Button type="button" size="icon" variant="destructive" className="h-7 w-7" onClick={() => remove(r.id)} title="Remover">
+                <Button aria-label="Excluir" type="button" size="icon" variant="destructive" className="h-7 w-7" onClick={() => remove(r.id)} title="Remover">
                   <Trash2 className="h-3 w-3" />
                 </Button>
               </div>

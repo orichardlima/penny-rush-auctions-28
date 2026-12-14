@@ -112,7 +112,7 @@ export const ManagerInfluencersTab = ({ managerAffiliateId, managerAffiliateCode
                         <div className="font-medium">{inf.full_name}</div>
                         <div className="flex items-center gap-1 mt-0.5">
                           <code className="text-[10px] bg-muted px-1.5 py-0.5 rounded">{inf.affiliate_code}</code>
-                          <Button
+                          <Button aria-label="Copiar"
                             variant="ghost"
                             size="icon"
                             className="h-5 w-5"
@@ -143,7 +143,7 @@ export const ManagerInfluencersTab = ({ managerAffiliateId, managerAffiliateCode
                       <TableCell>
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="icon" className="h-8 w-8">
+                            <Button aria-label="Mais opções" variant="ghost" size="icon" className="h-8 w-8">
                               <MoreHorizontal className="h-4 w-4" />
                             </Button>
                           </DropdownMenuTrigger>

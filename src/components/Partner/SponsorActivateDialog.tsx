@@ -292,7 +292,7 @@ const SponsorActivateDialog: React.FC<SponsorActivateDialogProps> = ({
             <div className="space-y-2">
               <label className="text-sm font-medium">Quantidade de cotas</label>
               <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
-                <Button
+                <Button aria-label="Diminuir quantidade"
                   type="button"
                   variant="outline"
                   size="icon"
@@ -303,7 +303,7 @@ const SponsorActivateDialog: React.FC<SponsorActivateDialogProps> = ({
                   <Minus className="h-4 w-4" />
                 </Button>
                 <span className="text-lg font-bold w-8 text-center">{cotas}</span>
-                <Button
+                <Button aria-label="Aumentar quantidade"
                   type="button"
                   variant="outline"
                   size="icon"

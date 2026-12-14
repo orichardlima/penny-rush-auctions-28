@@ -8,6 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { calculateBidBreakdown } from "@/utils/bidCalculations";
 import { QRCodeSVG } from "qrcode.react";
+import { usePixAnnouncement } from "@/hooks/usePixAnnouncement";
 
 interface PixPaymentModalProps {
   open: boolean;
@@ -40,6 +41,7 @@ export const PixPaymentModal = ({
   const [checking, setChecking] = useState(false);
   const [paymentStatus, setPaymentStatus] = useState<'pending' | 'approved' | 'failed'>('pending');
   const { toast } = useToast();
+  usePixAnnouncement(open, !!paymentData.pixCopyPaste, new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(packageInfo.price));
 
   // Real-time payment detection with dual strategy:
   // 1. Supabase realtime (works when webhook updates the DB - VeoPag)
@@ -274,7 +276,7 @@ export const PixPaymentModal = ({
                   </div>
                   <div className="flex justify-center">
                     {paymentData.pixCopyPaste && !paymentData.qrCodeBase64 && !paymentData.qrCodeUrl ? (
-                      <QRCodeSVG value={paymentData.pixCopyPaste} size={192} />
+                      <QRCodeSVG value={paymentData.pixCopyPaste} size={192} role="img" aria-label="QR Code PIX para pagamento" />
                     ) : (
                       <img 
                         src={paymentData.qrCodeUrl || `data:image/png;base64,${paymentData.qrCodeBase64}`}

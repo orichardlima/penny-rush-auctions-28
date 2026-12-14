@@ -58,11 +58,11 @@ export function CartDrawer({
                     {fmt(i.cost_points)} <span className="text-[10px] uppercase tracking-widest text-muted-foreground">pts</span>
                   </div>
                   <div className="flex items-center gap-2 mt-2">
-                    <Button size="icon" variant="outline" className="h-7 w-7" onClick={() => setQuantity(i.item_id, i.quantity - 1)}>
+                    <Button aria-label="Diminuir quantidade" size="icon" variant="outline" className="h-7 w-7" onClick={() => setQuantity(i.item_id, i.quantity - 1)}>
                       <Minus className="h-3 w-3" />
                     </Button>
                     <span className="text-sm w-6 text-center">{i.quantity}</span>
-                    <Button size="icon" variant="outline" className="h-7 w-7" disabled={i.quantity >= Math.min(i.stock_available, i.per_user_limit ?? Infinity)} onClick={() => setQuantity(i.item_id, i.quantity + 1)}>
+                    <Button aria-label="Aumentar quantidade" size="icon" variant="outline" className="h-7 w-7" disabled={i.quantity >= Math.min(i.stock_available, i.per_user_limit ?? Infinity)} onClick={() => setQuantity(i.item_id, i.quantity + 1)}>
                       <Plus className="h-3 w-3" />
                     </Button>
                     <span className="ml-auto text-xs text-muted-foreground">

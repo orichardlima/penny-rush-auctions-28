@@ -248,6 +248,7 @@ export function AffiliateReferralsList({ affiliateId }: AffiliateReferralsListPr
                                     size="icon"
                                     className="h-7 w-7"
                                     title={item.email}
+                                    aria-label="Copiar e-mail"
                                     onClick={() => copyToClipboard(item.email!, 'Email')}
                                   >
                                     <Mail className="h-3.5 w-3.5 text-muted-foreground" />
@@ -260,11 +261,12 @@ export function AffiliateReferralsList({ affiliateId }: AffiliateReferralsListPr
                                       size="icon"
                                       className="h-7 w-7"
                                       title={item.phone}
+                                      aria-label="Copiar telefone"
                                       onClick={() => copyToClipboard(item.phone!, 'Telefone')}
                                     >
                                       <Phone className="h-3.5 w-3.5 text-muted-foreground" />
                                     </Button>
-                                    <Button
+                                    <Button aria-label="WhatsApp"
                                       variant="ghost"
                                       size="icon"
                                       className="h-7 w-7"
@@ -297,7 +299,7 @@ export function AffiliateReferralsList({ affiliateId }: AffiliateReferralsListPr
                           </TableCell>
                           <TableCell className="md:hidden">
                             {item.referred_user_id && (
-                              <Button
+                              <Button aria-label="Mostrar ou ocultar detalhes"
                                 variant="ghost"
                                 size="icon"
                                 className="h-7 w-7"
@@ -320,7 +322,7 @@ export function AffiliateReferralsList({ affiliateId }: AffiliateReferralsListPr
                                   <div className="flex items-center gap-2">
                                     <Mail className="h-3.5 w-3.5 text-muted-foreground" />
                                     <span className="truncate flex-1 text-xs">{item.email}</span>
-                                    <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => copyToClipboard(item.email!, 'Email')}>
+                                    <Button aria-label="Copiar" variant="ghost" size="icon" className="h-6 w-6" onClick={() => copyToClipboard(item.email!, 'Email')}>
                                       <Copy className="h-3 w-3" />
                                     </Button>
                                   </div>
@@ -329,10 +331,10 @@ export function AffiliateReferralsList({ affiliateId }: AffiliateReferralsListPr
                                   <div className="flex items-center gap-2">
                                     <Phone className="h-3.5 w-3.5 text-muted-foreground" />
                                     <span className="text-xs">{item.phone}</span>
-                                    <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => copyToClipboard(item.phone!, 'Telefone')}>
+                                    <Button aria-label="Copiar" variant="ghost" size="icon" className="h-6 w-6" onClick={() => copyToClipboard(item.phone!, 'Telefone')}>
                                       <Copy className="h-3 w-3" />
                                     </Button>
-                                    <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => openWhatsApp(item.phone!)}>
+                                    <Button aria-label="Abrir WhatsApp" variant="ghost" size="icon" className="h-6 w-6" onClick={() => openWhatsApp(item.phone!)}>
                                       <MessageCircle className="h-3 w-3 text-emerald-600" />
                                     </Button>
                                   </div>

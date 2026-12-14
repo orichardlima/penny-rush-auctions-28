@@ -221,7 +221,7 @@ export const PredefinedWinnerCard: React.FC<PredefinedWinnerCardProps> = ({ auct
                       <div className="text-xs text-muted-foreground truncate">{p.email}</div>
                     </div>
                     {isLeading && <Badge className="bg-emerald-600 text-white text-[10px]">LIDERANDO</Badge>}
-                    <Button
+                    <Button aria-label="Remover"
                       size="icon"
                       variant="ghost"
                       onClick={() => handleRemove(p.user_id)}

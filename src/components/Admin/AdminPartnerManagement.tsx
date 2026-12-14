@@ -1945,7 +1945,7 @@ const AdminPartnerManagement = () => {
                             <p className="text-xs text-muted-foreground capitalize">{withdrawal.payment_details?.pix_key_type || '-'}</p>
                           </div>
                           {withdrawal.payment_details?.pix_key && (
-                            <Button
+                            <Button aria-label="Copiar"
                               variant="ghost"
                               size="icon"
                               className="h-7 w-7 shrink-0"
@@ -2105,7 +2105,7 @@ const AdminPartnerManagement = () => {
                         <p className="font-mono font-medium">{pixConfirmWithdrawal.payment_details?.pix_key || '-'}</p>
                       </div>
                       {pixConfirmWithdrawal.payment_details?.pix_key && (
-                        <Button variant="ghost" size="icon" className="h-8 w-8 shrink-0" onClick={() => copyToClipboard(pixConfirmWithdrawal.payment_details.pix_key, 'Chave PIX')}>
+                        <Button aria-label="Copiar" variant="ghost" size="icon" className="h-8 w-8 shrink-0" onClick={() => copyToClipboard(pixConfirmWithdrawal.payment_details.pix_key, 'Chave PIX')}>
                           <Copy className="h-4 w-4" />
                         </Button>
                       )}
@@ -2116,7 +2116,7 @@ const AdminPartnerManagement = () => {
                           <p className="text-xs text-muted-foreground">Titular</p>
                           <p className="font-medium">{pixConfirmWithdrawal.payment_details.holder_name}</p>
                         </div>
-                        <Button variant="ghost" size="icon" className="h-8 w-8 shrink-0" onClick={() => copyToClipboard(pixConfirmWithdrawal.payment_details.holder_name, 'Nome do titular')}>
+                        <Button aria-label="Copiar" variant="ghost" size="icon" className="h-8 w-8 shrink-0" onClick={() => copyToClipboard(pixConfirmWithdrawal.payment_details.holder_name, 'Nome do titular')}>
                           <Copy className="h-4 w-4" />
                         </Button>
                       </div>

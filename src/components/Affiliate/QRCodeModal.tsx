@@ -46,7 +46,7 @@ export function QRCodeModal({ affiliateLink, affiliateCode }: QRCodeModalProps) 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="icon">
+        <Button aria-label="Mostrar QR Code" variant="outline" size="icon">
           <QrCode className="h-4 w-4" />
         </Button>
       </DialogTrigger>

@@ -346,10 +346,10 @@ export default function AffiliateDashboard() {
                     readOnly
                     className="font-mono text-sm bg-background"
                   />
-                  <Button onClick={copyAffiliateLink} variant="outline" size="icon" title="Copiar link" disabled={partnerFinancialStatus !== 'paid'}>
+                  <Button aria-label="Copiar link" onClick={copyAffiliateLink} variant="outline" size="icon" title="Copiar link" disabled={partnerFinancialStatus !== 'paid'}>
                     <Copy className="h-4 w-4" />
                   </Button>
-                  <Button onClick={shareAffiliateLink} variant="outline" size="icon" title="Compartilhar" disabled={partnerFinancialStatus !== 'paid'}>
+                  <Button aria-label="Compartilhar" onClick={shareAffiliateLink} variant="outline" size="icon" title="Compartilhar" disabled={partnerFinancialStatus !== 'paid'}>
                     <Share2 className="h-4 w-4" />
                   </Button>
                   {partnerFinancialStatus === 'paid' && (
@@ -693,10 +693,10 @@ export default function AffiliateDashboard() {
                     readOnly
                     className="font-mono text-sm"
                   />
-                  <Button onClick={copyAffiliateLink} variant="outline" size="icon" disabled={partnerFinancialStatus !== 'paid'}>
+                  <Button aria-label="Copiar" onClick={copyAffiliateLink} variant="outline" size="icon" disabled={partnerFinancialStatus !== 'paid'}>
                     <Copy className="h-4 w-4" />
                   </Button>
-                  <Button onClick={shareAffiliateLink} variant="outline" size="icon" disabled={partnerFinancialStatus !== 'paid'}>
+                  <Button aria-label="Compartilhar" onClick={shareAffiliateLink} variant="outline" size="icon" disabled={partnerFinancialStatus !== 'paid'}>
                     <Share2 className="h-4 w-4" />
                   </Button>
                   {partnerFinancialStatus === 'paid' && (

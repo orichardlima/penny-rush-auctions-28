@@ -137,10 +137,10 @@ export const AffiliateMaterialsManager = () => {
                     </TableCell>
                     <TableCell className="text-right">{m.sort_order}</TableCell>
                     <TableCell className="text-right">
-                      <Button variant="ghost" size="icon" onClick={() => openEdit(m)}>
+                      <Button aria-label="Editar" variant="ghost" size="icon" onClick={() => openEdit(m)}>
                         <Edit className="h-4 w-4" />
                       </Button>
-                      <Button variant="ghost" size="icon" onClick={() => setDeleteId(m.id)}>
+                      <Button aria-label="Excluir" variant="ghost" size="icon" onClick={() => setDeleteId(m.id)}>
                         <Trash2 className="h-4 w-4 text-destructive" />
                       </Button>
                     </TableCell>

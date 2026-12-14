@@ -92,7 +92,7 @@ export const RevenueProjectionDashboard: React.FC = () => {
               <SelectItem value="12">Próximas 12 semanas</SelectItem>
             </SelectContent>
           </Select>
-          <Button onClick={refreshData} variant="outline" size="icon">
+          <Button aria-label="Atualizar" onClick={refreshData} variant="outline" size="icon">
             <RefreshCw className="h-4 w-4" />
           </Button>
         </div>

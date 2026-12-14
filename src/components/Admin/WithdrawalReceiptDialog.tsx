@@ -88,8 +88,8 @@ export function WithdrawalReceiptDialog({ withdrawalId, canEdit = true }: { with
             <div key={r.id} className="flex items-center justify-between gap-2 rounded border p-2 text-sm">
               <span className="truncate">{r.file_name} <span className="text-xs text-muted-foreground">({new Date(r.created_at).toLocaleString("pt-BR")})</span></span>
               <div className="flex gap-1">
-                <Button size="icon" variant="ghost" onClick={() => openFile(r)}><ExternalLink className="h-4 w-4" /></Button>
-                {canEdit && <Button size="icon" variant="ghost" onClick={() => remove(r)}><Trash2 className="h-4 w-4" /></Button>}
+                <Button aria-label="Abrir arquivo" size="icon" variant="ghost" onClick={() => openFile(r)}><ExternalLink className="h-4 w-4" /></Button>
+                {canEdit && <Button aria-label="Excluir" size="icon" variant="ghost" onClick={() => remove(r)}><Trash2 className="h-4 w-4" /></Button>}
               </div>
             </div>
           ))}

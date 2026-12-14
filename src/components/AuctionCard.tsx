@@ -8,6 +8,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { toZonedTime, format } from 'date-fns-tz';
 import { Clock, TrendingUp, Trophy } from 'lucide-react';
 import { FuryVaultDisplay } from '@/components/FuryVaultDisplay';
+import { useAuctionAnnouncements } from '@/hooks/useAuctionAnnouncements';
+import { auctionSummaryText } from '@/lib/a11yAnnouncer';
 
 interface AuctionCardProps {
   id: string;
@@ -135,8 +137,18 @@ export const AuctionCard = ({
   const { profile } = useAuth();
   const actualUserBids = profile?.bids_balance ?? userBids;
 
+  const summaryText = () => auctionSummaryText({
+    title, price: formatPrice(displayCurrentPrice), timeLeft: displayTimeLeft, status: displayStatus,
+    leader: displayRecentBidders[0] ?? null, bidCost: 'R$ 1,00', balance: actualUserBids,
+  });
+  const { markOwnBid, containerProps } = useAuctionAnnouncements(
+    { status: displayStatus, totalBids: displayTotalBids, balance: actualUserBids, winnerName: displayWinnerName },
+    summaryText,
+  );
+
   const handleBid = async () => {
     if (actualUserBids <= 0 || isBidding) return;
+    markOwnBid();
     setIsBidding(true);
     try {
       await onBid(id);
@@ -218,7 +230,8 @@ export const AuctionCard = ({
     <Card
       className="overflow-hidden border border-border/60 hover:border-primary/40 shadow-card hover:shadow-elegant transition-all duration-300 group h-full"
       role="article"
-      aria-labelledby={`auction-title-${id}`}>
+      aria-labelledby={`auction-title-${id}`}
+      {...containerProps}>
 
       <div className="relative aspect-[16/10] bg-gradient-to-br from-muted/10 to-muted/30">
         <img
@@ -247,7 +260,6 @@ export const AuctionCard = ({
             <div
               className={`rounded-xl px-4 py-3 transition-all duration-300 ${getTimerClasses().container}`}
               role="timer"
-              aria-live="polite"
               aria-label={`Tempo restante: ${displayTimeLeft} segundos`}>
 
                   <div className="flex items-center gap-2">
@@ -262,8 +274,7 @@ export const AuctionCard = ({
                 </div> :
 
             <div
-              className="rounded-xl px-4 py-3 bg-background border-2 border-yellow-500 text-yellow-600 shadow-lg"
-              aria-live="polite">
+              className="rounded-xl px-4 py-3 bg-background border-2 border-yellow-500 text-yellow-600 shadow-lg">
 
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full bg-yellow-500 animate-pulse" aria-hidden="true"></div>
@@ -288,6 +299,7 @@ export const AuctionCard = ({
 
           {title}
         </h3>
+        <p className="sr-only">Resumo do leilão: {summaryText()}</p>
         
         {description && (
           <p className="text-sm sm:text-base text-muted-foreground mb-2 line-clamp-2">

@@ -79,7 +79,7 @@ export const PartnerPlanCard: React.FC<PartnerPlanCardProps> = ({
           <div className="flex items-center justify-center gap-3 p-3 bg-muted/50 rounded-lg">
             <span className="text-sm font-medium text-muted-foreground">Cotas:</span>
             <div className="flex items-center gap-2">
-              <Button
+              <Button aria-label="Diminuir quantidade"
                 type="button"
                 variant="outline"
                 size="icon"
@@ -90,7 +90,7 @@ export const PartnerPlanCard: React.FC<PartnerPlanCardProps> = ({
                 <Minus className="h-4 w-4" />
               </Button>
               <span className="text-lg font-bold w-8 text-center">{cotas}</span>
-              <Button
+              <Button aria-label="Aumentar quantidade"
                 type="button"
                 variant="outline"
                 size="icon"
