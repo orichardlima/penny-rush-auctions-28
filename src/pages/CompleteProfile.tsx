@@ -225,18 +225,19 @@ const CompleteProfile = () => {
   return (
     <>
       <SEOHead title="Complete seu cadastro" description="Finalize seus dados para começar a participar dos leilões." />
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-transparent to-secondary/5 p-4">
+      <main className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/5 via-transparent to-secondary/5 p-4">
         <Card className="w-full max-w-2xl">
           <CardHeader className="text-center">
-            <CardTitle className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            <h1 className="text-2xl font-bold text-primary">
               Complete seu cadastro
-            </CardTitle>
+            </h1>
             <p className="text-muted-foreground">
               Precisamos de mais alguns dados para liberar seu acesso aos leilões.
             </p>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-6">
+                {Object.values(errors).some(Boolean) && <p role="alert" className="text-sm text-destructive">Revise os campos indicados antes de continuar.</p>}
               {sponsorName && (
                 <div className="p-4 bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg border border-primary/20">
                   <div className="flex items-center gap-3">
@@ -257,6 +258,7 @@ const CompleteProfile = () => {
                   {(['CPF', 'CNPJ'] as const).map((type) => (
                     <button
                       key={type}
+                      aria-pressed={documentType === type}
                       type="button"
                       onClick={() => {
                         setDocumentType(type);
@@ -279,7 +281,7 @@ const CompleteProfile = () => {
               {documentType === 'CNPJ' && (
                 <div className="space-y-2">
                   <Label htmlFor="companyName">Razão Social *</Label>
-                  <Input
+                  <Input aria-invalid={!!errors.companyName} aria-describedby={errors.companyName ? "companyName-error" : undefined}
                     id="companyName"
                     name="companyName"
                     value={form.companyName}
@@ -287,14 +289,14 @@ const CompleteProfile = () => {
                     required
                     className={errors.companyName ? 'border-destructive' : ''}
                   />
-                  {errors.companyName && <p className="text-sm text-destructive">{errors.companyName}</p>}
+                  {errors.companyName && <p id="companyName-error" className="text-sm text-destructive">{errors.companyName}</p>}
                 </div>
               )}
 
               {documentType === 'CPF' && (
                 <div className="space-y-2">
                   <Label htmlFor="fullName">Nome Completo *</Label>
-                  <Input
+                  <Input aria-invalid={!!errors.fullName} aria-describedby={errors.fullName ? "fullName-error" : undefined}
                     id="fullName"
                     name="fullName"
                     value={form.fullName}
@@ -302,14 +304,14 @@ const CompleteProfile = () => {
                     required
                     className={errors.fullName ? 'border-destructive' : ''}
                   />
-                  {errors.fullName && <p className="text-sm text-destructive">{errors.fullName}</p>}
+                  {errors.fullName && <p id="fullName-error" className="text-sm text-destructive">{errors.fullName}</p>}
                 </div>
               )}
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="cpf">{documentType} *</Label>
-                  <Input
+                  <Input aria-invalid={!!errors.cpf} aria-describedby={errors.cpf ? "cpf-error" : undefined}
                     id="cpf"
                     name="cpf"
                     value={form.cpf}
@@ -320,7 +322,7 @@ const CompleteProfile = () => {
                     required
                     className={errors.cpf ? 'border-destructive' : ''}
                   />
-                  {errors.cpf && <p className="text-sm text-destructive">{errors.cpf}</p>}
+                  {errors.cpf && <p id="cpf-error" className="text-sm text-destructive">{errors.cpf}</p>}
                   <FieldStatus
                     isValidating={isValidating.cpf}
                     isValid={form.cpf.length > 0 ? (documentType === 'CNPJ' ? validateCNPJ(form.cpf) : validateCPF(form.cpf)) : undefined}
@@ -336,7 +338,7 @@ const CompleteProfile = () => {
 
                 <div className="space-y-2">
                   <Label htmlFor="phone">Telefone *</Label>
-                  <Input
+                  <Input aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "phone-error" : undefined}
                     id="phone"
                     name="phone"
                     value={form.phone}
@@ -346,7 +348,7 @@ const CompleteProfile = () => {
                     required
                     className={errors.phone ? 'border-destructive' : ''}
                   />
-                  {errors.phone && <p className="text-sm text-destructive">{errors.phone}</p>}
+                  {errors.phone && <p id="phone-error" className="text-sm text-destructive">{errors.phone}</p>}
                 </div>
               </div>
 
@@ -355,26 +357,26 @@ const CompleteProfile = () => {
                 <Label>Data de Nascimento *</Label>
                 <div className="grid grid-cols-3 gap-2">
                   <Select value={birthDay} onValueChange={setBirthDay}>
-                    <SelectTrigger><SelectValue placeholder="Dia" /></SelectTrigger>
+                    <SelectTrigger aria-label="Dia de nascimento" aria-required="true" aria-invalid={!!errors.birthDate} aria-describedby={errors.birthDate ? "birthDate-error" : undefined}><SelectValue placeholder="Dia" /></SelectTrigger>
                     <SelectContent>{days.map((d) => <SelectItem key={d} value={d}>{d}</SelectItem>)}</SelectContent>
                   </Select>
                   <Select value={birthMonth} onValueChange={setBirthMonth}>
-                    <SelectTrigger><SelectValue placeholder="Mês" /></SelectTrigger>
+                    <SelectTrigger aria-label="Mês de nascimento" aria-required="true" aria-invalid={!!errors.birthDate} aria-describedby={errors.birthDate ? "birthDate-error" : undefined}><SelectValue placeholder="Mês" /></SelectTrigger>
                     <SelectContent>{months.map((m) => <SelectItem key={m} value={m}>{m}</SelectItem>)}</SelectContent>
                   </Select>
                   <Select value={birthYear} onValueChange={setBirthYear}>
-                    <SelectTrigger><SelectValue placeholder="Ano" /></SelectTrigger>
+                    <SelectTrigger aria-label="Ano de nascimento" aria-required="true" aria-invalid={!!errors.birthDate} aria-describedby={errors.birthDate ? "birthDate-error" : undefined}><SelectValue placeholder="Ano" /></SelectTrigger>
                     <SelectContent>{years.map((y) => <SelectItem key={y} value={y}>{y}</SelectItem>)}</SelectContent>
                   </Select>
                 </div>
-                {errors.birthDate && <p className="text-sm text-destructive">{errors.birthDate}</p>}
+                {errors.birthDate && <p id="birthDate-error" className="text-sm text-destructive">{errors.birthDate}</p>}
               </div>
               )}
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="space-y-2 md:col-span-1">
                   <Label htmlFor="cep">CEP *</Label>
-                  <Input
+                  <Input aria-invalid={!!errors.cep} aria-describedby={errors.cep ? "cep-error" : undefined}
                     id="cep"
                     name="cep"
                     value={form.cep}
@@ -386,18 +388,20 @@ const CompleteProfile = () => {
                     className={errors.cep ? 'border-destructive' : ''}
                   />
                   {loadingAddress && <p className="text-xs text-muted-foreground">Buscando endereço...</p>}
-                  {errors.cep && <p className="text-sm text-destructive">{errors.cep}</p>}
+                  {errors.cep && <p id="cep-error" className="text-sm text-destructive">{errors.cep}</p>}
                 </div>
                 <div className="space-y-2 md:col-span-2">
                   <Label htmlFor="street">Rua *</Label>
-                  <Input id="street" name="street" value={form.street} onChange={handleChange} required className={errors.street ? 'border-destructive' : ''} />
+                  <Input aria-invalid={!!errors.street} aria-describedby={errors.street ? "street-error" : undefined} id="street" name="street" value={form.street} onChange={handleChange} required className={errors.street ? 'border-destructive' : ''} />
+                  {errors.street && <p id="street-error" className="text-sm text-destructive">{errors.street}</p>}
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="number">Número *</Label>
-                  <Input id="number" name="number" value={form.number} onChange={handleChange} required className={errors.number ? 'border-destructive' : ''} />
+                  <Input aria-invalid={!!errors.number} aria-describedby={errors.number ? "number-error" : undefined} id="number" name="number" value={form.number} onChange={handleChange} required className={errors.number ? 'border-destructive' : ''} />
+                  {errors.number && <p id="number-error" className="text-sm text-destructive">{errors.number}</p>}
                 </div>
                 <div className="space-y-2 md:col-span-2">
                   <Label htmlFor="complement">Complemento</Label>
@@ -408,15 +412,18 @@ const CompleteProfile = () => {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="neighborhood">Bairro *</Label>
-                  <Input id="neighborhood" name="neighborhood" value={form.neighborhood} onChange={handleChange} required className={errors.neighborhood ? 'border-destructive' : ''} />
+                  <Input aria-invalid={!!errors.neighborhood} aria-describedby={errors.neighborhood ? "neighborhood-error" : undefined} id="neighborhood" name="neighborhood" value={form.neighborhood} onChange={handleChange} required className={errors.neighborhood ? 'border-destructive' : ''} />
+                  {errors.neighborhood && <p id="neighborhood-error" className="text-sm text-destructive">{errors.neighborhood}</p>}
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="city">Cidade *</Label>
-                  <Input id="city" name="city" value={form.city} onChange={handleChange} required className={errors.city ? 'border-destructive' : ''} />
+                  <Input aria-invalid={!!errors.city} aria-describedby={errors.city ? "city-error" : undefined} id="city" name="city" value={form.city} onChange={handleChange} required className={errors.city ? 'border-destructive' : ''} />
+                  {errors.city && <p id="city-error" className="text-sm text-destructive">{errors.city}</p>}
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="state">UF *</Label>
-                  <Input id="state" name="state" value={form.state} onChange={handleChange} maxLength={2} required className={errors.state ? 'border-destructive' : ''} />
+                  <Input aria-invalid={!!errors.state} aria-describedby={errors.state ? "state-error" : undefined} id="state" name="state" value={form.state} onChange={handleChange} maxLength={2} required className={errors.state ? 'border-destructive' : ''} />
+                  {errors.state && <p id="state-error" className="text-sm text-destructive">{errors.state}</p>}
                 </div>
               </div>
 
@@ -438,7 +445,7 @@ const CompleteProfile = () => {
             </form>
           </CardContent>
         </Card>
-      </div>
+      </main>
     </>
   );
 };

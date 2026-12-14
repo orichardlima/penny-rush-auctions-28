@@ -47,9 +47,9 @@ const STATUS_OPTIONS = ['Pendente', 'Aprovado', 'Pago', 'Recusado', 'Cancelado']
 
 const FilterBar = ({ f, set, statuses = STATUS_OPTIONS }: { f: Filters; set: (f: Filters) => void; statuses?: string[] }) => (
   <div className="flex flex-wrap items-end gap-2">
-    <Input className="h-9 w-56" placeholder="Buscar nome, e-mail, documento ou PIX" value={f.search || ''} onChange={e => set({ ...f, search: e.target.value })} />
+    <Input aria-label="Buscar nome, e-mail, documento ou PIX" className="h-9 w-56" placeholder="Buscar nome, e-mail, documento ou PIX" value={f.search || ''} onChange={e => set({ ...f, search: e.target.value })} />
     <Select value={f.preset} onValueChange={v => set({ ...f, preset: v as Filters['preset'] })}>
-      <SelectTrigger className="h-9 w-40"><SelectValue /></SelectTrigger>
+      <SelectTrigger aria-label="Período" className="h-9 w-40"><SelectValue /></SelectTrigger>
       <SelectContent>
         <SelectItem value="today">Hoje</SelectItem><SelectItem value="7d">Últimos 7 dias</SelectItem>
         <SelectItem value="30d">Últimos 30 dias</SelectItem><SelectItem value="month">Este mês</SelectItem>
@@ -62,11 +62,11 @@ const FilterBar = ({ f, set, statuses = STATUS_OPTIONS }: { f: Filters; set: (f:
     </>}
     {statuses.length > 0 && (
       <Select value={f.status || 'all'} onValueChange={v => set({ ...f, status: v })}>
-        <SelectTrigger className="h-9 w-36"><SelectValue /></SelectTrigger>
+        <SelectTrigger aria-label="Status" className="h-9 w-36"><SelectValue /></SelectTrigger>
         <SelectContent><SelectItem value="all">Todos os status</SelectItem>{statuses.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent>
       </Select>)}
-    <Input type="number" className="h-9 w-28" placeholder="Valor mín." value={f.min || ''} onChange={e => set({ ...f, min: e.target.value })} />
-    <Input type="number" className="h-9 w-28" placeholder="Valor máx." value={f.max || ''} onChange={e => set({ ...f, max: e.target.value })} />
+    <Input aria-label="Valor mínimo" type="number" className="h-9 w-28" placeholder="Valor mín." value={f.min || ''} onChange={e => set({ ...f, min: e.target.value })} />
+    <Input aria-label="Valor máximo" type="number" className="h-9 w-28" placeholder="Valor máx." value={f.max || ''} onChange={e => set({ ...f, max: e.target.value })} />
     <Button variant="ghost" size="sm" onClick={() => set(emptyFilters)}>Limpar filtros</Button>
   </div>
 );
@@ -87,10 +87,10 @@ const DataList = ({ cols, rows, file, loading }: { cols: Col[]; rows: any[]; fil
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between text-sm text-muted-foreground">
-        <span>{rows.length} registro(s)</span>
+        <span role="status" aria-live="polite" aria-atomic="true">{loading ? "Carregando registros…" : `${rows.length} registro(s)`}</span>
         <Button variant="outline" size="sm" onClick={exportCsv} disabled={!rows.length}><Download className="h-4 w-4 mr-1" />Exportar planilha (CSV)</Button>
       </div>
-      <div className="overflow-x-auto"><Table>
+      <div className="overflow-x-auto"><Table aria-label={file.replace(/-/g, " ")} aria-busy={!!loading}>
         <TableHeader><TableRow>{cols.map(c => <TableHead key={c.label}>{c.label}</TableHead>)}</TableRow></TableHeader>
         <TableBody>
           {rows.length > 0 && <TableRow className="bg-muted/50 font-semibold">{cols.map((c, i) => <TableCell key={c.label}>{i === 0 ? 'Total' : c.total?.(rows) ?? ''}</TableCell>)}</TableRow>}
@@ -113,7 +113,8 @@ const money = (key: string, label: string): Col => ({ label, cell: r => brl(r[ke
 type Nav = (tab: string, sub?: string) => void;
 
 const SummaryCard = ({ label, value, hint, onClick }: { label: string; value: string; hint: string; onClick?: () => void }) => (
-  <Card className={onClick ? 'cursor-pointer transition-colors hover:bg-muted/50' : ''} onClick={onClick}>
+  <Card className={onClick ? 'cursor-pointer transition-colors hover:bg-muted/50' : ''} onClick={onClick} role={onClick ? 'button' : undefined} tabIndex={onClick ? 0 : undefined}
+    onKeyDown={onClick ? e => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onClick(); } } : undefined}>
     <CardContent className="p-4 space-y-1">
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className="text-2xl font-semibold">{value}</p>
@@ -282,7 +283,7 @@ const Withdrawals = ({ sub, setSub }: { sub: string; setSub: (s: string) => void
         <TabsList className="flex-wrap h-auto">
           {SUBS.map(s => <TabsTrigger key={s.v} value={s.v}>{s.label}{s.v !== 'all' && ` (${count(pw.data, s.match) + count(aw.data, s.match)})`}</TabsTrigger>)}
         </TabsList>
-      </Tabs>
+      <TabsContent value={sub} className="space-y-6">
       <FilterBar f={f} set={setF} statuses={[]} />
 
       <Card><CardHeader><Title help="Valor = pedido do parceiro. Líquido = valor após a taxa de saque, que é o que deve ser transferido. Clique em Detalhes para ver de onde vem o valor.">Saques de parceiros</Title></CardHeader><CardContent>
@@ -296,12 +297,14 @@ const Withdrawals = ({ sub, setSub }: { sub: string; setSub: (s: string) => void
       <Card><CardHeader className="space-y-3"><Title help="Repasses semanais creditados aos contratos dos parceiros.">Repasses semanais</Title><FilterBar f={fp} set={setFp} statuses={['Pago', 'Pendente', 'Cancelado']} /></CardHeader><CardContent>
         <DataList cols={payCols} rows={payRows} file="repasses" loading={po.isLoading} />
       </CardContent></Card>
+      </TabsContent>
+      </Tabs>
 
       <Dialog open={!!reject} onOpenChange={o => !o && setReject(null)}>
         <DialogContent>
           <DialogHeader><DialogTitle>Recusar saque</DialogTitle>
             <DialogDescription>{reject?.row.name} · {brl(reject?.row.amount)}. O valor volta para o saldo e o motivo fica registrado.</DialogDescription></DialogHeader>
-          <Textarea placeholder="Motivo da recusa (obrigatório)" value={reason} onChange={e => setReason(e.target.value)} />
+          <Textarea aria-label="Motivo da recusa (obrigatório)" aria-required="true" placeholder="Motivo da recusa (obrigatório)" value={reason} onChange={e => setReason(e.target.value)} />
           <DialogFooter>
             <Button variant="outline" onClick={() => setReject(null)}>Cancelar</Button>
             <Button variant="destructive" disabled={!reason.trim() || busy === reject?.row.id} onClick={confirmReject}>Confirmar recusa</Button>
@@ -373,7 +376,7 @@ const Contracts = () => {
       <Title help="Aporte = valor investido. Recebido = o que o contrato já gerou. Teto = limite máximo de ganhos do contrato. Contas Demo não representam investimento real.">Contratos</Title>
       <div className="flex flex-wrap gap-2">
         <FilterBar f={f} set={setF} statuses={['Ativo', 'Encerrado', 'Suspenso', 'Cancelado']} />
-        <Select value={kind} onValueChange={setKind}><SelectTrigger className="h-9 w-48"><SelectValue /></SelectTrigger>
+        <Select value={kind} onValueChange={setKind}><SelectTrigger aria-label="Tipo de conta" className="h-9 w-48"><SelectValue /></SelectTrigger>
           <SelectContent><SelectItem value="all">Todas as contas</SelectItem><SelectItem value="real">Só com investimento</SelectItem><SelectItem value="demo">Só Demo</SelectItem></SelectContent></Select>
       </div>
     </CardHeader><CardContent>
@@ -395,7 +398,7 @@ const FinanceDirectorDashboard = () => {
   const nav: Nav = (t, s) => { setTab(t); if (s) setSub(s); };
   return (
     <TooltipProvider>
-      <div className="container mx-auto px-4 py-6 space-y-4">
+      <main className="container mx-auto px-4 py-6 space-y-4">
         <div>
           <h1 className="text-2xl font-bold">Painel Financeiro</h1>
           <p className="text-sm text-muted-foreground">Acompanhe entradas, saques, repasses e contratos. Use os filtros de cada lista e exporte para planilha quando precisar.</p>
@@ -412,7 +415,7 @@ const FinanceDirectorDashboard = () => {
           <TabsContent value="purchases"><Purchases /></TabsContent>
           <TabsContent value="contracts"><Contracts /></TabsContent>
         </Tabs>
-      </div>
+      </main>
     </TooltipProvider>
   );
 };

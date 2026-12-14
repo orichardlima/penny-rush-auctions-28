@@ -279,8 +279,8 @@ export function AffiliateWithdrawalSection({ affiliateId, commissionBalance, pix
             </div>
 
             <div className="space-y-2">
-              <Label>Valor do saque (R$)</Label>
-              <Input
+              <Label htmlFor="affiliate-withdrawal-amount">Valor do saque (R$)</Label>
+              <Input id="affiliate-withdrawal-amount"
                 type="number"
                 placeholder={`Mínimo ${effectiveMin.toFixed(2)}`}
                 value={amount}
@@ -329,12 +329,12 @@ export function AffiliateWithdrawalSection({ affiliateId, commissionBalance, pix
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="space-y-2">
-              <Label>Tipo de chave</Label>
+              <Label htmlFor="affiliate-pix-type">Tipo de chave</Label>
               <Select
                 value={pixForm.pix_key_type}
                 onValueChange={(v) => setPixForm(prev => ({ ...prev, pix_key_type: v as AffiliatePixDetails['pix_key_type'] }))}
               >
-                <SelectTrigger>
+                <SelectTrigger id="affiliate-pix-type">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -348,8 +348,8 @@ export function AffiliateWithdrawalSection({ affiliateId, commissionBalance, pix
             </div>
 
             <div className="space-y-2">
-              <Label>Chave PIX</Label>
-              <Input
+              <Label htmlFor="affiliate-pix-key">Chave PIX</Label>
+              <Input id="affiliate-pix-key"
                 placeholder="Digite sua chave PIX"
                 value={pixForm.pix_key}
                 onChange={(e) => setPixForm(prev => ({ ...prev, pix_key: e.target.value }))}
@@ -357,8 +357,8 @@ export function AffiliateWithdrawalSection({ affiliateId, commissionBalance, pix
             </div>
 
             <div className="space-y-2">
-              <Label>Nome do titular</Label>
-              <Input
+              <Label htmlFor="affiliate-pix-holder">Nome do titular</Label>
+              <Input id="affiliate-pix-holder"
                 placeholder="Nome completo do titular"
                 value={pixForm.holder_name || ''}
                 onChange={(e) => setPixForm(prev => ({ ...prev, holder_name: e.target.value }))}

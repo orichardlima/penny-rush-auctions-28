@@ -40,14 +40,14 @@ const FinanceDirectorAccessCard = () => {
       <CardHeader><CardTitle className="text-base">Diretores Financeiros</CardTitle></CardHeader>
       <CardContent className="space-y-3">
         <div className="flex flex-col sm:flex-row gap-2">
-          <Input placeholder="E-mail da conta" value={email} onChange={e => setEmail(e.target.value)} />
+          <Input aria-label="E-mail da conta para liberar acesso financeiro" placeholder="E-mail da conta" value={email} onChange={e => setEmail(e.target.value)} />
           <Button onClick={grant} disabled={!email.trim()}>Dar acesso</Button>
         </div>
         {directors.length === 0 ? <p className="text-sm text-muted-foreground">Nenhum diretor financeiro.</p> :
           directors.map((d: any) => (
             <div key={d.user_id} className="flex items-center justify-between gap-2 text-sm">
               <span>{d.full_name} · {d.email}</span>
-              <Button size="sm" variant="outline" onClick={() => setRole(d.user_id, false)}>Remover</Button>
+              <Button aria-label={`Remover acesso financeiro de ${d.full_name}`} size="sm" variant="outline" onClick={() => setRole(d.user_id, false)}>Remover</Button>
             </div>
           ))}
       </CardContent>

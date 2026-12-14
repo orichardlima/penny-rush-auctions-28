@@ -342,6 +342,7 @@ export default function AffiliateDashboard() {
                 {/* Input com o link */}
                 <div className="flex gap-2">
                   <Input
+                    aria-label="Seu link de indicação"
                     value={affiliateLink}
                     readOnly
                     className="font-mono text-sm bg-background"
@@ -544,8 +545,9 @@ export default function AffiliateDashboard() {
                       Insira o código de afiliado da pessoa que deseja vincular como influencer na sua rede.
                     </p>
                     <div>
-                      <label className="text-sm font-medium">Código do Afiliado</label>
+                      <label htmlFor="affiliate-invite-code" className="text-sm font-medium">Código do Afiliado</label>
                       <Input
+                        id="affiliate-invite-code"
                         value={inviteCode}
                         onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
                         placeholder="Ex: ABC123"
@@ -689,6 +691,7 @@ export default function AffiliateDashboard() {
               <CardContent className="space-y-4">
                 <div className="flex gap-2">
                   <Input
+                    aria-label="Seu link de indicação"
                     value={affiliateLink}
                     readOnly
                     className="font-mono text-sm"

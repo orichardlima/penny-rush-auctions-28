@@ -209,7 +209,7 @@ const UserDashboard = () => {
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-background to-muted/50">
       <Header userBids={profile?.bids_balance || 0} onBuyBids={() => {}} />
       
-      <div className="container mx-auto px-4 py-8 space-y-8">
+      <main className="container mx-auto px-4 py-8 space-y-8">
         {/* Welcome bonus notification */}
         <SignupBonusWelcome />
 
@@ -672,7 +672,7 @@ const UserDashboard = () => {
           </TabsContent>
 
         </Tabs>
-      </div>
+      </main>
       
       <Footer />
     </div>

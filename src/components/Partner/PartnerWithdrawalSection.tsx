@@ -426,6 +426,7 @@ const PartnerWithdrawalSection: React.FC<PartnerWithdrawalSectionProps> = ({ con
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
+                    aria-pressed={withdrawalSource === 'partnership_repass'}
                     onClick={() => setWithdrawalSource('partnership_repass')}
                     disabled={availableBalance <= 0}
                     className={`text-left rounded-lg border px-3 py-2 transition ${
@@ -446,6 +447,7 @@ const PartnerWithdrawalSection: React.FC<PartnerWithdrawalSectionProps> = ({ con
                   </button>
                   <button
                     type="button"
+                    aria-pressed={withdrawalSource === 'network_bonus'}
                     onClick={() => setWithdrawalSource('network_bonus')}
                     disabled={bonusAvailable <= 0}
                     className={`text-left rounded-lg border px-3 py-2 transition ${
@@ -470,6 +472,7 @@ const PartnerWithdrawalSection: React.FC<PartnerWithdrawalSectionProps> = ({ con
                 {availableBalance > 0 && bonusAvailable > 0 && (
                   <button
                     type="button"
+                    aria-pressed={withdrawalSource === 'mixed'}
                     onClick={() => setWithdrawalSource('mixed')}
                     className={`w-full text-left rounded-lg border px-3 py-2 transition ${
                       withdrawalSource === 'mixed'
@@ -498,6 +501,8 @@ const PartnerWithdrawalSection: React.FC<PartnerWithdrawalSectionProps> = ({ con
                     <Label htmlFor="amount">Valor do Saque</Label>
                     <Input
                       id="amount"
+                      aria-invalid={parsedAmount > sourceMax}
+                      aria-describedby={parsedAmount > sourceMax ? "partner-withdrawal-limit partner-withdrawal-error" : "partner-withdrawal-limit"}
                       type="number"
                       step="0.01"
                       min={wSettings.partnerMinWithdrawal}
@@ -506,11 +511,11 @@ const PartnerWithdrawalSection: React.FC<PartnerWithdrawalSectionProps> = ({ con
                       onChange={(e) => setWithdrawalAmount(e.target.value)}
                       placeholder={`Mínimo ${wSettings.partnerMinWithdrawal.toFixed(2)}`}
                     />
-                    <p className="text-[11px] text-muted-foreground">
+                    <p id="partner-withdrawal-limit" className="text-[11px] text-muted-foreground">
                       Disponível nesta origem: {formatPrice(sourceMax)}
                     </p>
                     {parsedAmount > sourceMax && (
-                      <p className="text-[11px] text-destructive">
+                      <p id="partner-withdrawal-error" className="text-[11px] text-destructive">
                         Valor acima do saldo disponível na origem selecionada.
                       </p>
                     )}

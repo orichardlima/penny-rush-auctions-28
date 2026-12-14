@@ -200,17 +200,17 @@ export const UserProfileEditor: React.FC<Props> = ({
         </CardHeader>
         <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <Label>{(readonlyData as any).document_type === 'CNPJ' ? 'Razão social' : 'Nome completo'}</Label>
-            <Input value={readonlyData.full_name} disabled readOnly />
+            <Label htmlFor="up-name">{(readonlyData as any).document_type === 'CNPJ' ? 'Razão social' : 'Nome completo'}</Label>
+            <Input id="up-name" value={readonlyData.full_name} disabled readOnly />
           </div>
           <div>
-            <Label>{(readonlyData as any).document_type === 'CNPJ' ? 'CNPJ' : 'CPF'}</Label>
-            <Input value={readonlyData.cpf ? ((readonlyData as any).document_type === 'CNPJ' ? formatCNPJ(readonlyData.cpf) : formatCPF(readonlyData.cpf)) : ''} disabled readOnly />
+            <Label htmlFor="up-document">{(readonlyData as any).document_type === 'CNPJ' ? 'CNPJ' : 'CPF'}</Label>
+            <Input id="up-document" value={readonlyData.cpf ? ((readonlyData as any).document_type === 'CNPJ' ? formatCNPJ(readonlyData.cpf) : formatCPF(readonlyData.cpf)) : ''} disabled readOnly />
           </div>
           {(readonlyData as any).document_type !== 'CNPJ' && (
             <div>
-              <Label>Data de nascimento</Label>
-              <Input
+              <Label htmlFor="up-birth">Data de nascimento</Label>
+              <Input id="up-birth"
                 value={readonlyData.birth_date ? new Date(readonlyData.birth_date).toLocaleDateString('pt-BR') : ''}
                 disabled
                 readOnly
@@ -241,6 +241,8 @@ export const UserProfileEditor: React.FC<Props> = ({
                   type="button"
                   variant="outline"
                   onClick={handleSaveEmail}
+                  aria-label={savingEmail ? "Atualizando e-mail" : "Atualizar e-mail"}
+                  aria-busy={savingEmail}
                   disabled={savingEmail || email.trim().toLowerCase() === originalEmail.trim().toLowerCase()}
                 >
                   {savingEmail ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Atualizar'}

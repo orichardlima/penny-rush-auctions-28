@@ -5,7 +5,9 @@
 - [x] Botão "Acessibilidade" no rodapé (texto maior, alto contraste, reduzir animações, atalho L), tudo desligado por padrão; respeita "reduzir movimento" do aparelho.
 - [x] Roteiro de validação com NVDA/VoiceOver/TalkBack nos Arquivos.
 - [x] Contraste do dourado nos textos: tom mais escuro nos fundos claros; botões, ícones e destaques preservados.
-- [ ] Revisão de campos e erros em cadastro, saque e painéis do parceiro/afiliado/admin; medição antes/depois de desempenho.
+- [x] Revisão de campos e erros: cadastro/conclusão PF/PJ, saques e PIX de parceiro/afiliado, perfil, filtros e teclado financeiro; correções só de apresentação. Cenários públicos e financeiro/conclusão com dados fictícios passaram no axe; saques/perfil/admin ainda dependem de sessão real.
+- [x] Medição exploratória antes/depois na home e entrada (4 amostras após aquecimento por fase), relatório e roteiro v2 nos Arquivos; sem conclusão de desempenho de produção.
+- [ ] Validar painéis com sessões reais de parceiro/afiliado/admin/diretor — sessão indisponível neste Supabase externo.
 - [ ] Testes com leitores de tela reais — feitos pela equipe com o roteiro.
 
 # Bônus de Início Rápido duplicados na rede — 21/11

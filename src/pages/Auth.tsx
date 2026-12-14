@@ -515,9 +515,9 @@ const Auth = () => {
         <main className="flex-1 flex items-center justify-center bg-gradient-to-br from-primary/5 via-transparent to-secondary/5 p-4">
           <Card className="w-full max-w-2xl">
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+          <h1 className="text-2xl font-bold text-primary">
             Show de Lances
-          </CardTitle>
+          </h1>
           <p className="text-muted-foreground">
             Entre ou cadastre-se para participar dos leilões
           </p>
@@ -633,6 +633,7 @@ const Auth = () => {
             
             <TabsContent value="signup">
               <form onSubmit={handleSignUp} className="space-y-6">
+                {Object.values(errors).some(Boolean) && <p role="alert" className="text-sm text-destructive">Revise os campos indicados antes de continuar.</p>}
                 {/* Banner de Quem Indicou */}
                 {sponsorName && (
                   <div className="p-4 bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg border border-primary/20">
@@ -662,14 +663,14 @@ const Auth = () => {
 
                 {/* Dados cadastrais */}
                 <div className="space-y-4">
-                  <h3 className="text-lg font-semibold">{docType === 'CNPJ' ? 'Dados da Empresa' : 'Dados Pessoais'}</h3>
+                  <h2 className="text-lg font-semibold">{docType === 'CNPJ' ? 'Dados da Empresa' : 'Dados Pessoais'}</h2>
 
                   {docType === 'CPF' && (
                     <div className="space-y-2">
                       <Label htmlFor="fullName">Nome Completo *</Label>
                       <div className="relative">
                         <User className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                        <Input
+                        <Input aria-invalid={!!errors.fullName} aria-describedby={errors.fullName ? "fullName-error" : undefined}
                           id="fullName"
                           name="fullName"
                           type="text"
@@ -681,7 +682,7 @@ const Auth = () => {
                           required
                         />
                       </div>
-                      {errors.fullName && <p className="text-sm text-destructive">{errors.fullName}</p>}
+                      {errors.fullName && <p id="fullName-error" className="text-sm text-destructive">{errors.fullName}</p>}
                     </div>
                   )}
 
@@ -691,6 +692,7 @@ const Auth = () => {
                       {(['CPF', 'CNPJ'] as const).map((t) => (
                         <Button
                           key={t}
+                          aria-pressed={docType === t}
                           type="button"
                           variant={docType === t ? 'default' : 'outline'}
                           onClick={() => {
@@ -712,7 +714,7 @@ const Auth = () => {
                   {docType === 'CNPJ' && (
                     <div className="space-y-2">
                       <Label htmlFor="companyName">Razão Social *</Label>
-                      <Input
+                      <Input aria-invalid={!!errors.companyName} aria-describedby={errors.companyName ? "companyName-error" : undefined}
                         id="companyName"
                         name="companyName"
                         type="text"
@@ -723,14 +725,14 @@ const Auth = () => {
                         maxLength={200}
                         required
                       />
-                      {errors.companyName && <p className="text-sm text-destructive">{errors.companyName}</p>}
+                      {errors.companyName && <p id="companyName-error" className="text-sm text-destructive">{errors.companyName}</p>}
                     </div>
                   )}
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="cpf">{docType} *</Label>
-                      <Input
+                      <Input aria-invalid={!!errors.cpf} aria-describedby={errors.cpf ? "cpf-error" : undefined}
                         id="cpf"
                         name="cpf"
                         type="text"
@@ -743,7 +745,7 @@ const Auth = () => {
                         aria-label={`Digite seu ${docType}`}
                         required
                       />
-                      {errors.cpf && <p className="text-sm text-destructive">{errors.cpf}</p>}
+                      {errors.cpf && <p id="cpf-error" className="text-sm text-destructive">{errors.cpf}</p>}
                       <FieldStatus
                         isValidating={isValidating.cpf}
                         isValid={formData.cpf.length > 0 ? isValidDoc(formData.cpf) : undefined}
@@ -763,7 +765,7 @@ const Auth = () => {
 
                     <div className="space-y-2">
                       <Label htmlFor="phone">Telefone *</Label>
-                      <Input
+                      <Input aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "phone-error" : undefined}
                         id="phone"
                         name="phone"
                         type="text"
@@ -775,7 +777,7 @@ const Auth = () => {
                         aria-label="Digite seu telefone com DDD"
                         required
                       />
-                      {errors.phone && <p className="text-sm text-destructive">{errors.phone}</p>}
+                      {errors.phone && <p id="phone-error" className="text-sm text-destructive">{errors.phone}</p>}
                     </div>
                   </div>
 
@@ -789,7 +791,7 @@ const Auth = () => {
                           setFormData(prev => ({ ...prev, birthDate: `${birthYear}-${birthMonth}-${val}` }));
                         }
                       }}>
-                        <SelectTrigger className={errors.birthDate ? "border-destructive" : ""}>
+                        <SelectTrigger aria-label="Dia de nascimento" aria-required="true" aria-invalid={!!errors.birthDate} aria-describedby={errors.birthDate ? "birthDate-error" : undefined} className={errors.birthDate ? "border-destructive" : ""}>
                           <SelectValue placeholder="Dia" />
                         </SelectTrigger>
                         <SelectContent>
@@ -817,7 +819,7 @@ const Auth = () => {
                           setFormData(prev => ({ ...prev, birthDate: `${birthYear}-${val}-${adjustedDay}` }));
                         }
                       }}>
-                        <SelectTrigger className={errors.birthDate ? "border-destructive" : ""}>
+                        <SelectTrigger aria-label="Mês de nascimento" aria-required="true" aria-invalid={!!errors.birthDate} aria-describedby={errors.birthDate ? "birthDate-error" : undefined} className={errors.birthDate ? "border-destructive" : ""}>
                           <SelectValue placeholder="Mês" />
                         </SelectTrigger>
                         <SelectContent>
@@ -840,7 +842,7 @@ const Auth = () => {
                           }
                         }
                       }}>
-                        <SelectTrigger className={errors.birthDate ? "border-destructive" : ""}>
+                        <SelectTrigger aria-label="Ano de nascimento" aria-required="true" aria-invalid={!!errors.birthDate} aria-describedby={errors.birthDate ? "birthDate-error" : undefined} className={errors.birthDate ? "border-destructive" : ""}>
                           <SelectValue placeholder="Ano" />
                         </SelectTrigger>
                         <SelectContent>
@@ -855,7 +857,7 @@ const Auth = () => {
                         </SelectContent>
                       </Select>
                     </div>
-                    {errors.birthDate && <p className="text-sm text-destructive">{errors.birthDate}</p>}
+                    {errors.birthDate && <p id="birthDate-error" className="text-sm text-destructive">{errors.birthDate}</p>}
                   </div>
                   )}
                 </div>
@@ -866,12 +868,12 @@ const Auth = () => {
                 <div className="space-y-4">
                   <div className="flex items-center gap-2">
                     <MapPin className="h-5 w-5" />
-                    <h3 className="text-lg font-semibold">Endereço para Entrega</h3>
+                    <h2 className="text-lg font-semibold">Endereço para Entrega</h2>
                   </div>
 
                   <div className="space-y-2">
                     <Label htmlFor="cep">CEP *</Label>
-                    <Input
+                    <Input aria-invalid={!!errors.cep} aria-describedby={errors.cep ? "cep-error" : undefined}
                       id="cep"
                       name="cep"
                       type="text"
@@ -884,14 +886,14 @@ const Auth = () => {
                       aria-label="Digite seu CEP"
                       required
                     />
-                    {errors.cep && <p className="text-sm text-destructive">{errors.cep}</p>}
+                    {errors.cep && <p id="cep-error" className="text-sm text-destructive">{errors.cep}</p>}
                     {loadingAddress && <p className="text-sm text-muted-foreground">Buscando endereço...</p>}
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="md:col-span-2 space-y-2">
                       <Label htmlFor="street">Logradouro *</Label>
-                      <Input
+                      <Input aria-invalid={!!errors.street} aria-describedby={errors.street ? "street-error" : undefined}
                         id="street"
                         name="street"
                         type="text"
@@ -902,12 +904,12 @@ const Auth = () => {
                         aria-label="Digite sua rua ou avenida"
                         required
                       />
-                      {errors.street && <p className="text-sm text-destructive">{errors.street}</p>}
+                      {errors.street && <p id="street-error" className="text-sm text-destructive">{errors.street}</p>}
                     </div>
 
                     <div className="space-y-2">
                       <Label htmlFor="number">Número *</Label>
-                      <Input
+                      <Input aria-invalid={!!errors.number} aria-describedby={errors.number ? "number-error" : undefined}
                         id="number"
                         name="number"
                         type="text"
@@ -918,7 +920,7 @@ const Auth = () => {
                         aria-label="Digite o número do endereço"
                         required
                       />
-                      {errors.number && <p className="text-sm text-destructive">{errors.number}</p>}
+                      {errors.number && <p id="number-error" className="text-sm text-destructive">{errors.number}</p>}
                     </div>
                   </div>
 
@@ -938,7 +940,7 @@ const Auth = () => {
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="neighborhood">Bairro *</Label>
-                      <Input
+                      <Input aria-invalid={!!errors.neighborhood} aria-describedby={errors.neighborhood ? "neighborhood-error" : undefined}
                         id="neighborhood"
                         name="neighborhood"
                         type="text"
@@ -949,12 +951,12 @@ const Auth = () => {
                         aria-label="Digite seu bairro"
                         required
                       />
-                      {errors.neighborhood && <p className="text-sm text-destructive">{errors.neighborhood}</p>}
+                      {errors.neighborhood && <p id="neighborhood-error" className="text-sm text-destructive">{errors.neighborhood}</p>}
                     </div>
 
                     <div className="space-y-2">
                       <Label htmlFor="city">Cidade *</Label>
-                      <Input
+                      <Input aria-invalid={!!errors.city} aria-describedby={errors.city ? "city-error" : undefined}
                         id="city"
                         name="city"
                         type="text"
@@ -965,12 +967,12 @@ const Auth = () => {
                         aria-label="Digite sua cidade"
                         required
                       />
-                      {errors.city && <p className="text-sm text-destructive">{errors.city}</p>}
+                      {errors.city && <p id="city-error" className="text-sm text-destructive">{errors.city}</p>}
                     </div>
 
                     <div className="space-y-2">
                       <Label htmlFor="state">Estado *</Label>
-                      <Input
+                      <Input aria-invalid={!!errors.state} aria-describedby={errors.state ? "state-error" : undefined}
                         id="state"
                         name="state"
                         type="text"
@@ -982,7 +984,7 @@ const Auth = () => {
                         aria-label="Digite seu estado (UF)"
                         required
                       />
-                      {errors.state && <p className="text-sm text-destructive">{errors.state}</p>}
+                      {errors.state && <p id="state-error" className="text-sm text-destructive">{errors.state}</p>}
                     </div>
                   </div>
                 </div>
@@ -991,13 +993,13 @@ const Auth = () => {
 
                 {/* Dados de Acesso */}
                 <div className="space-y-4">
-                  <h3 className="text-lg font-semibold">Dados de Acesso</h3>
+                  <h2 className="text-lg font-semibold">Dados de Acesso</h2>
                   
                    <div className="space-y-2">
                      <Label htmlFor="email-signup">Email *</Label>
                      <div className="relative">
                        <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                       <Input
+                       <Input aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined}
                          id="email-signup"
                          name="email"
                          type="email"
@@ -1010,7 +1012,7 @@ const Auth = () => {
                          required
                        />
                      </div>
-                     {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
+                     {errors.email && <p id="email-error" className="text-sm text-destructive">{errors.email}</p>}
                      <FieldStatus
                        isValidating={isValidating.email}
                        isValid={formData.email.length > 0 ? formData.email.includes('@') : undefined}
@@ -1032,7 +1034,7 @@ const Auth = () => {
                     <Label htmlFor="password-signup">Senha *</Label>
                     <div className="relative">
                       <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                      <Input
+                      <Input aria-invalid={!!errors.password} aria-describedby={errors.password ? "password-error" : undefined}
                         id="password-signup"
                         name="password"
                         type={showPassword ? "text" : "password"}
@@ -1052,7 +1054,7 @@ const Auth = () => {
                         {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                       </button>
                     </div>
-                    {errors.password && <p className="text-sm text-destructive">{errors.password}</p>}
+                    {errors.password && <p id="password-error" className="text-sm text-destructive">{errors.password}</p>}
                   </div>
                 </div>
                 {searchParams.get('ref') && (validationState.email?.exists || validationState.cpf?.exists) && (

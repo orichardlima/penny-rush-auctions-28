@@ -129,7 +129,7 @@ const AdminDashboard = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background to-muted/50">
-      <div className="container mx-auto px-4 py-8">
+      <main className="container mx-auto px-4 py-8">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
           <div className="min-w-0">
             <h1 className="text-2xl sm:text-4xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
@@ -383,7 +383,7 @@ const AdminDashboard = () => {
             )}
           </TabsContent>
         </Tabs>
-      </div>
+      </main>
       <Footer />
     </div>
   );
