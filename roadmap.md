@@ -1,5 +1,7 @@
 # Acessibilidade visual — 14/12
-- [ ] Encerramento técnico aprovado em 14/12: página institucional e Central no menu/rodapé; atalho L; títulos; senha/autopreenchimento/colagem; comparativo consolidado; rotas; reversão; confirmação de ausência de mudanças no backend. Não publicar sem autorização expressa.
+- [x] Encerramento técnico aprovado integralmente em 14/12: Central `/acessibilidade` no menu/rodapé; atalho L desligado/configurável e inerte na digitação; títulos sem saltos; senha/autopreenchimento/colagem; 29 rotas de conteúdo com axe sem violações nos estados simulados; 3 redirecionamentos não avaliados; testes funcionais e 10 testes unitários aprovados; relatório consolidado com desempenho e reversão. Backend inalterado; não publicado.
+- [ ] Publicar a versão final somente com autorização expressa de Richard.
+- [ ] Após a entrega, equipe inicia validação prática com pessoas com deficiência visual; novas correções somente por necessidades reais identificadas.
 - [x] Avisos para leitor de tela no leilão (próprio lance, perda de liderança, encerramento; sem fila, só leilão em foco) e resumo do leilão; 5 testes aprovados.
 - [x] Botão de lance sem nenhuma mudança de comportamento (proteção atual mantida).
 - [x] Aviso do QR Code PIX nas 3 janelas de PIX, sem ler o código; botões só com ícone com nome falado; link "Pular para o conteúdo" funcionando.

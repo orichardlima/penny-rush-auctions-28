@@ -118,7 +118,7 @@ const EncerramentoDashboard: React.FC = () => {
       <Card>
         <CardContent className="py-12 text-center space-y-3">
           <FileText className="h-10 w-10 mx-auto text-muted-foreground" />
-          <h2 className="text-lg font-semibold">Nenhum encerramento encontrado</h2>
+          <h1 className="text-lg font-semibold">Nenhum encerramento encontrado</h1>
           <p className="text-sm text-muted-foreground max-w-md mx-auto">
             Você não possui solicitação de encerramento antecipado registrada.
           </p>
@@ -240,7 +240,7 @@ const EncerramentoDashboard: React.FC = () => {
           <CardHeader>
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle>Detalhamento Financeiro</CardTitle>
+                <CardTitle as="h2">Detalhamento Financeiro</CardTitle>
                 <CardDescription>Conta transparente do cálculo do estorno.</CardDescription>
               </div>
               <Tooltip>
@@ -333,7 +333,7 @@ const EncerramentoDashboard: React.FC = () => {
         {/* Histórico de payouts */}
         <Card>
           <CardHeader>
-            <CardTitle>Histórico de Payouts Semanais Recebidos</CardTitle>
+            <CardTitle as="h2">Histórico de Payouts Semanais Recebidos</CardTitle>
             <CardDescription>Todos os repasses semanais pagos durante a vigência do contrato.</CardDescription>
           </CardHeader>
           <CardContent>
@@ -381,7 +381,7 @@ const EncerramentoDashboard: React.FC = () => {
         {referralBonuses.length > 0 && (
           <Card>
             <CardHeader>
-              <CardTitle>Bônus de Indicação Recebidos</CardTitle>
+              <CardTitle as="h2">Bônus de Indicação Recebidos</CardTitle>
               <CardDescription>Comissões geradas pela sua rede durante o contrato.</CardDescription>
             </CardHeader>
             <CardContent>
@@ -416,7 +416,7 @@ const EncerramentoDashboard: React.FC = () => {
         {/* Dados do contrato encerrado */}
         <Card>
           <CardHeader>
-            <CardTitle>Contrato Encerrado</CardTitle>
+            <CardTitle as="h2">Contrato Encerrado</CardTitle>
             <CardDescription>Resumo do contrato que foi liquidado.</CardDescription>
           </CardHeader>
           <CardContent>
@@ -465,7 +465,7 @@ const EncerramentoDashboard: React.FC = () => {
         {/* Próximos passos */}
         <Card className="print:hidden">
           <CardHeader>
-            <CardTitle>Próximos Passos</CardTitle>
+            <CardTitle as="h2">Próximos Passos</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

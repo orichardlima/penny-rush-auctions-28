@@ -28,7 +28,7 @@ export function PointsHistoryList({ entries, loading }: { entries: LedgerEntry[]
   return (
     <Card>
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-base">
+        <CardTitle as="h2" className="flex items-center gap-2 text-base">
           <History className="h-4 w-4 text-primary" />
           Histórico de movimentações
         </CardTitle>

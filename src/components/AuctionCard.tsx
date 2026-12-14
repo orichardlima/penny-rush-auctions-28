@@ -32,6 +32,7 @@ interface AuctionCardProps {
   finished_at?: string;
   winnerId?: string;
   winnerName?: string;
+  titleAs?: "h2" | "h3";
 }
 
 export const AuctionCard = ({
@@ -54,7 +55,8 @@ export const AuctionCard = ({
   starts_at,
   finished_at,
   winnerId,
-  winnerName
+  winnerName,
+  titleAs: Title = "h3"
 }: AuctionCardProps) => {
   const [isBidding, setIsBidding] = useState(false);
 
@@ -293,12 +295,12 @@ export const AuctionCard = ({
       </div>
       
       <div className="p-4 sm:p-5">
-        <h3
+        <Title
           id={`auction-title-${id}`}
           className="font-semibold text-xl sm:text-xl mb-1 sm:mb-2 text-foreground">
 
           {title}
-        </h3>
+        </Title>
         <p className="sr-only">Resumo do leilão: {summaryText()}</p>
         
         {description && (

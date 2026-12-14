@@ -3,8 +3,16 @@ import { Badge } from "@/components/ui/badge";
 import { Trophy, User, Calendar } from "lucide-react";
 import { useRecentWinners } from "@/hooks/useRecentWinners";
 
-export const RecentWinners = () => {
+interface RecentWinnersProps {
+  titleAs?: "h1" | "h2";
+}
+
+export const RecentWinners = ({ titleAs = "h2" }: RecentWinnersProps) => {
   const { winners, loading, error } = useRecentWinners();
+  const Title = titleAs;
+  const WinnerTitle = titleAs === "h1" ? "h2" : "h3";
+  const ProductTitle = titleAs === "h1" ? "h3" : "h4";
+  const CalloutTitle = titleAs === "h1" ? "h2" : "h3";
 
   const formatPrice = (priceInReais: number) => {
     return new Intl.NumberFormat('pt-BR', {
@@ -19,9 +27,9 @@ export const RecentWinners = () => {
     <section className="py-16 bg-muted/30" id="vencedores">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
+          <Title className="text-3xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
             Vencedores Recentes
-          </h2>
+          </Title>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Veja quem está ganhando produtos incríveis por preços surreais! 
             Você pode ser o próximo da lista.
@@ -37,7 +45,7 @@ export const RecentWinners = () => {
                     {winner.avatar}
                   </div>
                   <div>
-                    <h3 className="font-semibold">{winner.name}</h3>
+                    <WinnerTitle className="font-semibold">{winner.name}</WinnerTitle>
                     <div className="flex items-center text-xs text-muted-foreground">
                       <Calendar className="w-3 h-3 mr-1" />
                       {winner.date}
@@ -48,7 +56,7 @@ export const RecentWinners = () => {
               </div>
 
               <div className="mb-4">
-                <h4 className="font-medium text-foreground mb-2">{winner.product}</h4>
+                <ProductTitle className="font-medium text-foreground mb-2">{winner.product}</ProductTitle>
                 <div className="flex justify-between text-sm mb-2">
                   <span className="text-muted-foreground">Preço original:</span>
                   <span className="line-through text-muted-foreground">{formatPrice(winner.originalPrice)}</span>
@@ -85,7 +93,7 @@ export const RecentWinners = () => {
         <div className="text-center mt-12">
           <div className="bg-gradient-primary text-primary-foreground rounded-lg p-6 max-w-md mx-auto">
             <Trophy className="w-8 h-8 mx-auto mb-3" />
-            <h3 className="text-lg font-semibold mb-2">Seja Você o Próximo!</h3>
+            <CalloutTitle className="text-lg font-semibold mb-2">Seja Você o Próximo!</CalloutTitle>
             <p className="text-sm opacity-90">
               Milhares de pessoas já economizaram mais de R$ 2 milhões em produtos. 
               Sua vez chegou!

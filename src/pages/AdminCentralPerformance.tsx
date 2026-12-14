@@ -50,7 +50,7 @@ const AdminCentralPerformance: React.FC = () => {
       <SEOHead title="Central de Performance — Admin" description="Painel administrativo em modo relatório." />
       <Header />
 
-      <div className="container mx-auto px-4 py-6 flex-1 space-y-6">
+      <main className="container mx-auto px-4 py-6 flex-1 space-y-6">
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
@@ -171,7 +171,7 @@ const AdminCentralPerformance: React.FC = () => {
           <TabsContent value="ranking">
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">Ranking de parceiros — pontos da semana</CardTitle>
+                <CardTitle as="h2" className="text-base">Ranking de parceiros — pontos da semana</CardTitle>
                 <CardDescription>
                   Ordem por total de pontos. O nome exibido é o identificador real do parceiro
                   (nome do perfil, e-mail ou código de afiliado). Dados apenas para relatório.
@@ -221,7 +221,7 @@ const AdminCentralPerformance: React.FC = () => {
           <TabsContent value="eligibility">
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">Elegibilidade simulada</CardTitle>
+                <CardTitle as="h2" className="text-base">Elegibilidade simulada</CardTitle>
                 <CardDescription>
                   Quem passaria caso a Central estivesse ativada. Não gera repasse.
                   O parceiro é identificado pelo nome real, e-mail ou código de afiliado.
@@ -267,7 +267,7 @@ const AdminCentralPerformance: React.FC = () => {
           <TabsContent value="antifraud">
             <Card>
               <CardHeader>
-                <CardTitle className="text-base flex items-center gap-2"><ShieldAlert className="w-4 h-4" /> Anti-fraude</CardTitle>
+                <CardTitle as="h2" className="text-base flex items-center gap-2"><ShieldAlert className="w-4 h-4" /> Anti-fraude</CardTitle>
                 <CardDescription>Últimas 50 flags detectadas. Nenhuma ação automática.</CardDescription>
               </CardHeader>
               <CardContent className="overflow-x-auto">
@@ -310,7 +310,7 @@ const AdminCentralPerformance: React.FC = () => {
           <TabsContent value="audit">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <Card>
-                <CardHeader><CardTitle className="text-base">Logs de auditoria</CardTitle></CardHeader>
+                <CardHeader><CardTitle as="h2" className="text-base">Logs de auditoria</CardTitle></CardHeader>
                 <CardContent className="overflow-x-auto">
                   <Table>
                     <TableHeader>
@@ -335,7 +335,7 @@ const AdminCentralPerformance: React.FC = () => {
               </Card>
 
               <Card>
-                <CardHeader><CardTitle className="text-base">Backfill pendências</CardTitle></CardHeader>
+                <CardHeader><CardTitle as="h2" className="text-base">Backfill pendências</CardTitle></CardHeader>
                 <CardContent className="overflow-x-auto">
                   <Table>
                     <TableHeader>
@@ -364,7 +364,7 @@ const AdminCentralPerformance: React.FC = () => {
           <TabsContent value="inconsistencies">
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">Inconsistências detectadas</CardTitle>
+                <CardTitle as="h2" className="text-base">Inconsistências detectadas</CardTitle>
                 <CardDescription>Diagnóstico da semana selecionada.</CardDescription>
               </CardHeader>
               <CardContent>
@@ -383,7 +383,7 @@ const AdminCentralPerformance: React.FC = () => {
             </Card>
           </TabsContent>
         </Tabs>
-      </div>
+      </main>
 
       <Footer />
     </div>

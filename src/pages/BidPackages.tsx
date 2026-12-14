@@ -59,7 +59,7 @@ const BidPackagesPage = () => {
           </Link>
         </div>
         
-        <BidPackagesComponent onPurchase={handlePurchasePackage} />
+        <BidPackagesComponent onPurchase={handlePurchasePackage} titleAs="h1" />
         
         {paymentModal.open && paymentModal.paymentData && paymentModal.packageInfo && paymentModal.purchaseId && (
           <PixPaymentModal

@@ -40,7 +40,7 @@ const Help = ({ text }: { text: string }) => (
 );
 
 const Title = ({ children, help }: { children: React.ReactNode; help?: string }) => (
-  <CardTitle className="text-base flex items-center gap-2">{children}{help && <Help text={help} />}</CardTitle>
+  <CardTitle as="h2" className="text-base flex items-center gap-2">{children}{help && <Help text={help} />}</CardTitle>
 );
 
 const STATUS_OPTIONS = ['Pendente', 'Aprovado', 'Pago', 'Recusado', 'Cancelado'];

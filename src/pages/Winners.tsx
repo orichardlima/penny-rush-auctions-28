@@ -31,7 +31,7 @@ const Winners = () => {
           </Link>
         </div>
         
-        <RecentWinners />
+        <RecentWinners titleAs="h1" />
         
         <div className="text-center py-12">
           <Link to="/leiloes">

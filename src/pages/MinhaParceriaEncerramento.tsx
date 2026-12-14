@@ -35,7 +35,7 @@ const MinhaParceriaEncerramento = () => {
         description="Acompanhe o status do seu pedido de encerramento antecipado, prazos de estorno e detalhamento financeiro completo."
       />
       <Header userBids={profile?.bids_balance || 0} onBuyBids={() => {}} />
-      <div className="container mx-auto px-4 py-8 flex-1">
+      <main className="container mx-auto px-4 py-8 flex-1">
         <div className="flex justify-end mb-4">
           <Link to="/meus-contratos">
             <Button variant="outline" size="sm">
@@ -45,7 +45,7 @@ const MinhaParceriaEncerramento = () => {
           </Link>
         </div>
         <EncerramentoDashboard />
-      </div>
+      </main>
       <Footer />
     </div>
   );

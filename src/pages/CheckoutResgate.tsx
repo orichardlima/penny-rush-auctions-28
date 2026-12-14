@@ -69,9 +69,9 @@ export default function CheckoutResgate() {
     return (
       <>
         <Header />
-        <div className="container mx-auto p-6 max-w-4xl space-y-4">
+        <main className="container mx-auto p-6 max-w-4xl space-y-4">
           <Skeleton className="h-64" /><Skeleton className="h-40" />
-        </div>
+        </main>
       </>
     );
   }
@@ -80,13 +80,13 @@ export default function CheckoutResgate() {
     return (
       <>
         <Header />
-        <div className="container mx-auto p-6 max-w-xl space-y-4">
+        <main className="container mx-auto p-6 max-w-xl space-y-4">
           <Alert>
-            <AlertTitle>Carrinho vazio</AlertTitle>
+            <AlertTitle as="h1">Carrinho vazio</AlertTitle>
             <AlertDescription>Adicione itens da loja antes de finalizar um resgate.</AlertDescription>
           </Alert>
           <Button onClick={() => navigate("/loja-show")}>← Ir para a Loja Show</Button>
-        </div>
+        </main>
       </>
     );
   }
@@ -95,7 +95,7 @@ export default function CheckoutResgate() {
     <>
       <SEOHead title="Checkout — Loja Show" description="Finalize seu resgate de Pontos Show." />
       <Header />
-      <div className="bg-[hsl(230_36%_98%)] min-h-screen">
+      <main className="bg-[hsl(230_36%_98%)] min-h-screen">
         <div className="container mx-auto px-4 md:px-6 py-8 md:py-12 max-w-5xl">
           <button onClick={() => navigate(-1)} className="inline-flex items-center gap-2 text-[10px] uppercase font-bold tracking-[0.3em] text-muted-foreground hover:text-primary transition-colors mb-8">
             <ArrowLeft className="h-3 w-3" /> Continuar comprando
@@ -132,7 +132,7 @@ export default function CheckoutResgate() {
                   </div>
                 ) : (
                   <Alert variant="destructive">
-                    <AlertTitle>Endereço incompleto</AlertTitle>
+                    <AlertTitle as="h3">Endereço incompleto</AlertTitle>
                     <AlertDescription>
                       Complete seu endereço no perfil para receber o prêmio.{" "}
                       <button onClick={() => navigate("/dashboard?tab=profile")} className="underline font-medium">Atualizar perfil</button>
@@ -219,7 +219,7 @@ export default function CheckoutResgate() {
             </aside>
           </div>
         </div>
-      </div>
+      </main>
     </>
   );
 }

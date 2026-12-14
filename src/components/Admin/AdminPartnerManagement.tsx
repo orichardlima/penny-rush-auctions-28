@@ -80,7 +80,7 @@ import FastStartTiersManager from './FastStartTiersManager';
 import AdminReferralBonusesTab from './AdminReferralBonusesTab';
 import { supabase } from '@/integrations/supabase/client';
 
-const AdminPartnerManagement = () => {
+const AdminPartnerManagement = ({ titleAs: Title = "h2" }: { titleAs?: "h1" | "h2" }) => {
   const { 
     contracts, 
     plans, 
@@ -633,7 +633,7 @@ const AdminPartnerManagement = () => {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Gerenciamento de Parceiros</h2>
+          <Title className="text-2xl font-bold">Gerenciamento de Parceiros</Title>
           <p className="text-muted-foreground">Controle de contratos, planos e repasses</p>
         </div>
         <Button variant="outline" onClick={refreshData} disabled={processing}>
@@ -646,7 +646,7 @@ const AdminPartnerManagement = () => {
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Contratos Totais</CardTitle>
+            <CardTitle as="h2" className="text-sm font-medium">Contratos Totais</CardTitle>
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -657,7 +657,7 @@ const AdminPartnerManagement = () => {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total em Aportes</CardTitle>
+            <CardTitle as="h2" className="text-sm font-medium">Total em Aportes</CardTitle>
             <Wallet className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -668,7 +668,7 @@ const AdminPartnerManagement = () => {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Pago</CardTitle>
+            <CardTitle as="h2" className="text-sm font-medium">Total Pago</CardTitle>
             <TrendingUp className="h-4 w-4 text-green-600" />
           </CardHeader>
           <CardContent>
@@ -679,7 +679,7 @@ const AdminPartnerManagement = () => {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Repasses Processados</CardTitle>
+            <CardTitle as="h2" className="text-sm font-medium">Repasses Processados</CardTitle>
             <CheckCircle className="h-4 w-4 text-green-600" />
           </CardHeader>
           <CardContent>
@@ -690,7 +690,7 @@ const AdminPartnerManagement = () => {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Fundo de Parceiros</CardTitle>
+            <CardTitle as="h2" className="text-sm font-medium">Fundo de Parceiros</CardTitle>
             <Settings className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -845,7 +845,7 @@ const AdminPartnerManagement = () => {
           <Card>
             <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
-                <CardTitle>Todos os Contratos</CardTitle>
+                <CardTitle as="h2">Todos os Contratos</CardTitle>
                 <CardDescription>Lista de todos os contratos de parceiros</CardDescription>
               </div>
               <Button variant="outline" size="sm" onClick={exportContracts}>
@@ -1249,7 +1249,7 @@ const AdminPartnerManagement = () => {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between flex-wrap gap-3">
               <div>
-                <CardTitle>Planos de Participação</CardTitle>
+                <CardTitle as="h2">Planos de Participação</CardTitle>
                 <CardDescription>Configure os planos disponíveis</CardDescription>
               </div>
               <div className="flex items-center gap-4 flex-wrap">
@@ -1375,10 +1375,10 @@ const AdminPartnerManagement = () => {
                     </div>
 
                     <div className="border-t pt-4 space-y-4">
-                      <h4 className="text-sm font-semibold flex items-center gap-2">
+                      <h3 className="text-sm font-semibold flex items-center gap-2">
                         <Coins className="h-4 w-4" />
                         Configuração de Cotas
-                      </h4>
+                      </h3>
                       <div className="grid grid-cols-3 gap-4">
                         <div className="space-y-2">
                           <Label>Máx. Cotas</Label>
@@ -1609,10 +1609,10 @@ const AdminPartnerManagement = () => {
                                   </div>
 
                                   <div className="border-t pt-4 space-y-4">
-                                    <h4 className="text-sm font-semibold flex items-center gap-2">
+                                    <h3 className="text-sm font-semibold flex items-center gap-2">
                                       <Coins className="h-4 w-4" />
                                       Configuração de Cotas
-                                    </h4>
+                                    </h3>
                                     <div className="grid grid-cols-3 gap-4">
                                       <div className="space-y-2">
                                         <Label>Máx. Cotas</Label>
@@ -1733,7 +1733,7 @@ const AdminPartnerManagement = () => {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
               <div>
-                <CardTitle>Histórico de Repasses</CardTitle>
+                <CardTitle as="h2">Histórico de Repasses</CardTitle>
                 <CardDescription>Todos os repasses processados</CardDescription>
               </div>
               <Button variant="outline" size="sm" onClick={exportPayouts}>
@@ -1799,7 +1799,7 @@ const AdminPartnerManagement = () => {
         <TabsContent value="withdrawals" className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Solicitações de Saque</CardTitle>
+              <CardTitle as="h2">Solicitações de Saque</CardTitle>
               <CardDescription>Gerencie as solicitações de saque dos parceiros</CardDescription>
             </CardHeader>
             <CardContent className="overflow-x-auto space-y-4">
@@ -2179,7 +2179,7 @@ const AdminPartnerManagement = () => {
           {/* Configuração do prazo de estorno */}
           <Card>
             <CardHeader>
-              <CardTitle>Configurações de Encerramento</CardTitle>
+              <CardTitle as="h2">Configurações de Encerramento</CardTitle>
               <CardDescription>
                 Prazo divulgado ao parceiro na tela de acompanhamento do estorno.
               </CardDescription>
@@ -2209,7 +2209,7 @@ const AdminPartnerManagement = () => {
 
           <Card>
             <CardHeader>
-              <CardTitle>Solicitações de Encerramento Antecipado</CardTitle>
+              <CardTitle as="h2">Solicitações de Encerramento Antecipado</CardTitle>
               <CardDescription>Gerencie as solicitações de encerramento de contratos</CardDescription>
             </CardHeader>
             <CardContent>
@@ -2363,7 +2363,7 @@ const AdminPartnerManagement = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
+                <CardTitle as="h2" className="flex items-center gap-2">
                   <Play className="h-5 w-5" />
                   Processar Repasses do Mês
                 </CardTitle>
@@ -2660,7 +2660,7 @@ const AdminPartnerManagement = () => {
             {manualPreview.length > 0 ? (
               <Card>
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+                  <CardTitle as="h2" className="flex items-center gap-2">
                     <Calculator className="h-5 w-5" />
                     Preview da Distribuição
                   </CardTitle>
@@ -2748,7 +2748,7 @@ const AdminPartnerManagement = () => {
             ) : (
               <Card>
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+                  <CardTitle as="h2" className="flex items-center gap-2">
                     <Calendar className="h-5 w-5" />
                     Histórico de Semanas
                   </CardTitle>

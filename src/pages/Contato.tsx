@@ -75,7 +75,7 @@ const Contato = () => {
             <Card>
               <CardHeader className="text-center">
                 <Mail className="w-8 h-8 mx-auto text-primary mb-2" />
-                <CardTitle className="text-lg">E-mail</CardTitle>
+                <CardTitle as="h2" className="text-lg">E-mail</CardTitle>
               </CardHeader>
               <CardContent className="text-center">
                 <p className="text-muted-foreground text-sm">
@@ -87,7 +87,7 @@ const Contato = () => {
             <Card>
               <CardHeader className="text-center">
                 <Clock className="w-8 h-8 mx-auto text-primary mb-2" />
-                <CardTitle className="text-lg">Horário</CardTitle>
+                <CardTitle as="h2" className="text-lg">Horário</CardTitle>
               </CardHeader>
               <CardContent className="text-center">
                 <p className="text-muted-foreground text-sm">
@@ -100,7 +100,7 @@ const Contato = () => {
             <Card>
               <CardHeader className="text-center">
                 <MessageSquare className="w-8 h-8 mx-auto text-primary mb-2" />
-                <CardTitle className="text-lg">Resposta</CardTitle>
+                <CardTitle as="h2" className="text-lg">Resposta</CardTitle>
               </CardHeader>
               <CardContent className="text-center">
                 <p className="text-muted-foreground text-sm">
@@ -112,7 +112,7 @@ const Contato = () => {
 
           <Card>
             <CardHeader>
-              <CardTitle>Envie sua mensagem</CardTitle>
+              <CardTitle as="h2">Envie sua mensagem</CardTitle>
               <CardDescription>
                 Preencha o formulário abaixo e entraremos em contato o mais breve possível.
               </CardDescription>
@@ -125,6 +125,7 @@ const Contato = () => {
                     <Input
                       id="name"
                       name="name"
+                      autoComplete="name"
                       placeholder="Seu nome"
                       value={formData.name}
                       onChange={handleChange}
@@ -137,6 +138,7 @@ const Contato = () => {
                     <Input
                       id="email"
                       name="email"
+                      autoComplete="email"
                       type="email"
                       placeholder="seu@email.com"
                       value={formData.email}

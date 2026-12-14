@@ -66,7 +66,7 @@ const MinhaParceria = () => {
       />
       <Header userBids={profile?.bids_balance || 0} onBuyBids={() => {}} />
       
-      <div className="container mx-auto px-4 py-8 flex-1">
+      <main className="container mx-auto px-4 py-8 flex-1">
         <div className="flex justify-end mb-4">
           <Button asChild variant="outline" size="sm">
             <Link to="/meus-contratos">
@@ -76,7 +76,7 @@ const MinhaParceria = () => {
           </Button>
         </div>
         <PartnerDashboard preselectedPlanId={preselectedPlanId} />
-      </div>
+      </main>
 
       
       <Footer />

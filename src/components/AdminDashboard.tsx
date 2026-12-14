@@ -158,7 +158,7 @@ const AdminDashboard = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <Card className="border-l-4 border-l-green-500 min-w-0 overflow-hidden">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Usuários Totais</CardTitle>
+              <CardTitle as="h2" className="text-sm font-medium">Usuários Totais</CardTitle>
               <Users className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -167,7 +167,7 @@ const AdminDashboard = () => {
           </Card>
           <Card className="border-l-4 border-l-blue-500 min-w-0 overflow-hidden">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Leilões Ativos</CardTitle>
+              <CardTitle as="h2" className="text-sm font-medium">Leilões Ativos</CardTitle>
               <Activity className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -177,7 +177,7 @@ const AdminDashboard = () => {
           </Card>
           <Card className="border-l-4 border-l-purple-500 min-w-0 overflow-hidden">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total de Lances</CardTitle>
+              <CardTitle as="h2" className="text-sm font-medium">Total de Lances</CardTitle>
               <Target className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -187,7 +187,7 @@ const AdminDashboard = () => {
           </Card>
           <Card className="border-l-4 border-l-orange-500 min-w-0 overflow-hidden">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Receita Estimada</CardTitle>
+              <CardTitle as="h2" className="text-sm font-medium">Receita Estimada</CardTitle>
               <DollarSign className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -202,7 +202,8 @@ const AdminDashboard = () => {
         <MagenQueueAlert />
         {/* Tabs */}
         <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-6">
-          <TabsList className="flex w-full overflow-x-auto lg:grid lg:grid-cols-13 gap-1 pb-2 scrollbar-thin scrollbar-thumb-muted scrollbar-track-transparent">
+          <div className="flex w-full items-center gap-1">
+          <TabsList className="flex flex-1 overflow-x-auto lg:grid lg:grid-cols-13 gap-1 pb-2 scrollbar-thin scrollbar-thumb-muted scrollbar-track-transparent">
             <TabsTrigger value="auction-details" title="Detalhes" className="flex items-center gap-2 shrink-0">
               <Eye className="h-4 w-4" /><span className="hidden sm:inline">Detalhes</span>
             </TabsTrigger>
@@ -242,9 +243,6 @@ const AdminDashboard = () => {
             <TabsTrigger value="vault-config" title="Cofre Fúria" className="flex items-center gap-2 shrink-0">
               <Flame className="h-4 w-4" /><span className="hidden sm:inline">Cofre</span>
             </TabsTrigger>
-            <Link to="/admin/pontos-loja" title="Programa Pontos Show" className="flex items-center gap-2 shrink-0 rounded-md px-3 py-1.5 text-sm font-medium transition-all hover:bg-muted text-muted-foreground hover:text-foreground">
-              <Gift className="h-4 w-4" /><span className="hidden sm:inline">Pontos</span>
-            </Link>
             <TabsTrigger value="purchases" title="Compras" className="flex items-center gap-2 shrink-0">
               <ShoppingCart className="h-4 w-4" /><span className="hidden sm:inline">Compras</span>
             </TabsTrigger>
@@ -258,6 +256,10 @@ const AdminDashboard = () => {
               <Download className="h-4 w-4" /><span className="hidden sm:inline">Downloads</span>
             </TabsTrigger>
           </TabsList>
+          <Link to="/admin/pontos-loja" title="Programa Pontos Show" className="flex items-center gap-2 shrink-0 rounded-md px-3 py-1.5 text-sm font-medium transition-all hover:bg-muted text-muted-foreground hover:text-foreground">
+            <Gift className="h-4 w-4" /><span className="hidden sm:inline">Pontos</span>
+          </Link>
+          </div>
 
           <TabsContent value="auction-details">
             <AuctionDetailsTab auctions={auctions} auctionDetails={[]} />

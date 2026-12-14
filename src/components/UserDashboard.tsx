@@ -231,7 +231,7 @@ const UserDashboard = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Saldo de Lances</CardTitle>
+              <CardTitle as="h2" className="text-sm font-medium">Saldo de Lances</CardTitle>
               <Zap className="h-4 w-4 text-accent" />
             </CardHeader>
             <CardContent>
@@ -242,7 +242,7 @@ const UserDashboard = () => {
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total de Lances</CardTitle>
+              <CardTitle as="h2" className="text-sm font-medium">Total de Lances</CardTitle>
               <TrendingUp className="h-4 w-4 text-primary" />
             </CardHeader>
             <CardContent>
@@ -253,7 +253,7 @@ const UserDashboard = () => {
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Compras</CardTitle>
+              <CardTitle as="h2" className="text-sm font-medium">Compras</CardTitle>
               <ShoppingCart className="h-4 w-4 text-secondary" />
             </CardHeader>
             <CardContent>
@@ -264,7 +264,7 @@ const UserDashboard = () => {
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Vitórias</CardTitle>
+              <CardTitle as="h2" className="text-sm font-medium">Vitórias</CardTitle>
               <Trophy className="h-4 w-4 text-accent" />
             </CardHeader>
             <CardContent>
@@ -276,7 +276,7 @@ const UserDashboard = () => {
           <Link to="/meus-pontos" className="block">
             <Card className="h-full hover:border-primary/50 transition-colors cursor-pointer bg-gradient-to-br from-primary/5 to-transparent">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Pontos Show</CardTitle>
+                <CardTitle as="h2" className="text-sm font-medium">Pontos Show</CardTitle>
                 <Sparkles className="h-4 w-4 text-primary" />
               </CardHeader>
               <CardContent>
@@ -301,7 +301,7 @@ const UserDashboard = () => {
                     <Users className="h-6 w-6 text-primary" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-foreground">💰 Ative sua conta de Gerente de Afiliados!</h3>
+                    <h2 className="text-lg font-bold text-foreground">💰 Ative sua conta de Gerente de Afiliados!</h2>
                     <p className="text-sm text-muted-foreground">
                       Como Parceiro de Expansão, você pode convidar Influencers e ganhar comissões + override.
                     </p>
@@ -328,7 +328,7 @@ const UserDashboard = () => {
                     <Users className="h-6 w-6 text-green-600" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-foreground">🎉 Você é um Afiliado!</h3>
+                    <h2 className="text-lg font-bold text-foreground">🎉 Você é um Afiliado!</h2>
                     <p className="text-sm text-muted-foreground">
                       Acesse seu painel para ver suas comissões, referências e ferramentas de divulgação
                     </p>
@@ -356,7 +356,7 @@ const UserDashboard = () => {
                     <Briefcase className="h-6 w-6 text-sky-600" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-foreground">📄 Acompanhe seu encerramento</h3>
+                    <h2 className="text-lg font-bold text-foreground">📄 Acompanhe seu encerramento</h2>
                     <p className="text-sm text-muted-foreground">
                       Veja o status do estorno, prazos e o detalhamento completo do seu contrato encerrado.
                     </p>
@@ -384,7 +384,7 @@ const UserDashboard = () => {
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h3 className="text-lg font-bold text-foreground">💎 Seja um Parceiro de Expansão!</h3>
+                      <h2 className="text-lg font-bold text-foreground">💎 Seja um Parceiro de Expansão!</h2>
                       <Badge className="bg-purple-700 text-white text-xs">PRO</Badge>
                     </div>
                     <p className="text-sm text-muted-foreground">
@@ -414,7 +414,7 @@ const UserDashboard = () => {
                     <Briefcase className="h-6 w-6 text-purple-600" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-foreground">💎 Você é um Parceiro!</h3>
+                    <h2 className="text-lg font-bold text-foreground">💎 Você é um Parceiro!</h2>
                     <p className="text-sm text-muted-foreground">
                       Acesse seu painel para ver seus repasses semanais e evolução
                     </p>
@@ -458,7 +458,7 @@ const UserDashboard = () => {
               {/* Resumo Rápido */}
               <Card>
                 <CardHeader>
-                  <CardTitle className="flex items-center">
+                  <CardTitle as="h2" className="flex items-center">
                     <TrendingUp className="mr-2 h-5 w-5" />
                     Resumo de Atividades
                   </CardTitle>
@@ -486,7 +486,7 @@ const UserDashboard = () => {
               {/* Últimas Atividades */}
               <Card>
                 <CardHeader>
-                  <CardTitle className="flex items-center">
+                  <CardTitle as="h2" className="flex items-center">
                     <History className="mr-2 h-5 w-5" />
                     Últimas Atividades
                   </CardTitle>
@@ -525,7 +525,7 @@ const UserDashboard = () => {
           <TabsContent value="bids" className="space-y-4">
             <Card>
               <CardHeader>
-                <CardTitle>Histórico de Lances</CardTitle>
+                <CardTitle as="h2">Histórico de Lances</CardTitle>
               </CardHeader>
               <CardContent>
                 {bids.length > 0 ? (
@@ -569,7 +569,7 @@ const UserDashboard = () => {
           <TabsContent value="purchases" className="space-y-4">
             <Card>
               <CardHeader>
-                <CardTitle>Histórico de Compras</CardTitle>
+                <CardTitle as="h2">Histórico de Compras</CardTitle>
               </CardHeader>
               <CardContent>
                 {purchases.length > 0 ? (

@@ -22,6 +22,7 @@ interface BidPackage {
 
 interface BidPackagesProps {
   onPurchase: (packageId: string, bids: number, price: number, packageName: string) => void;
+  titleAs?: "h1" | "h2";
 }
 
 const getIcon = (iconName: string) => {
@@ -34,7 +35,9 @@ const getIcon = (iconName: string) => {
   return icons[iconName as keyof typeof icons] || <Star className="w-6 h-6" aria-hidden="true" />;
 };
 
-export const BidPackages = ({ onPurchase }: BidPackagesProps) => {
+export const BidPackages = ({ onPurchase, titleAs = "h2" }: BidPackagesProps) => {
+  const Title = titleAs;
+  const PackageTitle = titleAs === "h1" ? "h2" : "h3";
   const [packages, setPackages] = useState<BidPackage[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -147,9 +150,9 @@ export const BidPackages = ({ onPurchase }: BidPackagesProps) => {
             <div className="relative z-10">
               <div className="flex items-center justify-center gap-3 mb-2">
                 <Sparkles className="h-8 w-8 animate-bounce" aria-hidden="true" />
-                <h3 className="text-2xl md:text-3xl font-black tracking-wide">
+                <p className="text-2xl md:text-3xl font-black tracking-wide">
                   {promoData.label}
-                </h3>
+                </p>
                 <Sparkles className="h-8 w-8 animate-bounce" aria-hidden="true" />
               </div>
               <p className="text-sm md:text-base opacity-90 mb-3">
@@ -166,9 +169,9 @@ export const BidPackages = ({ onPurchase }: BidPackagesProps) => {
         )}
 
         <div className="text-center mb-12">
-          <h2 id="packages-title" className="text-3xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
+          <Title id="packages-title" className="text-3xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
             Escolha Seu Pacote de Lances
-          </h2>
+          </Title>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Adquira seus lances e participe dos leilões mais emocionantes! 
             Quanto maior o pacote, maior a economia e os benefícios exclusivos.
@@ -214,7 +217,7 @@ export const BidPackages = ({ onPurchase }: BidPackagesProps) => {
                     }`}>
                       {getIcon(pkg.icon)}
                     </div>
-                    <h3 className="text-xl font-bold mb-2">{pkg.name}</h3>
+                    <PackageTitle className="text-xl font-bold mb-2">{pkg.name}</PackageTitle>
                     <div className="mb-2">
                       <span className="text-3xl font-bold text-primary">{formatPrice(pkg.price)}</span>
                       {pkg.original_price && (

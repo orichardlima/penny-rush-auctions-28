@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Coins, ShoppingCart, ShoppingBag, User, Menu, TimerReset, LogIn, LogOut, Settings, Home, Trophy, HelpCircle, Briefcase, Users2, X, FileText, Download, LineChart, Sparkles } from "lucide-react";
+import { Coins, ShoppingCart, ShoppingBag, User, Menu, TimerReset, LogIn, LogOut, Settings, Home, Trophy, HelpCircle, Briefcase, Users2, X, FileText, Download, LineChart, Sparkles, Accessibility } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
@@ -127,9 +127,9 @@ export const Header = ({ userBids, onBuyBids }: HeaderProps) => {
                 <TimerReset className="w-5 h-5 sm:w-6 sm:h-6 text-primary-foreground" aria-hidden="true" />
               </div>
               <div className="hidden xs:block">
-                <h1 className="text-lg sm:text-xl font-bold bg-gradient-primary bg-clip-text text-transparent">
+                <p className="text-lg sm:text-xl font-bold bg-gradient-primary bg-clip-text text-transparent">
                   Show de Lances
-                </h1>
+                </p>
                 <p className="text-xs text-muted-foreground hidden sm:block">Leilões que valem ouro!</p>
               </div>
             </Link>
@@ -192,6 +192,13 @@ export const Header = ({ userBids, onBuyBids }: HeaderProps) => {
               aria-current={isCurrentPage('/vencedores') ? 'page' : undefined}
             >
               Vencedores
+            </Link>
+            <Link
+              to="/acessibilidade"
+              className={`transition-colors ${isCurrentPage('/acessibilidade') ? 'text-primary font-medium' : 'text-foreground hover:text-primary'}`}
+              aria-current={isCurrentPage('/acessibilidade') ? 'page' : undefined}
+            >
+              Acessibilidade
             </Link>
             {profile?.is_admin && (
               <>
@@ -504,6 +511,14 @@ export const Header = ({ userBids, onBuyBids }: HeaderProps) => {
                       >
                         <Trophy className="w-5 h-5" aria-hidden="true" />
                         <span>Vencedores</span>
+                      </Link>
+                      <Link
+                        to="/acessibilidade"
+                        className={`flex items-center space-x-3 px-3 py-3 rounded-lg transition-colors text-base font-medium ${isCurrentPage('/acessibilidade') ? 'bg-primary/10 text-primary' : 'text-foreground hover:text-primary hover:bg-accent'}`}
+                        aria-current={isCurrentPage('/acessibilidade') ? 'page' : undefined}
+                      >
+                        <Accessibility className="w-5 h-5" aria-hidden="true" />
+                        <span>Central de Acessibilidade</span>
                       </Link>
                       {profile?.is_admin && (
                         <>

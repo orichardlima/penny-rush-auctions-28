@@ -46,7 +46,7 @@ export default function MeusPontos() {
   return (
     <>
       <Header />
-      <div className="container mx-auto p-4 md:p-6 space-y-6 max-w-4xl">
+      <main className="container mx-auto p-4 md:p-6 space-y-6 max-w-4xl">
         {/* Cabeçalho didático */}
         <div>
           <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
@@ -133,7 +133,7 @@ export default function MeusPontos() {
         {/* Como funciona */}
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-base">Como funciona</CardTitle>
+            <CardTitle as="h2" className="text-base">Como funciona</CardTitle>
           </CardHeader>
           <CardContent className="text-sm space-y-2 text-muted-foreground">
             <p><strong className="text-foreground">1.</strong> Compre lances pagos por PIX.</p>
@@ -142,7 +142,7 @@ export default function MeusPontos() {
             <p><strong className="text-foreground">4.</strong> Troque seus pontos por recompensas na Loja Show.</p>
           </CardContent>
         </Card>
-      </div>
+      </main>
     </>
   );
 }

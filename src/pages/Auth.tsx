@@ -539,6 +539,7 @@ const Auth = () => {
                       <Input
                         id="email"
                         name="email"
+                        autoComplete="username"
                         type="email"
                         placeholder="seu@email.com"
                         value={formData.email}
@@ -557,6 +558,7 @@ const Auth = () => {
                       <Input
                         id="password"
                         name="password"
+                        autoComplete="current-password"
                         type={showPassword ? 'text' : 'password'}
                         placeholder="••••••••"
                         value={formData.password}
@@ -599,6 +601,8 @@ const Auth = () => {
                       <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                       <Input
                         id="resetEmail"
+                        name="email"
+                        autoComplete="email"
                         type="email"
                         placeholder="seu@email.com"
                         value={resetEmail}
@@ -673,6 +677,7 @@ const Auth = () => {
                         <Input aria-invalid={!!errors.fullName} aria-describedby={errors.fullName ? "fullName-error" : undefined}
                           id="fullName"
                           name="fullName"
+                          autoComplete="name"
                           type="text"
                           placeholder="Seu nome completo"
                           value={formData.fullName}
@@ -717,6 +722,7 @@ const Auth = () => {
                       <Input aria-invalid={!!errors.companyName} aria-describedby={errors.companyName ? "companyName-error" : undefined}
                         id="companyName"
                         name="companyName"
+                        autoComplete="organization"
                         type="text"
                         placeholder="Nome da empresa"
                         value={formData.companyName}
@@ -735,6 +741,7 @@ const Auth = () => {
                       <Input aria-invalid={!!errors.cpf} aria-describedby={errors.cpf ? "cpf-error" : undefined}
                         id="cpf"
                         name="cpf"
+                        inputMode="numeric"
                         type="text"
                         placeholder={docType === 'CNPJ' ? "00.000.000/0000-00" : "000.000.000-00"}
                         value={formData.cpf}
@@ -768,7 +775,8 @@ const Auth = () => {
                       <Input aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "phone-error" : undefined}
                         id="phone"
                         name="phone"
-                        type="text"
+                        type="tel"
+                        autoComplete="tel"
                         placeholder="(11) 99999-9999"
                         value={formData.phone}
                         onChange={handleInputChange}
@@ -876,6 +884,8 @@ const Auth = () => {
                     <Input aria-invalid={!!errors.cep} aria-describedby={errors.cep ? "cep-error" : undefined}
                       id="cep"
                       name="cep"
+                      inputMode="numeric"
+                      autoComplete="postal-code"
                       type="text"
                       placeholder="00000-000"
                       value={formData.cep}
@@ -896,6 +906,7 @@ const Auth = () => {
                       <Input aria-invalid={!!errors.street} aria-describedby={errors.street ? "street-error" : undefined}
                         id="street"
                         name="street"
+                        autoComplete="address-line1"
                         type="text"
                         placeholder="Rua, Avenida, etc."
                         value={formData.street}
@@ -959,6 +970,7 @@ const Auth = () => {
                       <Input aria-invalid={!!errors.city} aria-describedby={errors.city ? "city-error" : undefined}
                         id="city"
                         name="city"
+                        autoComplete="address-level2"
                         type="text"
                         placeholder="Cidade"
                         value={formData.city}
@@ -975,6 +987,7 @@ const Auth = () => {
                       <Input aria-invalid={!!errors.state} aria-describedby={errors.state ? "state-error" : undefined}
                         id="state"
                         name="state"
+                        autoComplete="address-level1"
                         type="text"
                         placeholder="UF"
                         value={formData.state}
@@ -1002,6 +1015,7 @@ const Auth = () => {
                        <Input aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined}
                          id="email-signup"
                          name="email"
+                         autoComplete="username"
                          type="email"
                          placeholder="seu@email.com"
                          value={formData.email}
@@ -1037,6 +1051,7 @@ const Auth = () => {
                       <Input aria-invalid={!!errors.password} aria-describedby={errors.password ? "password-error" : undefined}
                         id="password-signup"
                         name="password"
+                        autoComplete="new-password"
                         type={showPassword ? "text" : "password"}
                         placeholder="Mínimo 6 caracteres"
                         value={formData.password}

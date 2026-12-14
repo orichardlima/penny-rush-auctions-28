@@ -54,7 +54,7 @@ export function AffiliateOnboarding({ profile, seoHead, setLoading, fetchAffilia
     <div className="min-h-screen bg-gradient-to-br from-background via-secondary/5 to-background">
       {seoHead}
       <Header />
-      <div className="container mx-auto px-4 py-12">
+      <main className="container mx-auto px-4 py-12">
         <div className="max-w-4xl mx-auto space-y-8">
           {/* Hero Section */}
           <div className="text-center space-y-4">
@@ -82,7 +82,7 @@ export function AffiliateOnboarding({ profile, seoHead, setLoading, fetchAffilia
                 <div className="flex items-center gap-3">
                   <Crown className="h-8 w-8 text-primary" />
                   <div>
-                    <CardTitle>Você é Parceiro de Expansão!</CardTitle>
+                    <CardTitle as="h2">Você é Parceiro de Expansão!</CardTitle>
                     <CardDescription>
                       Está habilitado a ativar sua conta como <strong>Gerente de Afiliados (Manager)</strong>.
                     </CardDescription>
@@ -96,7 +96,7 @@ export function AffiliateOnboarding({ profile, seoHead, setLoading, fetchAffilia
                 <div className="flex items-center gap-3">
                   <Megaphone className="h-8 w-8 text-primary" />
                   <div>
-                    <CardTitle>Você foi convidado por um Gerente!</CardTitle>
+                    <CardTitle as="h2">Você foi convidado por um Gerente!</CardTitle>
                     <CardDescription>
                       Está habilitado a ativar sua conta como <strong>Influencer</strong>.
                     </CardDescription>
@@ -110,7 +110,7 @@ export function AffiliateOnboarding({ profile, seoHead, setLoading, fetchAffilia
                 <div className="flex items-center gap-3">
                   <CheckCircle className="h-8 w-8 text-primary" />
                   <div>
-                    <CardTitle>Você pode ativar sua conta de Afiliado</CardTitle>
+                    <CardTitle as="h2">Você pode ativar sua conta de Afiliado</CardTitle>
                     <CardDescription>
                       Ative sua conta, divulgue seu link e ganhe comissões pelas compras dos seus indicados.
                     </CardDescription>
@@ -124,7 +124,7 @@ export function AffiliateOnboarding({ profile, seoHead, setLoading, fetchAffilia
                 <div className="flex items-center gap-3">
                   <Lock className="h-8 w-8 text-destructive" />
                   <div>
-                    <CardTitle>Acesso restrito</CardTitle>
+                    <CardTitle as="h2">Acesso restrito</CardTitle>
                     <CardDescription>
                       O programa de afiliados é exclusivo para <strong>Parceiros de Expansão</strong> ou para
                       usuários convidados por um <strong>Gerente de Afiliados</strong> através de link de indicação.
@@ -149,7 +149,7 @@ export function AffiliateOnboarding({ profile, seoHead, setLoading, fetchAffilia
             <Card className="text-center">
               <CardHeader>
                 <DollarSign className="h-12 w-12 text-primary mx-auto mb-2" />
-                <CardTitle>Comissões Recorrentes</CardTitle>
+                <CardTitle as="h2">Comissões Recorrentes</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground">
@@ -161,7 +161,7 @@ export function AffiliateOnboarding({ profile, seoHead, setLoading, fetchAffilia
             <Card className="text-center">
               <CardHeader>
                 <TrendingUp className="h-12 w-12 text-primary mx-auto mb-2" />
-                <CardTitle>Sem Limite de Indicações</CardTitle>
+                <CardTitle as="h2">Sem Limite de Indicações</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground">
@@ -173,7 +173,7 @@ export function AffiliateOnboarding({ profile, seoHead, setLoading, fetchAffilia
             <Card className="text-center">
               <CardHeader>
                 <CheckCircle className="h-12 w-12 text-primary mx-auto mb-2" />
-                <CardTitle>Saques via PIX</CardTitle>
+                <CardTitle as="h2">Saques via PIX</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground">
@@ -186,7 +186,7 @@ export function AffiliateOnboarding({ profile, seoHead, setLoading, fetchAffilia
           {/* Como Funciona */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-2xl">Como Funciona?</CardTitle>
+              <CardTitle as="h2" className="text-2xl">Como Funciona?</CardTitle>
               <CardDescription>Três caminhos para entrar no programa</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -264,7 +264,7 @@ export function AffiliateOnboarding({ profile, seoHead, setLoading, fetchAffilia
             </div>
           )}
         </div>
-      </div>
+      </main>
     </div>
   );
 }

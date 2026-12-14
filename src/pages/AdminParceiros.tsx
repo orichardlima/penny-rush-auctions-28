@@ -55,7 +55,7 @@ const AdminParceiros = () => {
       />
       <Header />
       
-      <div className="container mx-auto px-4 py-6 flex-1">
+      <main className="container mx-auto px-4 py-6 flex-1">
         {/* Breadcrumb */}
         <Breadcrumb className="mb-6">
           <BreadcrumbList>
@@ -80,8 +80,8 @@ const AdminParceiros = () => {
         </Breadcrumb>
 
         {/* Partner Management Component */}
-        <AdminPartnerManagement />
-      </div>
+        <AdminPartnerManagement titleAs="h1" />
+      </main>
       
       <Footer />
     </div>

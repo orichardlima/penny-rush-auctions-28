@@ -497,7 +497,7 @@ const PartnerDashboard: React.FC<PartnerDashboardProps> = ({ preselectedPlanId }
     return (
       <div className="space-y-6">
         <div className="text-center space-y-2">
-          <h2 className="text-2xl font-bold">Seja um Parceiro de Expansão</h2>
+          <h1 className="text-2xl font-bold">Seja um Parceiro de Expansão</h1>
           <p className="text-muted-foreground">
             Escolha um plano de participação e participe de repasses semanais, proporcionais ao faturamento da plataforma
           </p>
@@ -551,7 +551,7 @@ const PartnerDashboard: React.FC<PartnerDashboardProps> = ({ preselectedPlanId }
 
         <Card className="bg-muted/50">
           <CardContent className="p-6">
-            <h3 className="font-semibold mb-4">Como funciona o modelo?</h3>
+            <h2 className="font-semibold mb-4">Como funciona o modelo?</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
               <div className="flex items-start gap-3">
                 <div className="p-2 bg-primary/10 rounded-full">
@@ -695,7 +695,7 @@ const PartnerDashboard: React.FC<PartnerDashboardProps> = ({ preselectedPlanId }
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div className="flex items-center gap-3">
           <div>
-            <h2 className="text-2xl font-bold mb-1">Painel do Parceiro</h2>
+            <h1 className="text-2xl font-bold mb-1">Painel do Parceiro</h1>
             <p className="text-muted-foreground">Acompanhe sua participação e repasses</p>
           </div>
         </div>

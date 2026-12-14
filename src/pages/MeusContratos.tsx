@@ -81,7 +81,7 @@ const MeusContratos: React.FC = () => {
                 <CardHeader>
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
                     <div className="min-w-0">
-                      <CardTitle className="text-base sm:text-lg break-words">Contrato do Apostador</CardTitle>
+                      <CardTitle as="h2" className="text-base sm:text-lg break-words">Contrato do Apostador</CardTitle>
                       <p className="text-sm text-muted-foreground mt-1">
                         Termos e condições de uso da plataforma.
                       </p>
@@ -126,7 +126,7 @@ const MeusContratos: React.FC = () => {
                     <CardHeader>
                       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
                         <div className="min-w-0">
-                          <CardTitle className="text-base sm:text-lg break-words">
+                          <CardTitle as="h2" className="text-base sm:text-lg break-words">
                             Contrato de Parceiro — Plano {c.plan_name}
                           </CardTitle>
                           <p className="text-sm text-muted-foreground mt-1 break-words">

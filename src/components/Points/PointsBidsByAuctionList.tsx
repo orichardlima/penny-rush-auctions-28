@@ -40,7 +40,7 @@ export function PointsBidsByAuctionList({
   return (
     <Card>
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-base">
+        <CardTitle as="h2" className="flex items-center gap-2 text-base">
           <Gavel className="h-4 w-4 text-primary" />
           Meus lances por leilão
         </CardTitle>

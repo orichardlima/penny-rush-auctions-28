@@ -23,7 +23,7 @@ export const Footer = () => {
           
           {/* Links de navegação */}
           <div>
-            <h4 className="font-semibold mb-4">Navegação</h4>
+            <p className="font-semibold mb-4">Navegação</p>
             <ul className="space-y-2 text-sm opacity-90">
               <li>
                 <Link to="/leiloes" className="hover:opacity-100 transition-opacity">
@@ -55,7 +55,7 @@ export const Footer = () => {
           
           {/* Suporte */}
           <div>
-            <h4 className="font-semibold mb-4">Suporte</h4>
+            <p className="font-semibold mb-4">Suporte</p>
             <ul className="space-y-2 text-sm opacity-90">
               <li>
                 <Link to="/como-funciona" className="hover:opacity-100 transition-opacity">
@@ -82,12 +82,17 @@ export const Footer = () => {
                   Política de Privacidade
                 </Link>
               </li>
+              <li>
+                <Link to="/acessibilidade" className="hover:opacity-100 transition-opacity">
+                  Central de Acessibilidade
+                </Link>
+              </li>
             </ul>
           </div>
           
           {/* Segurança */}
           <div>
-            <h4 className="font-semibold mb-4">Segurança</h4>
+            <p className="font-semibold mb-4">Segurança</p>
             <ul className="space-y-2 text-sm opacity-90">
               <li>🔒 SSL Seguro</li>
               <li>🛡️ Dados Protegidos</li>

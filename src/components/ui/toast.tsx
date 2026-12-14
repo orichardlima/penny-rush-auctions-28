@@ -10,17 +10,36 @@ const ToastProvider = ToastPrimitives.Provider
 const ToastViewport = React.forwardRef<
   React.ElementRef<typeof ToastPrimitives.Viewport>,
   React.ComponentPropsWithoutRef<typeof ToastPrimitives.Viewport>
->(({ className, ...props }, ref) => (
-  <ToastPrimitives.Viewport
-    ref={ref}
-    aria-label="Notificações"
-    className={cn(
-      "fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]",
-      className
-    )}
-    {...props}
-  />
-))
+>(({ className, ...props }, forwardedRef) => {
+  const viewportRef = React.useRef<React.ElementRef<typeof ToastPrimitives.Viewport>>(null);
+  React.useImperativeHandle(forwardedRef, () => viewportRef.current!, []);
+
+  React.useEffect(() => {
+    // Os sentinelas internos do Radix redirecionam foco, mas não devem virar paradas vazias de Tab.
+    const region = viewportRef.current?.parentElement;
+    if (!region) return;
+    const removeEmptyTabStops = () => {
+      region.querySelectorAll(':scope > span[aria-hidden="true"][tabindex="0"]')
+        .forEach((guard) => guard.setAttribute('tabindex', '-1'));
+    };
+    removeEmptyTabStops();
+    const observer = new MutationObserver(removeEmptyTabStops);
+    observer.observe(region, { childList: true, attributes: true, attributeFilter: ['tabindex'] });
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <ToastPrimitives.Viewport
+      ref={viewportRef}
+      aria-label="Notificações"
+      className={cn(
+        "fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]",
+        className
+      )}
+      {...props}
+    />
+  );
+})
 ToastViewport.displayName = ToastPrimitives.Viewport.displayName
 
 const toastVariants = cva(

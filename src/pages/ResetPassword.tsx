@@ -78,7 +78,7 @@ const ResetPassword = () => {
         <main className="flex-1 flex items-center justify-center bg-gradient-to-br from-primary/5 via-transparent to-secondary/5 p-4">
           <Card className="w-full max-w-md">
             <CardHeader className="text-center">
-              <CardTitle className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              <CardTitle as="h1" className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
                 Redefinir Senha
               </CardTitle>
               <p className="text-muted-foreground">
@@ -93,6 +93,8 @@ const ResetPassword = () => {
                     <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                     <Input
                       id="newPassword"
+                      name="newPassword"
+                      autoComplete="new-password"
                       type={showPassword ? 'text' : 'password'}
                       placeholder="••••••••"
                       value={newPassword}
@@ -121,6 +123,8 @@ const ResetPassword = () => {
                     <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                     <Input
                       id="confirmPassword"
+                      name="confirmPassword"
+                      autoComplete="new-password"
                       type={showConfirmPassword ? 'text' : 'password'}
                       placeholder="••••••••"
                       value={confirmPassword}

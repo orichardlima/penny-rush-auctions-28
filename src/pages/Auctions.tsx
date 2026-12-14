@@ -134,6 +134,7 @@ const Auctions = () => {
               <EmptyState
                 icon={Gavel}
                 title="Nenhum leilão disponível"
+                titleAs="h2"
                 description="No momento não há leilões ativos. Volte em breve para conferir novas oportunidades incríveis!"
                 action={{
                   label: "Comprar Lances",
@@ -163,6 +164,7 @@ const Auctions = () => {
                   finished_at={(auction as any).finished_at}
                   winnerId={auction.winnerId}
                   winnerName={auction.winnerName}
+                  titleAs="h2"
                 />
               ))
             )}

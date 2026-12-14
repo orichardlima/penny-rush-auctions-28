@@ -110,7 +110,7 @@ function ConfigTab() {
     <div className="space-y-6">
       <Alert className="border-warning/40 bg-warning/5">
         <AlertTriangle className="h-4 w-4 text-warning" />
-        <AlertTitle className="text-warning">Atenção: mudanças entram no ar imediatamente</AlertTitle>
+        <AlertTitle as="h2" className="text-warning">Atenção: mudanças entram no ar imediatamente</AlertTitle>
         <AlertDescription>
           Cada alteração nesta aba impacta o sistema em tempo real. Se estiver em dúvida, mantenha as flags como estão.
           Atualmente <b>{activeBools}</b> de <b>{bools.length}</b> chaves estão ativas.
@@ -121,7 +121,7 @@ function ConfigTab() {
         <CardHeader>
           <div className="flex items-center gap-2">
             <Sliders className="h-5 w-5 text-primary" />
-            <CardTitle>Chaves de ativação (liga/desliga)</CardTitle>
+            <CardTitle as="h2">Chaves de ativação (liga/desliga)</CardTitle>
           </div>
           <CardDescription>
             Cada linha é um interruptor de uma funcionalidade do programa. Verde = ligado. Cinza = desligado.
@@ -154,7 +154,7 @@ function ConfigTab() {
         <CardHeader>
           <div className="flex items-center gap-2">
             <Sparkles className="h-5 w-5 text-accent" />
-            <CardTitle>Parâmetros numéricos</CardTitle>
+            <CardTitle as="h2">Parâmetros numéricos</CardTitle>
           </div>
           <CardDescription>Limites e quantidades que regulam o programa.</CardDescription>
         </CardHeader>
@@ -169,7 +169,7 @@ function ConfigTab() {
         <CardHeader>
           <div className="flex items-center gap-2">
             <CalendarClock className="h-5 w-5 text-warning" />
-            <CardTitle>Datas importantes</CardTitle>
+            <CardTitle as="h2">Datas importantes</CardTitle>
           </div>
           <CardDescription>Marcos que definem quando funcionalidades começam a valer.</CardDescription>
         </CardHeader>
@@ -184,7 +184,7 @@ function ConfigTab() {
         <CardHeader>
           <div className="flex items-center gap-2">
             <Braces className="h-5 w-5 text-muted-foreground" />
-            <CardTitle>Configurações avançadas (JSON)</CardTitle>
+            <CardTitle as="h2">Configurações avançadas (JSON)</CardTitle>
           </div>
           <CardDescription>Somente para uso técnico. Um erro de formato bloqueia o salvamento.</CardDescription>
         </CardHeader>
@@ -311,7 +311,7 @@ function RulesTab() {
     <div className="space-y-4">
       <Alert className="border-primary/40 bg-primary/5">
         <Rocket className="h-4 w-4 text-primary" />
-        <AlertTitle>Ativação atômica e segura</AlertTitle>
+        <AlertTitle as="h2">Ativação atômica e segura</AlertTitle>
         <AlertDescription>
           Cada regra nasce <b>inativa</b>. Quando você clica em <b>Ativar</b>, o sistema aciona uma única transação que
           define a data de corte, a audiência, ativa os webhooks corretos e liga as chaves necessárias — tudo de uma vez,
@@ -322,7 +322,7 @@ function RulesTab() {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0">
           <div>
-            <CardTitle className="flex items-center gap-2"><Sparkles className="h-5 w-5 text-primary" />Regras de pontuação</CardTitle>
+            <CardTitle as="h2" className="flex items-center gap-2"><Sparkles className="h-5 w-5 text-primary" />Regras de pontuação</CardTitle>
             <CardDescription>Ex.: 12 lances pagos elegíveis = 1 Ponto Show. Cada versão fica imutável no histórico.</CardDescription>
           </div>
           <Dialog open={open} onOpenChange={(v) => { setOpen(v); if (v) setForm(f => ({ ...f, version: nextVersion() })); }}>
@@ -469,7 +469,7 @@ function CategoriesTab() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2"><Tag className="h-5 w-5 text-accent" />Nova categoria</CardTitle>
+          <CardTitle as="h2" className="flex items-center gap-2"><Tag className="h-5 w-5 text-accent" />Nova categoria</CardTitle>
           <CardDescription>Preencha nome, slug e descrição opcional.</CardDescription>
         </CardHeader>
         <CardContent className="grid grid-cols-1 md:grid-cols-4 gap-2">
@@ -481,7 +481,7 @@ function CategoriesTab() {
       </Card>
 
       <Card>
-        <CardHeader><CardTitle>Categorias cadastradas</CardTitle></CardHeader>
+        <CardHeader><CardTitle as="h2">Categorias cadastradas</CardTitle></CardHeader>
         <CardContent>
           {loading ? <Skeleton className="h-64 w-full" /> : (
             <div className="rounded-md border overflow-x-auto">
@@ -578,7 +578,7 @@ function ItemsTab() {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0">
           <div>
-            <CardTitle className="flex items-center gap-2"><Package className="h-5 w-5 text-primary" />Catálogo</CardTitle>
+            <CardTitle as="h2" className="flex items-center gap-2"><Package className="h-5 w-5 text-primary" />Catálogo</CardTitle>
             <CardDescription>Prêmios que os usuários podem resgatar com pontos.</CardDescription>
           </div>
           <Dialog open={open} onOpenChange={(v) => { setOpen(v); if (!v) { setEditing(null); setForm(empty); } }}>
@@ -726,7 +726,7 @@ function RedemptionsTab() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2"><ShoppingBag className="h-5 w-5 text-primary" />Fila de resgates</CardTitle>
+          <CardTitle as="h2" className="flex items-center gap-2"><ShoppingBag className="h-5 w-5 text-primary" />Fila de resgates</CardTitle>
           <CardDescription>Filtre pelo status e tome as ações necessárias.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -805,7 +805,7 @@ export default function AdminPontosLoja() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/40">
-      <div className="container mx-auto p-4 md:p-6 space-y-6">
+      <main className="container mx-auto p-4 md:p-6 space-y-6">
         {/* Hero */}
         <div className="rounded-2xl overflow-hidden border shadow-[var(--shadow-elegant)]">
           <div
@@ -902,7 +902,7 @@ export default function AdminPontosLoja() {
           <TabsContent value="items"><ItemsTab /></TabsContent>
           <TabsContent value="redemptions"><RedemptionsTab /></TabsContent>
         </Tabs>
-      </div>
+      </main>
     </div>
   );
 }

@@ -284,6 +284,7 @@ const CompleteProfile = () => {
                   <Input aria-invalid={!!errors.companyName} aria-describedby={errors.companyName ? "companyName-error" : undefined}
                     id="companyName"
                     name="companyName"
+                    autoComplete="organization"
                     value={form.companyName}
                     onChange={handleChange}
                     required
@@ -299,6 +300,7 @@ const CompleteProfile = () => {
                   <Input aria-invalid={!!errors.fullName} aria-describedby={errors.fullName ? "fullName-error" : undefined}
                     id="fullName"
                     name="fullName"
+                    autoComplete="name"
                     value={form.fullName}
                     onChange={handleChange}
                     required
@@ -314,6 +316,7 @@ const CompleteProfile = () => {
                   <Input aria-invalid={!!errors.cpf} aria-describedby={errors.cpf ? "cpf-error" : undefined}
                     id="cpf"
                     name="cpf"
+                    inputMode="numeric"
                     value={form.cpf}
                     onChange={handleChange}
                     onBlur={() => validateCPFAvailability(form.cpf)}
@@ -341,6 +344,8 @@ const CompleteProfile = () => {
                   <Input aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "phone-error" : undefined}
                     id="phone"
                     name="phone"
+                    type="tel"
+                    autoComplete="tel"
                     value={form.phone}
                     onChange={handleChange}
                     maxLength={15}
@@ -379,6 +384,8 @@ const CompleteProfile = () => {
                   <Input aria-invalid={!!errors.cep} aria-describedby={errors.cep ? "cep-error" : undefined}
                     id="cep"
                     name="cep"
+                    inputMode="numeric"
+                    autoComplete="postal-code"
                     value={form.cep}
                     onChange={handleChange}
                     onBlur={handleCEPBlur}
@@ -392,7 +399,7 @@ const CompleteProfile = () => {
                 </div>
                 <div className="space-y-2 md:col-span-2">
                   <Label htmlFor="street">Rua *</Label>
-                  <Input aria-invalid={!!errors.street} aria-describedby={errors.street ? "street-error" : undefined} id="street" name="street" value={form.street} onChange={handleChange} required className={errors.street ? 'border-destructive' : ''} />
+                  <Input aria-invalid={!!errors.street} aria-describedby={errors.street ? "street-error" : undefined} id="street" name="street" autoComplete="address-line1" value={form.street} onChange={handleChange} required className={errors.street ? 'border-destructive' : ''} />
                   {errors.street && <p id="street-error" className="text-sm text-destructive">{errors.street}</p>}
                 </div>
               </div>
@@ -417,12 +424,12 @@ const CompleteProfile = () => {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="city">Cidade *</Label>
-                  <Input aria-invalid={!!errors.city} aria-describedby={errors.city ? "city-error" : undefined} id="city" name="city" value={form.city} onChange={handleChange} required className={errors.city ? 'border-destructive' : ''} />
+                  <Input aria-invalid={!!errors.city} aria-describedby={errors.city ? "city-error" : undefined} id="city" name="city" autoComplete="address-level2" value={form.city} onChange={handleChange} required className={errors.city ? 'border-destructive' : ''} />
                   {errors.city && <p id="city-error" className="text-sm text-destructive">{errors.city}</p>}
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="state">UF *</Label>
-                  <Input aria-invalid={!!errors.state} aria-describedby={errors.state ? "state-error" : undefined} id="state" name="state" value={form.state} onChange={handleChange} maxLength={2} required className={errors.state ? 'border-destructive' : ''} />
+                  <Input aria-invalid={!!errors.state} aria-describedby={errors.state ? "state-error" : undefined} id="state" name="state" autoComplete="address-level1" value={form.state} onChange={handleChange} maxLength={2} required className={errors.state ? 'border-destructive' : ''} />
                   {errors.state && <p id="state-error" className="text-sm text-destructive">{errors.state}</p>}
                 </div>
               </div>

@@ -214,10 +214,10 @@ export default function AffiliateDashboard() {
       <div className="min-h-screen bg-gradient-to-br from-background via-secondary/5 to-background">
         {seoHead}
         <Header />
-        <div className="container mx-auto px-4 py-12">
+        <main className="container mx-auto px-4 py-12">
           <Card className="max-w-2xl mx-auto">
             <CardHeader>
-              <CardTitle>Aguardando Aprovação</CardTitle>
+              <CardTitle as="h1">Aguardando Aprovação</CardTitle>
               <CardDescription>
                 Sua solicitação para se tornar afiliado está {affiliateData.status === 'pending' ? 'pendente de aprovação' : 'inativa'}.
               </CardDescription>
@@ -226,7 +226,7 @@ export default function AffiliateDashboard() {
               <Button onClick={() => navigate('/')}>Voltar para Home</Button>
             </CardContent>
           </Card>
-        </div>
+        </main>
       </div>
     );
   }
@@ -328,7 +328,7 @@ export default function AffiliateDashboard() {
             {/* Link de Indicação - Seção Destacada */}
             <Card className="bg-gradient-to-br from-primary/10 via-primary/5 to-accent/10 border-primary/20 shadow-lg">
               <CardHeader className="pb-3">
-                <CardTitle className="flex items-center gap-2">
+                <CardTitle as="h2" className="flex items-center gap-2">
                   <Share2 className="h-5 w-5 text-primary" />
                   Seu Link de Indicação
                 </CardTitle>
@@ -385,7 +385,7 @@ export default function AffiliateDashboard() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
               <Card className="bg-gradient-to-br from-primary/10 to-primary/5 border-primary/20 hover:shadow-lg transition-all">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Saldo Disponível</CardTitle>
+                  <CardTitle as="h2" className="text-sm font-medium">Saldo Disponível</CardTitle>
                   <DollarSign className="h-5 w-5 text-primary" />
                 </CardHeader>
                 <CardContent>
@@ -398,7 +398,7 @@ export default function AffiliateDashboard() {
 
               <Card className="bg-gradient-to-br from-green-500/10 to-green-500/5 border-green-500/20 hover:shadow-lg transition-all">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Total Ganho</CardTitle>
+                  <CardTitle as="h2" className="text-sm font-medium">Total Ganho</CardTitle>
                   <TrendingUp className="h-5 w-5 text-green-500" />
                 </CardHeader>
                 <CardContent>
@@ -411,7 +411,7 @@ export default function AffiliateDashboard() {
 
               <Card className="bg-gradient-to-br from-purple-500/10 to-purple-500/5 border-purple-500/20 hover:shadow-lg transition-all">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Cliques</CardTitle>
+                  <CardTitle as="h2" className="text-sm font-medium">Cliques</CardTitle>
                   <Users className="h-5 w-5 text-purple-500" />
                 </CardHeader>
                 <CardContent>
@@ -424,7 +424,7 @@ export default function AffiliateDashboard() {
 
               <Card className="bg-gradient-to-br from-blue-500/10 to-blue-500/5 border-blue-500/20 hover:shadow-lg transition-all">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Cadastros</CardTitle>
+                  <CardTitle as="h2" className="text-sm font-medium">Cadastros</CardTitle>
                   <Users className="h-5 w-5 text-blue-500" />
                 </CardHeader>
                 <CardContent>
@@ -437,7 +437,7 @@ export default function AffiliateDashboard() {
 
               <Card className="bg-gradient-to-br from-emerald-500/10 to-emerald-500/5 border-emerald-500/20 hover:shadow-lg transition-all">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Compradores</CardTitle>
+                  <CardTitle as="h2" className="text-sm font-medium">Compradores</CardTitle>
                   <CheckCircle className="h-5 w-5 text-emerald-500" />
                 </CardHeader>
                 <CardContent>
@@ -461,7 +461,7 @@ export default function AffiliateDashboard() {
             {/* Como Funciona */}
             <Card>
               <CardHeader>
-                <CardTitle>Como Funciona o Programa de Afiliados</CardTitle>
+                <CardTitle as="h2">Como Funciona o Programa de Afiliados</CardTitle>
                 <CardDescription>
                   Siga estes passos para maximizar seus ganhos
                 </CardDescription>
@@ -643,7 +643,7 @@ export default function AffiliateDashboard() {
             {/* Estatísticas Detalhadas */}
             <Card>
               <CardHeader>
-                <CardTitle>Estatísticas Detalhadas</CardTitle>
+                <CardTitle as="h2">Estatísticas Detalhadas</CardTitle>
                 <CardDescription>
                   Análise completa do seu desempenho como afiliado
                 </CardDescription>
@@ -683,7 +683,7 @@ export default function AffiliateDashboard() {
             {/* Link de Afiliado com QR Code */}
             <Card>
               <CardHeader>
-                <CardTitle>Seu Link de Afiliado</CardTitle>
+                <CardTitle as="h2">Seu Link de Afiliado</CardTitle>
                 <CardDescription>
                   Compartilhe este link para ganhar {affiliateData.commission_rate}% de comissão na primeira compra
                 </CardDescription>
@@ -721,7 +721,7 @@ export default function AffiliateDashboard() {
             {/* Dicas de Promoção */}
             <Card>
               <CardHeader>
-                <CardTitle>Dicas para Promover Melhor</CardTitle>
+                <CardTitle as="h2">Dicas para Promover Melhor</CardTitle>
                 <CardDescription>
                   Estratégias para aumentar suas conversões
                 </CardDescription>
@@ -733,7 +733,7 @@ export default function AffiliateDashboard() {
                       1
                     </div>
                     <div>
-                      <h4 className="font-semibold mb-1">Use Stories e Reels</h4>
+                      <h3 className="font-semibold mb-1">Use Stories e Reels</h3>
                       <p className="text-sm text-muted-foreground">
                         Crie conteúdo visual mostrando produtos e leilões ativos. Use o QR Code!
                       </p>
@@ -745,7 +745,7 @@ export default function AffiliateDashboard() {
                       2
                     </div>
                     <div>
-                      <h4 className="font-semibold mb-1">Grupos do WhatsApp</h4>
+                      <h3 className="font-semibold mb-1">Grupos do WhatsApp</h3>
                       <p className="text-sm text-muted-foreground">
                         Compartilhe em grupos de compras e promoções. Mostre os descontos!
                       </p>
@@ -757,7 +757,7 @@ export default function AffiliateDashboard() {
                       3
                     </div>
                     <div>
-                      <h4 className="font-semibold mb-1">Conte sua história</h4>
+                      <h3 className="font-semibold mb-1">Conte sua história</h3>
                       <p className="text-sm text-muted-foreground">
                         Se você já ganhou, compartilhe! Histórias reais geram mais confiança.
                       </p>
@@ -769,7 +769,7 @@ export default function AffiliateDashboard() {
                       4
                     </div>
                     <div>
-                      <h4 className="font-semibold mb-1">Seja consistente</h4>
+                      <h3 className="font-semibold mb-1">Seja consistente</h3>
                       <p className="text-sm text-muted-foreground">
                         Publique regularmente sobre leilões ativos e produtos disponíveis.
                       </p>

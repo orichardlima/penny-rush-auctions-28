@@ -74,10 +74,10 @@ export default function ProdutoShow() {
     return (
       <>
         <Header />
-        <div className="container mx-auto p-6 max-w-xl">
-          <Alert><AlertDescription>Produto não encontrado.</AlertDescription></Alert>
+        <main className="container mx-auto p-6 max-w-xl">
+          <Alert><AlertDescription><h1 className="text-sm font-normal">Produto não encontrado.</h1></AlertDescription></Alert>
           <Button variant="link" className="mt-4" onClick={() => navigate("/loja-show")}>← Voltar à loja</Button>
-        </div>
+        </main>
       </>
     );
   }
@@ -94,7 +94,7 @@ export default function ProdutoShow() {
         description={item.short_description || `Resgate ${item.name} com ${fmt(item.cost_points)} Pontos Show.`}
       />
       <Header />
-      <div className="bg-[hsl(230_36%_98%)] min-h-screen">
+      <main className="bg-[hsl(230_36%_98%)] min-h-screen">
         <div className="container mx-auto px-4 md:px-6 py-8 max-w-6xl">
           <Link to="/loja-show" className="inline-flex items-center gap-2 text-[10px] uppercase font-bold tracking-[0.3em] text-muted-foreground hover:text-primary transition-colors mb-8">
             <ArrowLeft className="h-3 w-3" /> Voltar à loja
@@ -221,7 +221,7 @@ export default function ProdutoShow() {
             </div>
           </div>
         </div>
-      </div>
+      </main>
 
       <CartDrawer open={cartOpen} onOpenChange={setCartOpen} availablePoints={availablePoints} />
     </>

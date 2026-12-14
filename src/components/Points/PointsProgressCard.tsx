@@ -19,7 +19,7 @@ export function PointsProgressCard({
   return (
     <Card>
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-base">
+        <CardTitle as="h2" className="flex items-center gap-2 text-base">
           <Target className="h-4 w-4 text-primary" />
           Progresso do próximo Ponto Show
         </CardTitle>

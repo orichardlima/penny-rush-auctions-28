@@ -169,6 +169,7 @@ const Contato = lazyWithRetry(() => import("./pages/Contato"));
 const Downloads = lazyWithRetry(() => import("./pages/Downloads"));
 const ReferralRedirect = lazyWithRetry(() => import("./pages/ReferralRedirect"));
 const PartnerGuide = lazyWithRetry(() => import("./pages/PartnerGuide"));
+const Acessibilidade = lazyWithRetry(() => import("./pages/Acessibilidade"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -222,6 +223,7 @@ const AppContent = () => {
       <Route path="/downloads" element={<LazyRoute><Downloads /></LazyRoute>} />
       <Route path="/r/:code" element={<LazyRoute><ReferralRedirect /></LazyRoute>} />
       <Route path="/guia-parceiro" element={<LazyRoute><PartnerGuide /></LazyRoute>} />
+      <Route path="/acessibilidade" element={<LazyRoute><Acessibilidade /></LazyRoute>} />
       <Route path="*" element={<LazyRoute><NotFound /></LazyRoute>} />
     </Routes>
     </ContractReacceptGuard>

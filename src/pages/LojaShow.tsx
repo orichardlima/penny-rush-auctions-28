@@ -68,7 +68,7 @@ export default function LojaShow() {
         description="Vitrine exclusiva de prêmios do Show de Lances. Troque seus Pontos Show por eletrônicos, gadgets e mais."
       />
       <Header />
-      <div className="bg-[hsl(230_36%_98%)] min-h-screen">
+      <main className="bg-[hsl(230_36%_98%)] min-h-screen">
         <div className="container mx-auto px-4 md:px-6 py-10 md:py-14 max-w-6xl space-y-12">
           {/* Cabeçalho boutique */}
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-b border-primary/20 pb-8">
@@ -212,9 +212,9 @@ export default function LojaShow() {
 
                     <div className="p-6 md:p-8 space-y-6">
                       <div className="space-y-1">
-                        <h3 className="font-serif-display text-2xl text-foreground leading-tight">
+                        <h2 className="font-serif-display text-2xl text-foreground leading-tight">
                           {item.name}
-                        </h3>
+                        </h2>
                         {item.brand && (
                           <p className="text-[10px] text-muted-foreground uppercase font-medium tracking-widest">
                             {item.brand}
@@ -275,7 +275,7 @@ export default function LojaShow() {
             Resgate sujeito a disponibilidade, análise e termos de uso
           </p>
         </div>
-      </div>
+      </main>
 
       <CartDrawer open={cartOpen} onOpenChange={setCartOpen} availablePoints={availablePoints} />
     </>

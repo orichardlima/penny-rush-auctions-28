@@ -51,7 +51,7 @@ export function RecentRedemptionsCard() {
   return (
     <Card>
       <CardHeader className="pb-3 flex-row items-center justify-between space-y-0">
-        <CardTitle className="text-base flex items-center gap-2">
+        <CardTitle as="h2" className="text-base flex items-center gap-2">
           <ShoppingBag className="h-4 w-4 text-primary" />
           Meus resgates recentes
         </CardTitle>

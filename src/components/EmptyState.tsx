@@ -11,18 +11,20 @@ interface EmptyStateProps {
     href?: string;
     onClick?: () => void;
   };
+  titleAs?: "h2" | "h3";
 }
 
 export const EmptyState = ({
   icon: Icon = PackageOpen,
   title,
   description,
-  action
+  action,
+  titleAs: Title = "h3"
 }: EmptyStateProps) => {
   return (
     <div className="col-span-full flex flex-col items-center justify-center py-16 px-4">
       <Icon className="w-16 h-16 text-muted-foreground/50 mb-4" />
-      <h3 className="text-xl font-semibold mb-2">{title}</h3>
+      <Title className="text-xl font-semibold mb-2">{title}</Title>
       <p className="text-muted-foreground text-center max-w-md mb-6">
         {description}
       </p>
