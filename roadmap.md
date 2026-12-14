@@ -4,7 +4,7 @@
 - [x] Aviso do QR Code PIX nas 3 janelas de PIX, sem ler o código; botões só com ícone com nome falado; link "Pular para o conteúdo" funcionando.
 - [x] Botão "Acessibilidade" no rodapé (texto maior, alto contraste, reduzir animações, atalho L), tudo desligado por padrão; respeita "reduzir movimento" do aparelho.
 - [x] Roteiro de validação com NVDA/VoiceOver/TalkBack nos Arquivos.
-- [ ] Contraste do dourado nos textos — aguarda a decisão do Richard.
+- [x] Contraste do dourado nos textos: tom mais escuro nos fundos claros; botões, ícones e destaques preservados.
 - [ ] Revisão de campos e erros em cadastro, saque e painéis do parceiro/afiliado/admin; medição antes/depois de desempenho.
 - [ ] Testes com leitores de tela reais — feitos pela equipe com o roteiro.
 
