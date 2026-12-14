@@ -1,49 +1,62 @@
 # Acessibilidade para pessoas com deficiência visual
 
-Foco nas telas mais usadas por jogadores e parceiros: início, leilões (cartão e detalhe), compra de lances com PIX, cadastro/login, painel do parceiro e saques. O visual e as regras continuam iguais; as mudanças são invisíveis ou opcionais.
+Referência: WCAG 2.2 nível AA e ABNT NBR 17225:2025. A acessibilidade básica funciona sempre, sem precisar ativar nenhum modo. O visual, o layout e a experiência atual continuam iguais, exceto pelas correções de contraste e foco que a norma exige.
 
-## 1. Leitor de tela (cegos)
-- Todos os botões só com ícone (lance, fechar, copiar PIX, menu, olho da senha) ganham nome falado, ex.: "Dar lance no iPhone 15".
-- Imagens de produtos com descrição ("Foto do produto: iPhone 15"); imagens decorativas ignoradas.
-- Leilão ao vivo anunciado com calma: o leitor fala "Faltam 10 segundos", "Novo lance de Ana" e "Leilão encerrado — vencedor X", sem repetir a cada segundo.
-- PIX: o leitor anuncia "QR Code gerado", lê o valor e o botão "Copiar código PIX" confirma "Código copiado". Confirmação de pagamento anunciada automaticamente.
-- Avisos (erros e sucesso) lidos em voz alta.
-- Estrutura de títulos correta em cada página e link "Pular para o conteúdo" no topo.
-- Formulários: cada campo com rótulo, erros ligados ao campo ("CPF inválido") e campos obrigatórios informados.
+## Limites (o que não muda)
+- Banco de dados, APIs, gateways (VeoPag, MagenPay, CajuPay, Mercado Pago), regras financeiras, processamento de lances, cronômetro, encerramento e proteções dos leilões continuam iguais.
+- Nenhuma consulta, conexão em tempo real ou requisição nova: os anúncios usam só os dados que a tela já recebe.
+- Nenhuma narração própria nem som automático. O site respeita o leitor de tela e as preferências do aparelho (reduzir movimento, tamanho do texto).
 
-## 2. Teclado
-- Tudo utilizável sem mouse: cartões de leilão, menus, abas e janelas, com contorno de foco bem visível.
-- Ordem de navegação lógica; janelas fecham com Esc e devolvem o foco.
+## 1. Leilões (cronômetro de 15 s)
+- Anúncios só do leilão aberto ou em foco, nunca de vários ao mesmo tempo.
+- Prioridade: confirmação do próprio lance, perda da liderança e encerramento. Os outros lances não são anunciados um a um.
+- Cada novo anúncio substitui o anterior, para não formar fila de mensagens atrasadas.
+- Área "Resumo do leilão", que pode ser lida quando o usuário quiser: preço atual, tempo restante, líder, custo do lance e saldo.
+- Botão de lance com nome claro ("Dar lance — custa 1 lance"). Segurar uma tecla ou apertar Enter de novo enquanto o lance é enviado não gera um segundo lance: o botão fica bloqueado durante o envio, usando a proteção que já existe.
+- Atalho opcional (ex.: tecla L para ouvir o resumo) desligado por padrão e configurável. Nenhum atalho dá lance.
+- Nada atrasa nem adianta lances, para não dar vantagem a ninguém.
 
-## 3. Baixa visão
-- Contraste revisado nos textos cinza, preços, contadores e status (padrão WCAG AA).
-- Status nunca só por cor: "Pago", "Pendente", "Recusado" sempre com texto/ícone.
-- Site funciona com zoom de 200% sem cortar conteúdo.
-- Botão "Acessibilidade" discreto no rodapé com: texto maior (A+), alto contraste e reduzir animações. A escolha fica salva no aparelho.
+## 2. Fluxos financeiros
+- Cadastro, login, recuperação de senha, compra de lances, PIX, saldo e saques: cada campo com rótulo, erros ligados ao campo e lidos em voz alta, e valores, taxas e confirmações legíveis.
+- PIX: anúncio de "QR Code gerado" com o valor, botão "Copiar código PIX" com a confirmação "Código copiado" e anúncio da confirmação do pagamento.
+- O leitor não lê sozinho CPF, chave PIX, código PIX ou códigos de verificação: esses dados ficam disponíveis só quando o usuário navega até eles.
 
-## 4. Animações
-- Respeitar a opção "reduzir movimento" do celular/computador (confetes, pulsos do cronômetro, carrosséis).
+## 3. Leitor de tela e teclado em todo o site
+- Nomes nos botões que só têm ícone e descrições nas fotos dos produtos (imagens decorativas são ignoradas).
+- Títulos em ordem, link "Pular para o conteúdo" e uma área principal por página.
+- Tudo funciona pelo teclado, com contorno de foco visível só para quem usa o teclado. As janelas fecham com Esc e devolvem o foco ao ponto de origem.
 
-## 5. Verificação
-- Auditoria automática (axe) nas páginas principais antes e depois, com relatório de problemas.
-- Roteiro de teste com leitor de tela (NVDA/VoiceOver) para dar um lance e pagar um PIX.
-- Página "Acessibilidade" com compromisso e canal de contato.
+## 4. Baixa visão
+- Contraste AA nos textos cinza, preços, contadores e status.
+- Status nunca indicado só pela cor: sempre com texto ou ícone.
+- Funciona com zoom de 200% e texto ampliado do navegador, sem cortar conteúdo, e se reorganiza em telas estreitas.
+- Botão "Acessibilidade" no rodapé (texto maior, alto contraste, menos animação), desligado por padrão e salvo no aparelho.
+- O site respeita a opção "reduzir movimento" do aparelho.
 
-## Ordem de entrega
-1. Leitor de tela + teclado no fluxo de leilão e PIX.
-2. Formulários de cadastro, login e saque.
-3. Contraste e status sem depender de cor.
-4. Botão de Acessibilidade (texto maior, alto contraste, menos animação).
-5. Painéis do parceiro, afiliado e área administrativa.
+## 5. Implantação e reversão
+- Tudo é feito e testado na versão de testes (pré-visualização). Os clientes só recebem as mudanças quando você publicar.
+- Entrega em etapas, cada uma salva separadamente: dá para voltar qualquer etapa pelo histórico sem afetar as outras.
+- Ordem: (1) leilões, (2) PIX, saldo e saques, (3) cadastro, login e senha, (4) leitor e teclado no restante, (5) contraste e botão Acessibilidade, (6) painéis do parceiro, afiliado e área administrativa.
+
+## 6. Testes e evidências
+- Antes e depois de cada etapa, em uma versão de testes, medição de: tempo de carregamento, memória e processamento, quantidade de requisições e conexões, e capturas de tela com as preferências padrão para comparar o layout.
+- Testes automáticos de acessibilidade (axe, WCAG 2.2 AA) nas páginas principais, além de testes de teclado, zoom de 200%, tela estreita e redução de movimento.
+- Testes que garantem que o teclado não gera lance duplicado e que os anúncios não formam fila.
+- Pagamentos, saldos, sincronização e latência dos lances: como esses sistemas não mudam, comparo as requisições e o código antes e depois para mostrar que ficaram idênticos. Não farei pagamentos reais.
+- Relatório final: mudanças, arquivos alterados, testes, resultados e limitações.
+
+## 7. Validação com pessoas
+- Roteiro passo a passo para pessoas cegas e com baixa visão: cadastrar, entrar, comprar lances via PIX, dar lance, acompanhar o leilão e pedir saque.
+- Inclui NVDA (Windows), VoiceOver (iOS e macOS) e TalkBack (Android).
+- Limitação: daqui não consigo rodar esses leitores de tela. Esses testes precisam ser feitos por vocês com o roteiro.
 
 ## Detalhes técnicos
-- `aria-label` em ~23 arquivos com `size="icon"`; `alt` nas `<img>` (AuctionCard, AuctionDetailView, LojaShow, ProdutoShow etc.).
-- `aria-live="polite"` em região única por leilão, com throttle (anunciar marcos 30/10/5 s e novos lances), e `role="status"` no modal PIX; Toaster já com live region (conferir).
-- Skip link + um único `<main>` no layout; `lang="pt-BR"` já existe.
-- Preferências em `localStorage` aplicando classes no `<html>` (`a11y-large-text`, `a11y-high-contrast`, `a11y-reduce-motion`) com tokens CSS; `motion-reduce:` do Tailwind.
-- Testes Playwright com `@axe-core/playwright` nas rotas principais.
-- Nenhuma mudança em banco, pagamentos ou regras.
+- Uma região `aria-live="polite"` por página, controlada pelo leilão em foco, com mensagens substituídas (sem fila) e `assertive` só para o próprio lance, a perda de liderança e o encerramento, derivadas do estado já existente (sem novos fetch ou subscriptions).
+- Guarda de envio no botão de lance (`disabled`/`aria-busy` enquanto a requisição existente está em voo) e `keydown` com `e.repeat` ignorado. A RPC de lance não muda.
+- Preferências em `localStorage` aplicadas como classes no `<html>`, com tokens CSS e `motion-reduce:`.
+- `aria-label` nos ~23 arquivos com `size="icon"`, `alt` nas `<img>`, skip link e um `<main>`. `lang="pt-BR"` já existe.
+- Testes Playwright com `@axe-core/playwright`, baseline de métricas (Performance API e contagem de requisições) e screenshots antes e depois.
+- Sem migrations e sem alterações em edge functions.
 
 ## Ideias opcionais
-- Leitura do lance atual por atalho de teclado (ex.: tecla L).
-- Confirmação sonora opcional ao vencer/perder a liderança.
+- Página "Acessibilidade" com o compromisso da empresa e um canal de contato.
