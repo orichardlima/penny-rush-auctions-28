@@ -222,7 +222,7 @@ export const UserSpendingAnalytics: React.FC<UserSpendingAnalyticsProps> = ({ us
               </div>
             </div>
             <Select value={classificationFilter} onValueChange={setClassificationFilter}>
-              <SelectTrigger className="w-48">
+              <SelectTrigger className="w-48" aria-label="Filtrar por classificação">
                 <SelectValue placeholder="Filtrar por classificação" />
               </SelectTrigger>
               <SelectContent>

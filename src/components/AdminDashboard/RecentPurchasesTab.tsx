@@ -182,7 +182,7 @@ const RecentPurchasesTab: React.FC = () => {
       {/* Filters */}
       <div className="flex flex-wrap gap-3">
         <Select value={periodFilter} onValueChange={(v) => setPeriodFilter(v as PeriodFilter)}>
-          <SelectTrigger className="w-[180px]">
+          <SelectTrigger className="w-[180px]" aria-label="Período">
             <SelectValue placeholder="Período" />
           </SelectTrigger>
           <SelectContent>
@@ -193,7 +193,7 @@ const RecentPurchasesTab: React.FC = () => {
           </SelectContent>
         </Select>
         <Select value={statusFilter} onValueChange={(v) => setStatusFilter(v as StatusFilter)}>
-          <SelectTrigger className="w-[180px]">
+          <SelectTrigger className="w-[180px]" aria-label="Status">
             <SelectValue placeholder="Status" />
           </SelectTrigger>
           <SelectContent>

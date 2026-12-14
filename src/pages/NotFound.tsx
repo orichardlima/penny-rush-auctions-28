@@ -6,11 +6,11 @@ const NotFound = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center justify-center px-4">
+    <main className="min-h-screen bg-background flex flex-col items-center justify-center px-4">
       <div className="text-center max-w-md">
         {/* Ícone temático */}
         <div className="mb-8">
-          <Gavel className="w-20 h-20 text-primary mx-auto mb-4 opacity-60" />
+          <Gavel aria-hidden="true" className="w-20 h-20 text-primary mx-auto mb-4 opacity-60" />
           <h1 className="text-7xl font-bold text-primary">404</h1>
         </div>
         
@@ -45,7 +45,7 @@ const NotFound = () => {
           </Button>
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 

@@ -385,7 +385,7 @@ const UserDashboard = () => {
                   <div>
                     <div className="flex items-center gap-2">
                       <h3 className="text-lg font-bold text-foreground">💎 Seja um Parceiro de Expansão!</h3>
-                      <Badge className="bg-purple-500 text-white text-xs">PRO</Badge>
+                      <Badge className="bg-purple-700 text-white text-xs">PRO</Badge>
                     </div>
                     <p className="text-sm text-muted-foreground">
                       Contribua com a plataforma e receba repasses semanais proporcionais ao faturamento
@@ -393,7 +393,7 @@ const UserDashboard = () => {
                   </div>
                 </div>
                 <Link to="/parceiro">
-                  <Button size="lg" className="whitespace-nowrap bg-purple-600 hover:bg-purple-700">
+                  <Button size="lg" className="whitespace-nowrap bg-purple-600 hover:bg-purple-700 text-white">
                     Conhecer Programa
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>

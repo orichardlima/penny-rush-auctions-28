@@ -274,7 +274,7 @@ const SponsorActivateDialog: React.FC<SponsorActivateDialogProps> = ({
           <div className="space-y-2">
             <label className="text-sm font-medium">Plano</label>
             <Select value={selectedPlanId} onValueChange={handlePlanChange} disabled={submitting}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Selecione o plano">
                 <SelectValue placeholder="Selecione o plano" />
               </SelectTrigger>
               <SelectContent>

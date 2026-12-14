@@ -7,6 +7,7 @@
 - [x] Contraste do dourado nos textos: tom mais escuro nos fundos claros; botões, ícones e destaques preservados.
 - [x] Revisão de campos e erros: cadastro/conclusão PF/PJ, saques e PIX de parceiro/afiliado, perfil, filtros e teclado financeiro; correções só de apresentação. Cenários públicos e financeiro/conclusão com dados fictícios passaram no axe; saques/perfil/admin ainda dependem de sessão real.
 - [x] Medição exploratória antes/depois na home e entrada (4 amostras após aquecimento por fase), relatório e roteiro v2 nos Arquivos; sem conclusão de desempenho de produção.
+- [x] Etapas 3–7: contraste de verde/âmbar/selos/avisos, filtros e carrinho com nome, carrossel de depoimentos com alvos 24px, área principal em /parceiro e 404, barras de progresso nomeadas; axe sem violações WCAG em 16 rotas públicas (computador e 320px) e 9 telas logadas com dados fictícios; teclado no lance gera 1 lance por toque.
 - [ ] Validar painéis com sessões reais de parceiro/afiliado/admin/diretor — sessão indisponível neste Supabase externo.
 - [ ] Testes com leitores de tela reais — feitos pela equipe com o roteiro.
 

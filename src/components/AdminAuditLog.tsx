@@ -124,7 +124,7 @@ export const AdminAuditLog: React.FC = () => {
             </div>
           </div>
           <Select value={actionFilter} onValueChange={setActionFilter}>
-            <SelectTrigger className="w-full md:w-48">
+            <SelectTrigger className="w-full md:w-48" aria-label="Filtrar por ação">
               <SelectValue placeholder="Filtrar por ação" />
             </SelectTrigger>
             <SelectContent>

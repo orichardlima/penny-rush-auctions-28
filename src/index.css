@@ -36,6 +36,8 @@ All colors MUST be HSL.
     /* Primary = Dourado champagne (CTAs principais) */
     --primary: 41 56% 52%;
     --primary-text: 41 56% 33%;
+    --success-text: 142 72% 27%;
+    --warning-text: 32 81% 31%;
     --primary-foreground: 222 60% 12%;
     --primary-glow: 40 67% 68%;
 
@@ -98,6 +100,8 @@ All colors MUST be HSL.
 
     --primary: 41 60% 58%;
     --primary-text: var(--primary);
+    --success-text: var(--success);
+    --warning-text: 45 93% 47%;
     --primary-foreground: 222 67% 10%;
     --primary-glow: 40 70% 72%;
 
@@ -155,9 +159,14 @@ All colors MUST be HSL.
     color: hsl(var(--primary));
   }
   /* Keep the original light gold on existing navy surfaces. */
+  /* Green and amber lettering get the same text-only darkening. */
+  .text-success:not(svg) { color: hsl(var(--success-text)); }
+  .text-yellow-600:not(svg), .text-amber-600:not(svg) { color: hsl(var(--warning-text)); }
+  .text-emerald-600:not(svg) { color: hsl(var(--success-text)); }
   .bg-accent, .bg-gradient-hero, .bg-gradient-accent,
   .hover\:bg-accent:hover {
     --primary-text: var(--primary);
+    --success-text: var(--success);
   }
 
   /* Hide scrollbar for Chrome, Safari and Opera */

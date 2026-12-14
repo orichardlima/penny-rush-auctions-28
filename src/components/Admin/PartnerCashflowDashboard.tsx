@@ -429,7 +429,7 @@ export const PartnerCashflowDashboard: React.FC = () => {
               <CardDescription>Últimas 50 movimentações do caixa de parceiros</CardDescription>
             </div>
             <Select value={movementFilter} onValueChange={(v) => setMovementFilter(v as typeof movementFilter)}>
-              <SelectTrigger className="w-[180px]">
+              <SelectTrigger className="w-[180px]" aria-label="Filtrar por tipo">
                 <SelectValue placeholder="Filtrar por tipo" />
               </SelectTrigger>
               <SelectContent>

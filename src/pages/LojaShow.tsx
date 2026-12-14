@@ -123,11 +123,12 @@ export default function LojaShow() {
               <Button
                 variant="outline"
                 onClick={() => setCartOpen(true)}
+                aria-label={totalItems > 0 ? `Abrir carrinho, ${totalItems} ${totalItems === 1 ? 'item' : 'itens'}` : 'Abrir carrinho'}
                 className="relative border-primary/30 hover:border-primary hover:bg-primary/5 h-[62px] px-4"
               >
-                <ShoppingBag className="h-5 w-5" />
+                <ShoppingBag className="h-5 w-5" aria-hidden="true" />
                 {totalItems > 0 && (
-                  <span className="absolute -top-2 -right-2 bg-primary text-primary-foreground text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                  <span aria-hidden="true" className="absolute -top-2 -right-2 bg-primary text-primary-foreground text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center">
                     {totalItems}
                   </span>
                 )}

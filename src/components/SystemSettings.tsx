@@ -512,7 +512,7 @@ export const SystemSettings: React.FC = () => {
           <div className="space-y-2">
             <Label>Gateway Ativo</Label>
             <Select value={activeGateway} onValueChange={setActiveGateway}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Selecione o gateway">
                 <SelectValue placeholder="Selecione o gateway" />
               </SelectTrigger>
               <SelectContent>
@@ -986,7 +986,7 @@ export const SystemSettings: React.FC = () => {
               onValueChange={(value: PromoMode) => setPromoMode(value)}
               disabled={!promoEnabled}
             >
-              <SelectTrigger className="w-full">
+              <SelectTrigger className="w-full" aria-label="Selecione o modo">
                 <SelectValue placeholder="Selecione o modo" />
               </SelectTrigger>
               <SelectContent>
@@ -1165,7 +1165,7 @@ export const SystemSettings: React.FC = () => {
               value={finishedAuctionsDisplayHours} 
               onValueChange={setFinishedAuctionsDisplayHours}
             >
-              <SelectTrigger className="w-full max-w-xs">
+              <SelectTrigger className="w-full max-w-xs" aria-label="Selecione o tempo">
                 <SelectValue placeholder="Selecione o tempo" />
               </SelectTrigger>
               <SelectContent>
@@ -1346,7 +1346,7 @@ export const SystemSettings: React.FC = () => {
                     onValueChange={setWeeklyPaymentDay}
                     disabled={!partnerSystemEnabled}
                   >
-                    <SelectTrigger className="w-48">
+                    <SelectTrigger className="w-48" aria-label="Selecione o dia">
                       <SelectValue placeholder="Selecione o dia" />
                     </SelectTrigger>
                     <SelectContent>

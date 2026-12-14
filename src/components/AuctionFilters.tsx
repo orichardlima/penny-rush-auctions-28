@@ -71,7 +71,7 @@ export const AuctionFilters = ({ filters, onFiltersChange, totalResults }: Aucti
           {/* Filtros rápidos */}
           <div className="flex items-center gap-2 flex-wrap">
             <Select value={filters.status} onValueChange={(value) => updateFilter('status', value)}>
-              <SelectTrigger className="w-[140px]">
+              <SelectTrigger className="w-[140px]" aria-label="Filtrar por situação">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -83,7 +83,7 @@ export const AuctionFilters = ({ filters, onFiltersChange, totalResults }: Aucti
             </Select>
 
             <Select value={filters.sortBy} onValueChange={(value) => updateFilter('sortBy', value)}>
-              <SelectTrigger className="w-[160px]">
+              <SelectTrigger className="w-[160px]" aria-label="Ordenar leilões">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

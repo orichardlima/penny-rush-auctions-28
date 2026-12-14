@@ -225,7 +225,7 @@ export const UserBidHistoryModal: React.FC<UserBidHistoryModalProps> = ({
             />
           </div>
           <Select value={periodFilter} onValueChange={setPeriodFilter}>
-            <SelectTrigger className="w-full sm:w-[180px]">
+            <SelectTrigger className="w-full sm:w-[180px]" aria-label="Período">
               <SelectValue placeholder="Período" />
             </SelectTrigger>
             <SelectContent>

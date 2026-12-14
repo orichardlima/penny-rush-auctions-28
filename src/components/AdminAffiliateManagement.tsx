@@ -566,7 +566,7 @@ export function AdminAffiliateManagement() {
                 </h4>
                 <div className="flex gap-2">
                   <Select value={selectedManagerId} onValueChange={setSelectedManagerId}>
-                    <SelectTrigger className="flex-1">
+                    <SelectTrigger className="flex-1" aria-label="Selecione um afiliado...">
                       <SelectValue placeholder="Selecione um afiliado..." />
                     </SelectTrigger>
                     <SelectContent>
@@ -1356,7 +1356,7 @@ export function AdminAffiliateManagement() {
             <div>
               <Label>Gerente</Label>
               <Select value={selectedManagerId} onValueChange={setSelectedManagerId}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="Selecione o gerente...">
                   <SelectValue placeholder="Selecione o gerente..." />
                 </SelectTrigger>
                 <SelectContent>
@@ -1373,7 +1373,7 @@ export function AdminAffiliateManagement() {
             <div>
               <Label>Influencer</Label>
               <Select value={selectedInfluencerId} onValueChange={setSelectedInfluencerId}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="Selecione o influencer...">
                   <SelectValue placeholder="Selecione o influencer..." />
                 </SelectTrigger>
                 <SelectContent>

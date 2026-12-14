@@ -87,7 +87,7 @@ const MeusContratos: React.FC = () => {
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      <Badge className="bg-emerald-600 hover:bg-emerald-600 text-white">Assinado</Badge>
+                      <Badge className="bg-emerald-700 hover:bg-emerald-700 text-white">Assinado</Badge>
                     </div>
                   </div>
                 </CardHeader>
@@ -135,7 +135,7 @@ const MeusContratos: React.FC = () => {
                           </p>
                         </div>
                         <div className="flex flex-wrap gap-2">
-                          <Badge className="bg-emerald-600 hover:bg-emerald-600 text-white">Assinado</Badge>
+                          <Badge className="bg-emerald-700 hover:bg-emerald-700 text-white">Assinado</Badge>
                           {statusBadge(c.status)}
                         </div>
                       </div>

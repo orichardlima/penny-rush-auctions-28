@@ -211,7 +211,7 @@ const DailyRevenueConfigManager = () => {
             Semana
           </Label>
           <Select value={selectedWeek} onValueChange={setSelectedWeek}>
-            <SelectTrigger className="w-full sm:w-[280px]">
+            <SelectTrigger className="w-full sm:w-[280px]" aria-label="Selecione a semana">
               <SelectValue placeholder="Selecione a semana" />
             </SelectTrigger>
             <SelectContent>

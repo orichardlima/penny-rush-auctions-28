@@ -191,7 +191,7 @@ const Contato = () => {
           <div className="mt-8 text-center">
             <p className="text-muted-foreground">
               Antes de entrar em contato, confira nossa{" "}
-              <Link to="/faq" className="text-primary hover:underline">
+              <Link to="/faq" className="text-primary underline underline-offset-2">
                 página de Perguntas Frequentes
               </Link>
               .

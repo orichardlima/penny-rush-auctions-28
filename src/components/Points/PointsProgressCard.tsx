@@ -35,7 +35,7 @@ export function PointsProgressCard({
             {missing > 0 ? `Faltam ${missing}` : "Pronto!"}
           </div>
         </div>
-        <Progress value={pct} className="h-2" />
+        <Progress value={pct} className="h-2" aria-label="Progresso do próximo Ponto Show" />
         {pending > 0 && (
           <div className="rounded-md border border-primary/20 bg-primary/5 px-3 py-2 text-xs text-muted-foreground">
             <strong className="text-foreground">{pending}</strong> lances base estão em validação porque os leilões ainda estão ativos.

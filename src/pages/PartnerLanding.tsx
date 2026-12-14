@@ -55,6 +55,7 @@ const PartnerLanding = () => {
         description="Participe do crescimento do Show de Lances. Programa de parceria com repasses semanais, teto definido em contrato e transparência total."
       />
       <Header onBuyBids={handleBuyBids} />
+      <main>
 
       {/* Banner for existing partners */}
       {contract && (
@@ -140,6 +141,7 @@ const PartnerLanding = () => {
       </section>
 
       {/* Footer */}
+      </main>
       <Footer />
     </div>
   );

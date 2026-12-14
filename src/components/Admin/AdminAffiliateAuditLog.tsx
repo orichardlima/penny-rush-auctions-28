@@ -154,7 +154,7 @@ export const AdminAffiliateAuditLog: React.FC = () => {
             />
           </div>
           <Select value={filter} onValueChange={setFilter}>
-            <SelectTrigger className="w-full md:w-56">
+            <SelectTrigger className="w-full md:w-56" aria-label="Filtrar por ação">
               <SelectValue placeholder="Filtrar por ação" />
             </SelectTrigger>
             <SelectContent>

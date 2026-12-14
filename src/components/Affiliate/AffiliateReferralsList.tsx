@@ -190,7 +190,7 @@ export function AffiliateReferralsList({ affiliateId }: AffiliateReferralsListPr
             </CardDescription>
           </div>
           <Select value={filter} onValueChange={(v) => { setFilter(v as FilterType); setPage(1); }}>
-            <SelectTrigger className="w-[180px]">
+            <SelectTrigger className="w-[180px]" aria-label="Filtrar por...">
               <SelectValue placeholder="Filtrar por..." />
             </SelectTrigger>
             <SelectContent>

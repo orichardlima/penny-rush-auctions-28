@@ -144,7 +144,7 @@ const TermosDeUso = () => {
               <h2 className="text-xl font-semibold mb-4">12. Contato</h2>
               <p className="text-muted-foreground leading-relaxed">
                 Para dúvidas sobre estes termos, entre em contato através da nossa{" "}
-                <Link to="/contato" className="text-primary hover:underline">página de contato</Link>.
+                <Link to="/contato" className="text-primary underline underline-offset-2">página de contato</Link>.
               </p>
             </section>
 

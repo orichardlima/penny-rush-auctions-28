@@ -433,7 +433,7 @@ export const BatchAuctionGenerator = ({ templates, onClose }: BatchAuctionGenera
 
                   {timeLimitMode === 'fixed' ? (
                     <Select value={timeLimitHour} onValueChange={setTimeLimitHour}>
-                      <SelectTrigger className="w-[180px]">
+                      <SelectTrigger className="w-[180px]" aria-label="Selecione o horário">
                         <SelectValue placeholder="Selecione o horário" />
                       </SelectTrigger>
                       <SelectContent>

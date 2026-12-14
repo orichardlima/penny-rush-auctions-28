@@ -866,7 +866,7 @@ const AdminPartnerManagement = () => {
                   <Eye className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 </div>
                 <Select value={contractStatusFilter} onValueChange={setContractStatusFilter}>
-                  <SelectTrigger className="w-full sm:w-[160px]">
+                  <SelectTrigger className="w-full sm:w-[160px]" aria-label="Status">
                     <SelectValue placeholder="Status" />
                   </SelectTrigger>
                   <SelectContent>
@@ -878,7 +878,7 @@ const AdminPartnerManagement = () => {
                   </SelectContent>
                 </Select>
                 <Select value={contractPlanFilter} onValueChange={setContractPlanFilter}>
-                  <SelectTrigger className="w-full sm:w-[160px]">
+                  <SelectTrigger className="w-full sm:w-[160px]" aria-label="Plano">
                     <SelectValue placeholder="Plano" />
                   </SelectTrigger>
                   <SelectContent>
@@ -889,7 +889,7 @@ const AdminPartnerManagement = () => {
                   </SelectContent>
                 </Select>
                 <Select value={financialStatusFilter} onValueChange={setFinancialStatusFilter}>
-                  <SelectTrigger className="w-full sm:w-[160px]">
+                  <SelectTrigger className="w-full sm:w-[160px]" aria-label="Financeiro">
                     <SelectValue placeholder="Financeiro" />
                   </SelectTrigger>
                   <SelectContent>
@@ -900,7 +900,7 @@ const AdminPartnerManagement = () => {
                   </SelectContent>
                 </Select>
                 <Select value={contractDemoFilter} onValueChange={setContractDemoFilter}>
-                  <SelectTrigger className="w-full sm:w-[160px]">
+                  <SelectTrigger className="w-full sm:w-[160px]" aria-label="Conta">
                     <SelectValue placeholder="Conta" />
                   </SelectTrigger>
                   <SelectContent>
@@ -2502,7 +2502,7 @@ const AdminPartnerManagement = () => {
                 <div className="space-y-2">
                   <Label>Semana de Referência</Label>
                   <Select value={selectedWeek} onValueChange={setSelectedWeek}>
-                    <SelectTrigger>
+                    <SelectTrigger aria-label="Selecione a semana">
                       <SelectValue placeholder="Selecione a semana" />
                     </SelectTrigger>
                     <SelectContent>
@@ -3103,7 +3103,7 @@ const AdminPartnerManagement = () => {
                 <div className="space-y-2">
                   <Label>Novo Plano</Label>
                   <Select value={selectedNewPlanId} onValueChange={setSelectedNewPlanId}>
-                    <SelectTrigger>
+                    <SelectTrigger aria-label="Selecione o novo plano...">
                       <SelectValue placeholder="Selecione o novo plano..." />
                     </SelectTrigger>
                     <SelectContent>

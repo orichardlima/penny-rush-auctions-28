@@ -13,6 +13,9 @@ const Progress = React.forwardRef<
       "relative h-4 w-full overflow-hidden rounded-full bg-secondary",
       className
     )}
+    value={value}
+    aria-label={props["aria-labelledby"] ? undefined : "Progresso"}
+    aria-valuetext={`${Math.round(value || 0)}%`}
     {...props}
   >
     <ProgressPrimitive.Indicator

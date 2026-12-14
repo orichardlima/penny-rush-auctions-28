@@ -137,7 +137,7 @@ const PoliticaPrivacidade = () => {
               <p className="text-muted-foreground leading-relaxed">
                 Para exercer seus direitos ou esclarecer dúvidas sobre o tratamento de dados, 
                 entre em contato conosco através da nossa{" "}
-                <Link to="/contato" className="text-primary hover:underline">página de contato</Link>.
+                <Link to="/contato" className="text-primary underline underline-offset-2">página de contato</Link>.
               </p>
             </section>
 

@@ -112,13 +112,18 @@ export const TestimonialCarousel = () => {
                 {testimonials.map((_, index) => (
                   <button
                     key={index}
+                    type="button"
                     onClick={() => setCurrentIndex(index)}
-                    className={`w-2 h-2 rounded-full transition-all ${
+                    aria-label={`Depoimento ${index + 1} de ${testimonials.length}`}
+                    aria-current={index === currentIndex ? 'true' : undefined}
+                    className="group flex items-center justify-center min-h-6 min-w-6"
+                  >
+                    <span aria-hidden="true" className={`block h-2 rounded-full transition-all ${
                       index === currentIndex 
                         ? 'bg-primary w-6' 
-                        : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'
-                    }`}
-                  />
+                        : 'w-2 bg-muted-foreground/30 group-hover:bg-muted-foreground/50'
+                    }`} />
+                  </button>
                 ))}
               </div>
 

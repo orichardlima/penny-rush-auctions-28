@@ -212,7 +212,7 @@ export const UserPurchaseHistoryModal: React.FC<UserPurchaseHistoryModalProps> =
         {/* Filters */}
         <div className="flex flex-col sm:flex-row gap-3">
           <Select value={periodFilter} onValueChange={setPeriodFilter}>
-            <SelectTrigger className="w-full sm:w-[180px]">
+            <SelectTrigger className="w-full sm:w-[180px]" aria-label="Período">
               <SelectValue placeholder="Período" />
             </SelectTrigger>
             <SelectContent>
@@ -223,7 +223,7 @@ export const UserPurchaseHistoryModal: React.FC<UserPurchaseHistoryModalProps> =
             </SelectContent>
           </Select>
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-full sm:w-[180px]">
+            <SelectTrigger className="w-full sm:w-[180px]" aria-label="Status">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent>
