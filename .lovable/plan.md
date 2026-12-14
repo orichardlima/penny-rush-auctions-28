@@ -12,7 +12,7 @@ Referência: WCAG 2.2 nível AA e ABNT NBR 17225:2025. A acessibilidade básica 
 - Prioridade: confirmação do próprio lance, perda da liderança e encerramento. Os outros lances não são anunciados um a um.
 - Cada novo anúncio substitui o anterior, para não formar fila de mensagens atrasadas.
 - Área "Resumo do leilão", que pode ser lida quando o usuário quiser: preço atual, tempo restante, líder, custo do lance e saldo.
-- Botão de lance com nome claro ("Dar lance — custa 1 lance"). Segurar uma tecla ou apertar Enter de novo enquanto o lance é enviado não gera um segundo lance: o botão fica bloqueado durante o envio, usando a proteção que já existe.
+- O botão de lance não muda: mesma velocidade, mesmas regras e lances seguidos continuam possíveis. A proteção atual (botão em "Processando" só enquanto o lance é enviado) já vale para teclado e leitor de tela. O único item é conferir em teste que Enter, Espaço e o toque duplo do leitor geram exatamente um lance por acionamento.
 - Atalho opcional (ex.: tecla L para ouvir o resumo) desligado por padrão e configurável. Nenhum atalho dá lance.
 - Nada atrasa nem adianta lances, para não dar vantagem a ninguém.
 
@@ -52,7 +52,7 @@ Referência: WCAG 2.2 nível AA e ABNT NBR 17225:2025. A acessibilidade básica 
 
 ## Detalhes técnicos
 - Uma região `aria-live="polite"` por página, controlada pelo leilão em foco, com mensagens substituídas (sem fila) e `assertive` só para o próprio lance, a perda de liderança e o encerramento, derivadas do estado já existente (sem novos fetch ou subscriptions).
-- Guarda de envio no botão de lance (`disabled`/`aria-busy` enquanto a requisição existente está em voo) e `keydown` com `e.repeat` ignorado. A RPC de lance não muda.
+- Botão de lance intocado: `AuctionCard.handleBid` já bloqueia por `isBidding` durante o `onBid`, com `disabled` e `aria-busy`/`aria-label`. É um `<button>` nativo, então a tecla segurada não repete o clique. Apenas um teste Playwright confirma um lance por tecla. A RPC de lance não muda.
 - Preferências em `localStorage` aplicadas como classes no `<html>`, com tokens CSS e `motion-reduce:`.
 - `aria-label` nos ~23 arquivos com `size="icon"`, `alt` nas `<img>`, skip link e um `<main>`. `lang="pt-BR"` já existe.
 - Testes Playwright com `@axe-core/playwright`, baseline de métricas (Performance API e contagem de requisições) e screenshots antes e depois.
