@@ -167,6 +167,7 @@
 - [x] 23:11 UTC: evidências de sessões e autenticação completadas; 763 sessões do programa externo encerradas em 251 contas
 - [x] 23:13 UTC: administrador suspenso de novo porque a credencial emitida ao invasor às 22:40:29 ainda valia
 - [ ] Reativar `c793d66c…` depois de 23:40:29 UTC (expiração dessa credencial) e conferir que o invasor não lê mais nada
+- [ ] Exigir identificação de quem chama o fechamento de repasses semanais (`partner-weekly-payouts`) e o envio de e-mails (`send-email`), hoje abertos a qualquer chamada (aguarda autorização do Richard)
 - [ ] Forçar senha nova nas 18 contas de clientes cuja senha o invasor conhece (aguarda autorização do Richard)
 - [ ] Aguardando Richard: conferir extrato VeoPag; dizer se foi teste contratado; confirmar se os acessos de Camaçari (Mac) e Salvador (iPad) são dele; verificar onde as senhas estavam guardadas
 - [ ] Restaurar 71 contratos reais, cancelar repasses/saques/bônus falsos, zerar lances sem pagamento (só depois da troca de senha)
