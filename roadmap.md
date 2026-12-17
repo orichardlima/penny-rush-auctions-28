@@ -159,7 +159,9 @@
 ## Incidente de 17/12/2026 (conta Administrador comprometida)
 - [x] Contenção parcial: funções administrativas sensíveis travadas (`INCIDENT_LOCK`), regras de saque restauradas, contas de teste e conta de Josilene bloqueadas
 - [x] Evidências copiadas em `incident_20261217_*`
-- [ ] Aguardando Richard: trocar senha da conta Administrador e do e-mail, encerrar sessões; conferir extrato VeoPag; dizer se foi teste contratado; responder sobre suspender acesso admin
+- [x] Acesso de administrador suspenso em 17/12 19:24 (Brasília) a pedido do Richard: `profiles.is_admin=false` nos cadastros `c793d66c…` e `a2e6092e…`
+- [ ] Aguardando Richard: trocar senha da conta Administrador e do e-mail; conferir extrato VeoPag; dizer se foi teste contratado
+- [ ] Reativar o administrador (`is_admin=true` em `c793d66c…`, com `app.allow_sensitive_profile_update`) só depois de o Richard confirmar a troca da senha
 - [ ] Restaurar 71 contratos reais, cancelar repasses/saques/bônus falsos, zerar lances sem pagamento (só depois da troca de senha)
 - [ ] Avisar os 126 clientes cujas contas foram acessadas e forçar nova senha
 - [ ] Reativar funções (INCIDENT_LOCK=false) e saques (`withdrawals_enabled`) após a restauração
