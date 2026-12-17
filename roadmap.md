@@ -155,3 +155,12 @@
 - [x] Ativar a conta jurídica para todos os novos PIX do Mercado Pago por autorização explícita de Richard em 12/12; cobranças antigas continuam na conta que as criou.
 - [x] PIX real pago em 12/12/2026: cobrança da conta jurídica (tx 194955567756, R$ 15) concluída e confirmada.
 - [x] Conferência: uma única confirmação, lote de 15 lances creditado como mercadopago, saldo atualizado, sem crédito duplicado; PIX abandonado (tx 193819278479) segue pendente sem crédito e para de ser verificado em 13/12 09:19.
+
+## Incidente de 17/12/2026 (conta Administrador comprometida)
+- [x] Contenção parcial: funções administrativas sensíveis travadas (`INCIDENT_LOCK`), regras de saque restauradas, contas de teste e conta de Josilene bloqueadas
+- [x] Evidências copiadas em `incident_20261217_*`
+- [ ] Aguardando Richard: trocar senha da conta Administrador e do e-mail, encerrar sessões; conferir extrato VeoPag; dizer se foi teste contratado; responder sobre suspender acesso admin
+- [ ] Restaurar 71 contratos reais, cancelar repasses/saques/bônus falsos, zerar lances sem pagamento (só depois da troca de senha)
+- [ ] Avisar os 126 clientes cujas contas foram acessadas e forçar nova senha
+- [ ] Reativar funções (INCIDENT_LOCK=false) e saques (`withdrawals_enabled`) após a restauração
+- [ ] Reforçar o acesso de administrador (segundo fator, alerta de valores fora do padrão)

@@ -1,4 +1,5 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { INCIDENT_LOCK, incidentLockResponse } from '../_shared/incident-lock.ts';
 import { getImpersonationRedirect } from './redirect.ts';
 
 const corsHeaders = {
@@ -17,6 +18,8 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
   }
+
+  if (INCIDENT_LOCK) return incidentLockResponse(corsHeaders);
 
   try {
     const authHeader = req.headers.get('Authorization');

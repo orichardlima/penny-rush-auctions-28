@@ -3405,6 +3405,953 @@ export type Database = {
           },
         ]
       }
+      incident_20261217_admin_audit_log: {
+        Row: {
+          action_type: string | null
+          admin_name: string | null
+          admin_user_id: string | null
+          archived_at: string | null
+          created_at: string | null
+          description: string | null
+          id: string | null
+          new_values: Json | null
+          old_values: Json | null
+          target_id: string | null
+          target_type: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          action_type?: string | null
+          admin_name?: string | null
+          admin_user_id?: string | null
+          archived_at?: string | null
+          created_at?: string | null
+          description?: string | null
+          id?: string | null
+          new_values?: Json | null
+          old_values?: Json | null
+          target_id?: string | null
+          target_type?: string | null
+        }
+        Update: {
+          action_type?: string | null
+          admin_name?: string | null
+          admin_user_id?: string | null
+          archived_at?: string | null
+          created_at?: string | null
+          description?: string | null
+          id?: string | null
+          new_values?: Json | null
+          old_values?: Json | null
+          target_id?: string | null
+          target_type?: string | null
+        }
+        Relationships: []
+      }
+      incident_20261217_auth_audit: {
+        Row: {
+          archived_at: string | null
+          created_at: string | null
+          id: string | null
+          ip_address: string | null
+          payload: Json | null
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          created_at?: string | null
+          id?: string | null
+          ip_address?: string | null
+          payload?: Json | null
+        }
+        Update: {
+          archived_at?: string | null
+          created_at?: string | null
+          id?: string | null
+          ip_address?: string | null
+          payload?: Json | null
+        }
+        Relationships: []
+      }
+      incident_20261217_auth_sessions: {
+        Row: {
+          archived_at: string | null
+          created_at: string | null
+          id: string | null
+          ip: unknown
+          not_after: string | null
+          refreshed_at: string | null
+          updated_at: string | null
+          user_agent: string | null
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          created_at?: string | null
+          id?: string | null
+          ip?: unknown
+          not_after?: string | null
+          refreshed_at?: string | null
+          updated_at?: string | null
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          archived_at?: string | null
+          created_at?: string | null
+          id?: string | null
+          ip?: unknown
+          not_after?: string | null
+          refreshed_at?: string | null
+          updated_at?: string | null
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      incident_20261217_bid_lots: {
+        Row: {
+          archived_at: string | null
+          bid_purchase_id: string | null
+          created_at: string | null
+          credited_via_canonical_rpc: boolean | null
+          eligible_for_points: boolean | null
+          expired_amount: number | null
+          expires_at: string | null
+          external_payment_id: string | null
+          gateway_account_id: string | null
+          gateway_event_id: string | null
+          gateway_payload_hash: string | null
+          id: string | null
+          idempotency_key: string | null
+          initial_amount: number | null
+          lot_status: string | null
+          notified_1d_at: string | null
+          notified_7d_at: string | null
+          payment_confirmed_at: string | null
+          payment_created_at: string | null
+          payment_eligible_for_points: boolean | null
+          payment_environment: string | null
+          payment_gateway: string | null
+          processed_at: string | null
+          purchased_at: string | null
+          remaining_amount: number | null
+          source: string | null
+          source_ref: string | null
+          updated_at: string | null
+          user_id: string | null
+          webhook_received_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          bid_purchase_id?: string | null
+          created_at?: string | null
+          credited_via_canonical_rpc?: boolean | null
+          eligible_for_points?: boolean | null
+          expired_amount?: number | null
+          expires_at?: string | null
+          external_payment_id?: string | null
+          gateway_account_id?: string | null
+          gateway_event_id?: string | null
+          gateway_payload_hash?: string | null
+          id?: string | null
+          idempotency_key?: string | null
+          initial_amount?: number | null
+          lot_status?: string | null
+          notified_1d_at?: string | null
+          notified_7d_at?: string | null
+          payment_confirmed_at?: string | null
+          payment_created_at?: string | null
+          payment_eligible_for_points?: boolean | null
+          payment_environment?: string | null
+          payment_gateway?: string | null
+          processed_at?: string | null
+          purchased_at?: string | null
+          remaining_amount?: number | null
+          source?: string | null
+          source_ref?: string | null
+          updated_at?: string | null
+          user_id?: string | null
+          webhook_received_at?: string | null
+        }
+        Update: {
+          archived_at?: string | null
+          bid_purchase_id?: string | null
+          created_at?: string | null
+          credited_via_canonical_rpc?: boolean | null
+          eligible_for_points?: boolean | null
+          expired_amount?: number | null
+          expires_at?: string | null
+          external_payment_id?: string | null
+          gateway_account_id?: string | null
+          gateway_event_id?: string | null
+          gateway_payload_hash?: string | null
+          id?: string | null
+          idempotency_key?: string | null
+          initial_amount?: number | null
+          lot_status?: string | null
+          notified_1d_at?: string | null
+          notified_7d_at?: string | null
+          payment_confirmed_at?: string | null
+          payment_created_at?: string | null
+          payment_eligible_for_points?: boolean | null
+          payment_environment?: string | null
+          payment_gateway?: string | null
+          processed_at?: string | null
+          purchased_at?: string | null
+          remaining_amount?: number | null
+          source?: string | null
+          source_ref?: string | null
+          updated_at?: string | null
+          user_id?: string | null
+          webhook_received_at?: string | null
+        }
+        Relationships: []
+      }
+      incident_20261217_bid_purchases: {
+        Row: {
+          amount_paid: number | null
+          archived_at: string | null
+          bids_purchased: number | null
+          canonical_lot_id: string | null
+          created_at: string | null
+          credited_via_canonical_rpc: boolean | null
+          external_reference: string | null
+          gateway_account_id: string | null
+          gateway_event_id: string | null
+          gateway_payload_hash: string | null
+          id: string | null
+          package_id: string | null
+          payment_confirmed_at: string | null
+          payment_created_at: string | null
+          payment_environment: string | null
+          payment_id: string | null
+          payment_status: string | null
+          processed_at: string | null
+          user_id: string | null
+          webhook_received_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount_paid?: number | null
+          archived_at?: string | null
+          bids_purchased?: number | null
+          canonical_lot_id?: string | null
+          created_at?: string | null
+          credited_via_canonical_rpc?: boolean | null
+          external_reference?: string | null
+          gateway_account_id?: string | null
+          gateway_event_id?: string | null
+          gateway_payload_hash?: string | null
+          id?: string | null
+          package_id?: string | null
+          payment_confirmed_at?: string | null
+          payment_created_at?: string | null
+          payment_environment?: string | null
+          payment_id?: string | null
+          payment_status?: string | null
+          processed_at?: string | null
+          user_id?: string | null
+          webhook_received_at?: string | null
+        }
+        Update: {
+          amount_paid?: number | null
+          archived_at?: string | null
+          bids_purchased?: number | null
+          canonical_lot_id?: string | null
+          created_at?: string | null
+          credited_via_canonical_rpc?: boolean | null
+          external_reference?: string | null
+          gateway_account_id?: string | null
+          gateway_event_id?: string | null
+          gateway_payload_hash?: string | null
+          id?: string | null
+          package_id?: string | null
+          payment_confirmed_at?: string | null
+          payment_created_at?: string | null
+          payment_environment?: string | null
+          payment_id?: string | null
+          payment_status?: string | null
+          processed_at?: string | null
+          user_id?: string | null
+          webhook_received_at?: string | null
+        }
+        Relationships: []
+      }
+      incident_20261217_impersonation_log: {
+        Row: {
+          admin_user_id: string | null
+          archived_at: string | null
+          ended_at: string | null
+          id: string | null
+          ip_address: string | null
+          mode: string | null
+          reason: string | null
+          started_at: string | null
+          target_email: string | null
+          target_user_id: string | null
+          user_agent: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          admin_user_id?: string | null
+          archived_at?: string | null
+          ended_at?: string | null
+          id?: string | null
+          ip_address?: string | null
+          mode?: string | null
+          reason?: string | null
+          started_at?: string | null
+          target_email?: string | null
+          target_user_id?: string | null
+          user_agent?: string | null
+        }
+        Update: {
+          admin_user_id?: string | null
+          archived_at?: string | null
+          ended_at?: string | null
+          id?: string | null
+          ip_address?: string | null
+          mode?: string | null
+          reason?: string | null
+          started_at?: string | null
+          target_email?: string | null
+          target_user_id?: string | null
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
+      incident_20261217_partner_contracts: {
+        Row: {
+          aporte_value: number | null
+          archived_at: string | null
+          available_balance: number | null
+          bank_details: Json | null
+          bonus_bids_received: number | null
+          closed_at: string | null
+          closed_reason: string | null
+          cotas: number | null
+          created_at: string | null
+          financial_status: string | null
+          financial_status_note: string | null
+          financial_status_updated_at: string | null
+          id: string | null
+          is_demo: boolean | null
+          network_bonus_balance: number | null
+          network_bonus_total_received: number | null
+          payment_id: string | null
+          payment_status: string | null
+          pix_key: string | null
+          pix_key_type: string | null
+          plan_name: string | null
+          referral_code: string | null
+          referred_by_user_id: string | null
+          reserved_balance: number | null
+          status: string | null
+          total_cap: number | null
+          total_received: number | null
+          total_referral_points: number | null
+          total_withdrawn: number | null
+          updated_at: string | null
+          user_id: string | null
+          weekly_cap: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          aporte_value?: number | null
+          archived_at?: string | null
+          available_balance?: number | null
+          bank_details?: Json | null
+          bonus_bids_received?: number | null
+          closed_at?: string | null
+          closed_reason?: string | null
+          cotas?: number | null
+          created_at?: string | null
+          financial_status?: string | null
+          financial_status_note?: string | null
+          financial_status_updated_at?: string | null
+          id?: string | null
+          is_demo?: boolean | null
+          network_bonus_balance?: number | null
+          network_bonus_total_received?: number | null
+          payment_id?: string | null
+          payment_status?: string | null
+          pix_key?: string | null
+          pix_key_type?: string | null
+          plan_name?: string | null
+          referral_code?: string | null
+          referred_by_user_id?: string | null
+          reserved_balance?: number | null
+          status?: string | null
+          total_cap?: number | null
+          total_received?: number | null
+          total_referral_points?: number | null
+          total_withdrawn?: number | null
+          updated_at?: string | null
+          user_id?: string | null
+          weekly_cap?: number | null
+        }
+        Update: {
+          aporte_value?: number | null
+          archived_at?: string | null
+          available_balance?: number | null
+          bank_details?: Json | null
+          bonus_bids_received?: number | null
+          closed_at?: string | null
+          closed_reason?: string | null
+          cotas?: number | null
+          created_at?: string | null
+          financial_status?: string | null
+          financial_status_note?: string | null
+          financial_status_updated_at?: string | null
+          id?: string | null
+          is_demo?: boolean | null
+          network_bonus_balance?: number | null
+          network_bonus_total_received?: number | null
+          payment_id?: string | null
+          payment_status?: string | null
+          pix_key?: string | null
+          pix_key_type?: string | null
+          plan_name?: string | null
+          referral_code?: string | null
+          referred_by_user_id?: string | null
+          reserved_balance?: number | null
+          status?: string | null
+          total_cap?: number | null
+          total_received?: number | null
+          total_referral_points?: number | null
+          total_withdrawn?: number | null
+          updated_at?: string | null
+          user_id?: string | null
+          weekly_cap?: number | null
+        }
+        Relationships: []
+      }
+      incident_20261217_partner_payouts: {
+        Row: {
+          adjustment_amount: number | null
+          amount: number | null
+          archived_at: string | null
+          calculated_amount: number | null
+          created_at: string | null
+          final_amount: number | null
+          gross_amount: number | null
+          id: string | null
+          paid_at: string | null
+          partner_contract_id: string | null
+          payout_type: string | null
+          period_end: string | null
+          period_start: string | null
+          referral_bonus_id: string | null
+          source: string | null
+          source_id: string | null
+          source_ref: string | null
+          source_type: string | null
+          status: string | null
+          total_cap_applied: boolean | null
+          weekly_cap_applied: boolean | null
+        }
+        ComputedFields: never
+        Insert: {
+          adjustment_amount?: number | null
+          amount?: number | null
+          archived_at?: string | null
+          calculated_amount?: number | null
+          created_at?: string | null
+          final_amount?: number | null
+          gross_amount?: number | null
+          id?: string | null
+          paid_at?: string | null
+          partner_contract_id?: string | null
+          payout_type?: string | null
+          period_end?: string | null
+          period_start?: string | null
+          referral_bonus_id?: string | null
+          source?: string | null
+          source_id?: string | null
+          source_ref?: string | null
+          source_type?: string | null
+          status?: string | null
+          total_cap_applied?: boolean | null
+          weekly_cap_applied?: boolean | null
+        }
+        Update: {
+          adjustment_amount?: number | null
+          amount?: number | null
+          archived_at?: string | null
+          calculated_amount?: number | null
+          created_at?: string | null
+          final_amount?: number | null
+          gross_amount?: number | null
+          id?: string | null
+          paid_at?: string | null
+          partner_contract_id?: string | null
+          payout_type?: string | null
+          period_end?: string | null
+          period_start?: string | null
+          referral_bonus_id?: string | null
+          source?: string | null
+          source_id?: string | null
+          source_ref?: string | null
+          source_type?: string | null
+          status?: string | null
+          total_cap_applied?: boolean | null
+          weekly_cap_applied?: boolean | null
+        }
+        Relationships: []
+      }
+      incident_20261217_partner_referral_bonuses: {
+        Row: {
+          aporte_value: number | null
+          archived_at: string | null
+          available_at: string | null
+          bonus_percentage: number | null
+          bonus_value: number | null
+          cancellation_reason: string | null
+          cancelled_at: string | null
+          created_at: string | null
+          id: string | null
+          is_fast_start_bonus: boolean | null
+          migrated_at: string | null
+          migrated_to_network_wallet: boolean | null
+          paid_at: string | null
+          referral_level: number | null
+          referred_contract_id: string | null
+          referred_user_id: string | null
+          referrer_contract_id: string | null
+          source_event: string | null
+          status: string | null
+          suspended_expires_at: string | null
+          wallet_transaction_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          aporte_value?: number | null
+          archived_at?: string | null
+          available_at?: string | null
+          bonus_percentage?: number | null
+          bonus_value?: number | null
+          cancellation_reason?: string | null
+          cancelled_at?: string | null
+          created_at?: string | null
+          id?: string | null
+          is_fast_start_bonus?: boolean | null
+          migrated_at?: string | null
+          migrated_to_network_wallet?: boolean | null
+          paid_at?: string | null
+          referral_level?: number | null
+          referred_contract_id?: string | null
+          referred_user_id?: string | null
+          referrer_contract_id?: string | null
+          source_event?: string | null
+          status?: string | null
+          suspended_expires_at?: string | null
+          wallet_transaction_id?: string | null
+        }
+        Update: {
+          aporte_value?: number | null
+          archived_at?: string | null
+          available_at?: string | null
+          bonus_percentage?: number | null
+          bonus_value?: number | null
+          cancellation_reason?: string | null
+          cancelled_at?: string | null
+          created_at?: string | null
+          id?: string | null
+          is_fast_start_bonus?: boolean | null
+          migrated_at?: string | null
+          migrated_to_network_wallet?: boolean | null
+          paid_at?: string | null
+          referral_level?: number | null
+          referred_contract_id?: string | null
+          referred_user_id?: string | null
+          referrer_contract_id?: string | null
+          source_event?: string | null
+          status?: string | null
+          suspended_expires_at?: string | null
+          wallet_transaction_id?: string | null
+        }
+        Relationships: []
+      }
+      incident_20261217_partner_upgrades: {
+        Row: {
+          archived_at: string | null
+          created_at: string | null
+          difference_paid: number | null
+          id: string | null
+          new_aporte_value: number | null
+          new_plan_name: string | null
+          new_total_cap: number | null
+          new_weekly_cap: number | null
+          notes: string | null
+          partner_contract_id: string | null
+          previous_aporte_value: number | null
+          previous_plan_name: string | null
+          previous_total_cap: number | null
+          previous_weekly_cap: number | null
+          total_received_at_upgrade: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          created_at?: string | null
+          difference_paid?: number | null
+          id?: string | null
+          new_aporte_value?: number | null
+          new_plan_name?: string | null
+          new_total_cap?: number | null
+          new_weekly_cap?: number | null
+          notes?: string | null
+          partner_contract_id?: string | null
+          previous_aporte_value?: number | null
+          previous_plan_name?: string | null
+          previous_total_cap?: number | null
+          previous_weekly_cap?: number | null
+          total_received_at_upgrade?: number | null
+        }
+        Update: {
+          archived_at?: string | null
+          created_at?: string | null
+          difference_paid?: number | null
+          id?: string | null
+          new_aporte_value?: number | null
+          new_plan_name?: string | null
+          new_total_cap?: number | null
+          new_weekly_cap?: number | null
+          notes?: string | null
+          partner_contract_id?: string | null
+          previous_aporte_value?: number | null
+          previous_plan_name?: string | null
+          previous_total_cap?: number | null
+          previous_weekly_cap?: number | null
+          total_received_at_upgrade?: number | null
+        }
+        Relationships: []
+      }
+      incident_20261217_partner_withdrawals: {
+        Row: {
+          amount: number | null
+          approved_at: string | null
+          approved_by: string | null
+          archived_at: string | null
+          balance_source: string | null
+          bonus_amount: number | null
+          cancelled_at: string | null
+          created_at: string | null
+          expected_payment_at: string | null
+          fee_amount: number | null
+          fee_percentage: number | null
+          id: string | null
+          net_amount: number | null
+          paid_at: string | null
+          paid_by: string | null
+          partner_contract_id: string | null
+          payment_details: Json | null
+          payment_method: string | null
+          rejection_reason: string | null
+          repass_amount: number | null
+          request_ref: string | null
+          requested_at: string | null
+          rules_snapshot: Json | null
+          status: string | null
+          updated_at: string | null
+          uses_allocations: boolean | null
+          wallet_user_id: string | null
+          withdrawal_flow_version: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount?: number | null
+          approved_at?: string | null
+          approved_by?: string | null
+          archived_at?: string | null
+          balance_source?: string | null
+          bonus_amount?: number | null
+          cancelled_at?: string | null
+          created_at?: string | null
+          expected_payment_at?: string | null
+          fee_amount?: number | null
+          fee_percentage?: number | null
+          id?: string | null
+          net_amount?: number | null
+          paid_at?: string | null
+          paid_by?: string | null
+          partner_contract_id?: string | null
+          payment_details?: Json | null
+          payment_method?: string | null
+          rejection_reason?: string | null
+          repass_amount?: number | null
+          request_ref?: string | null
+          requested_at?: string | null
+          rules_snapshot?: Json | null
+          status?: string | null
+          updated_at?: string | null
+          uses_allocations?: boolean | null
+          wallet_user_id?: string | null
+          withdrawal_flow_version?: string | null
+        }
+        Update: {
+          amount?: number | null
+          approved_at?: string | null
+          approved_by?: string | null
+          archived_at?: string | null
+          balance_source?: string | null
+          bonus_amount?: number | null
+          cancelled_at?: string | null
+          created_at?: string | null
+          expected_payment_at?: string | null
+          fee_amount?: number | null
+          fee_percentage?: number | null
+          id?: string | null
+          net_amount?: number | null
+          paid_at?: string | null
+          paid_by?: string | null
+          partner_contract_id?: string | null
+          payment_details?: Json | null
+          payment_method?: string | null
+          rejection_reason?: string | null
+          repass_amount?: number | null
+          request_ref?: string | null
+          requested_at?: string | null
+          rules_snapshot?: Json | null
+          status?: string | null
+          updated_at?: string | null
+          uses_allocations?: boolean | null
+          wallet_user_id?: string | null
+          withdrawal_flow_version?: string | null
+        }
+        Relationships: []
+      }
+      incident_20261217_profiles: {
+        Row: {
+          address_city: string | null
+          address_complement: string | null
+          address_neighborhood: string | null
+          address_number: string | null
+          address_state: string | null
+          address_street: string | null
+          address_zip: string | null
+          archived_at: string | null
+          avatar_url: string | null
+          bettor_contract_accepted_at: string | null
+          bettor_contract_version: string | null
+          bids_balance: number | null
+          birth_date: string | null
+          block_reason: string | null
+          blocked_at: string | null
+          blocked_by: string | null
+          cep: string | null
+          city: string | null
+          company_name: string | null
+          complement: string | null
+          cpf: string | null
+          created_at: string | null
+          document_type: string | null
+          email: string | null
+          full_name: string | null
+          id: string | null
+          is_admin: boolean | null
+          is_blocked: boolean | null
+          is_bot: boolean | null
+          is_test_account: boolean | null
+          neighborhood: string | null
+          number: string | null
+          phone: string | null
+          profile_complete: boolean | null
+          referred_by_partner_code: string | null
+          signup_bonus_amount: number | null
+          signup_bonus_date: string | null
+          signup_bonus_received: boolean | null
+          state: string | null
+          street: string | null
+          updated_at: string | null
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          address_city?: string | null
+          address_complement?: string | null
+          address_neighborhood?: string | null
+          address_number?: string | null
+          address_state?: string | null
+          address_street?: string | null
+          address_zip?: string | null
+          archived_at?: string | null
+          avatar_url?: string | null
+          bettor_contract_accepted_at?: string | null
+          bettor_contract_version?: string | null
+          bids_balance?: number | null
+          birth_date?: string | null
+          block_reason?: string | null
+          blocked_at?: string | null
+          blocked_by?: string | null
+          cep?: string | null
+          city?: string | null
+          company_name?: string | null
+          complement?: string | null
+          cpf?: string | null
+          created_at?: string | null
+          document_type?: string | null
+          email?: string | null
+          full_name?: string | null
+          id?: string | null
+          is_admin?: boolean | null
+          is_blocked?: boolean | null
+          is_bot?: boolean | null
+          is_test_account?: boolean | null
+          neighborhood?: string | null
+          number?: string | null
+          phone?: string | null
+          profile_complete?: boolean | null
+          referred_by_partner_code?: string | null
+          signup_bonus_amount?: number | null
+          signup_bonus_date?: string | null
+          signup_bonus_received?: boolean | null
+          state?: string | null
+          street?: string | null
+          updated_at?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          address_city?: string | null
+          address_complement?: string | null
+          address_neighborhood?: string | null
+          address_number?: string | null
+          address_state?: string | null
+          address_street?: string | null
+          address_zip?: string | null
+          archived_at?: string | null
+          avatar_url?: string | null
+          bettor_contract_accepted_at?: string | null
+          bettor_contract_version?: string | null
+          bids_balance?: number | null
+          birth_date?: string | null
+          block_reason?: string | null
+          blocked_at?: string | null
+          blocked_by?: string | null
+          cep?: string | null
+          city?: string | null
+          company_name?: string | null
+          complement?: string | null
+          cpf?: string | null
+          created_at?: string | null
+          document_type?: string | null
+          email?: string | null
+          full_name?: string | null
+          id?: string | null
+          is_admin?: boolean | null
+          is_blocked?: boolean | null
+          is_bot?: boolean | null
+          is_test_account?: boolean | null
+          neighborhood?: string | null
+          number?: string | null
+          phone?: string | null
+          profile_complete?: boolean | null
+          referred_by_partner_code?: string | null
+          signup_bonus_amount?: number | null
+          signup_bonus_date?: string | null
+          signup_bonus_received?: boolean | null
+          state?: string | null
+          street?: string | null
+          updated_at?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      incident_20261217_settings_audit: {
+        Row: {
+          archived_at: string | null
+          changed_at: string | null
+          changed_by: string | null
+          id: string | null
+          new_value: string | null
+          old_value: string | null
+          setting_key: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          changed_at?: string | null
+          changed_by?: string | null
+          id?: string | null
+          new_value?: string | null
+          old_value?: string | null
+          setting_key?: string | null
+        }
+        Update: {
+          archived_at?: string | null
+          changed_at?: string | null
+          changed_by?: string | null
+          id?: string | null
+          new_value?: string | null
+          old_value?: string | null
+          setting_key?: string | null
+        }
+        Relationships: []
+      }
+      incident_20261217_wallet_transactions: {
+        Row: {
+          amount: number | null
+          archived_at: string | null
+          balance_after: number | null
+          balance_before: number | null
+          bonus_type: string | null
+          created_at: string | null
+          created_by: string | null
+          direction: string | null
+          id: string | null
+          metadata: Json | null
+          notes: string | null
+          source_id: string | null
+          source_ref: string | null
+          source_type: string | null
+          status: string | null
+          transaction_type: string | null
+          wallet_user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount?: number | null
+          archived_at?: string | null
+          balance_after?: number | null
+          balance_before?: number | null
+          bonus_type?: string | null
+          created_at?: string | null
+          created_by?: string | null
+          direction?: string | null
+          id?: string | null
+          metadata?: Json | null
+          notes?: string | null
+          source_id?: string | null
+          source_ref?: string | null
+          source_type?: string | null
+          status?: string | null
+          transaction_type?: string | null
+          wallet_user_id?: string | null
+        }
+        Update: {
+          amount?: number | null
+          archived_at?: string | null
+          balance_after?: number | null
+          balance_before?: number | null
+          bonus_type?: string | null
+          created_at?: string | null
+          created_by?: string | null
+          direction?: string | null
+          id?: string | null
+          metadata?: Json | null
+          notes?: string | null
+          source_id?: string | null
+          source_ref?: string | null
+          source_type?: string | null
+          status?: string | null
+          transaction_type?: string | null
+          wallet_user_id?: string | null
+        }
+        Relationships: []
+      }
       magenpay_charges: {
         Row: {
           amount: number

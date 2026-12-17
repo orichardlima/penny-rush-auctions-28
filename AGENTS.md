@@ -24,3 +24,6 @@
 - Form accessibility changes annotate existing controls and error messages; never change validation, financial handlers or bid timing. Why: accessible semantics must preserve the established workflows.
 - Dashboard filter result announcements contain counts only, never personal documents or PIX values. Why: assistive feedback must not automatically expose sensitive data.
 - Accessibility browser regression checks live in e2e/a11y-forms-browser.py and mock every external backend request, including auth; output stays under /tmp. Why: exercise UI without financial writes or real credentials.
+
+- Incident lock: sensitive admin functions (PIX out, impersonation, password/email change, user delete, manual purchase confirmation) check `_shared/incident-lock.ts` right after CORS and return 503 while `INCIDENT_LOCK` is true. Why: one switch cuts account takeover and payouts when an admin account is compromised.
+- `incident_20261217_*` tables are service-only evidence copies; never edit or drop them. Why: they are the reference for restoring tampered contracts and for any legal report.

@@ -2,6 +2,7 @@
 // Allows admins to create an APPROVED withdrawal bypassing standard restrictions
 // (window, minimum amount, 7-day grace period for PENDING bonuses).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { INCIDENT_LOCK, incidentLockResponse } from '../_shared/incident-lock.ts';
 import { z } from "https://esm.sh/zod@3.23.8";
 
 const corsHeaders = {
@@ -25,6 +26,8 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }
+
+  if (INCIDENT_LOCK) return incidentLockResponse(corsHeaders);
 
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
