@@ -163,7 +163,12 @@
 - [x] Richard confirmou em 17/12 20:01 (Brasília) que trocou a senha do e-mail e da conta; Auth registrou `user_updated_password` às 23:01 UTC
 - [x] Reativado somente o administrador `c793d66c…` às 23:04 UTC, após encerrar sessões e tokens; nenhuma outra conta com `is_admin=true`
 - [x] Verificação às 23:04 UTC: nenhum login após a troca, nenhuma ação administrativa desde 15:17 UTC, nenhum acesso como cliente desde 18:42 UTC e nenhuma alteração em contratos, saques ou repasses desde a suspensão
-- [ ] Aguardando Richard: conferir extrato VeoPag; dizer se foi teste contratado
+- [x] Investigação de origem (23:15 UTC): entrada por login com senha correta, sem falha de código; relatório e registros brutos em Arquivos, pasta `incidente-17-12-2026`
+- [x] 23:11 UTC: evidências de sessões e autenticação completadas; 763 sessões do programa externo encerradas em 251 contas
+- [x] 23:13 UTC: administrador suspenso de novo porque a credencial emitida ao invasor às 22:40:29 ainda valia
+- [ ] Reativar `c793d66c…` depois de 23:40:29 UTC (expiração dessa credencial) e conferir que o invasor não lê mais nada
+- [ ] Forçar senha nova nas 18 contas de clientes cuja senha o invasor conhece (aguarda autorização do Richard)
+- [ ] Aguardando Richard: conferir extrato VeoPag; dizer se foi teste contratado; confirmar se os acessos de Camaçari (Mac) e Salvador (iPad) são dele; verificar onde as senhas estavam guardadas
 - [ ] Restaurar 71 contratos reais, cancelar repasses/saques/bônus falsos, zerar lances sem pagamento (só depois da troca de senha)
 - [ ] Avisar os 126 clientes cujas contas foram acessadas e forçar nova senha
 - [ ] Reativar funções (INCIDENT_LOCK=false) e saques (`withdrawals_enabled`) após a restauração
