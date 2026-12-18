@@ -4,9 +4,10 @@
 - [x] Causa dos "job startup timeout" comprovada (87 agendamentos por minuto, limite de 32 simultâneos); anterior ao incidente.
 - [x] Ciclo do leilão validado em teste desfeito ao final: débito, registro, cronômetro de 15 s, lance automático, encerramento e recusas.
 - [x] Sem novas tentativas ou adulterações desde as correções; relatório `Verificacao_Final_Contencao_18-12-2026.md` nos Arquivos.
-- [ ] Decisão do Richard: suspender a carteira de pontos do invasor (81.416 pontos) e cancelar os dois resgates de PS5 — nada alterado até lá; não enviar os aparelhos.
-- [ ] Decisão do Richard: reorganizar os agendamentos dos leilões para acabar com as falhas de inicialização.
-- [ ] Richard conferir o conteúdo dos dois PDFs (não abertos por falta de sessão) e decidir quem pode baixá-los.
+- [x] Richard autorizou (18/12 00:41): carteira de pontos do invasor suspensa (saldo de 81.416 mantido como prova) e os dois resgates de PS5 cancelados sem devolver pontos nem mexer no estoque; carteira suspensa não reserva mais pontos (teste desfeito aprovado). Não enviar os aparelhos.
+- [ ] Decisão do Richard: estoque do PlayStation 5 Slim ficou em 0 após os resgates falsos (era 1); devolver a unidade só com autorização dele.
+- [x] Richard decidiu (18/12) manter os agendamentos dos leilões como estão; as falhas "job startup timeout" continuam conhecidas.
+- [x] Richard decidiu (18/12) manter a Apresentação e o PlayBook para qualquer conta cadastrada.
 - [ ] Richard remover ou renovar o domínio testeleilao.site.
 - [ ] Restauração dos registros adulterados e reativação dos saques — só com autorização específica do Richard.
 
@@ -18,7 +19,7 @@
 - [ ] Publicar o site para o ajuste da tela de últimos lances chegar ao showdelances.com — depende de autorização do Richard.
 - [ ] Conferir com sessão real de cliente e parceiro (lance, cronômetro, painel) — sem sessão disponível neste Supabase externo; testado só por simulação no banco.
 - [ ] Richard ligar a proteção contra senhas vazadas no painel do Supabase (Authentication → Sign In / Providers → Email).
-- [ ] Decisão do Richard: os 2 PDFs de apresentação continuam visíveis a qualquer conta cadastrada (alerta crítico restante do verificador) ou passam a ser só para parceiros.
+- [x] Os 2 PDFs de apresentação continuam visíveis a qualquer conta cadastrada, por decisão do Richard (o alerta do verificador é aceito).
 - [ ] Não revisadas uma a uma: as demais funções que contas cadastradas executam e já conferem quem chama (~190 avisos do verificador).
 
 # Acessibilidade visual — 14/12

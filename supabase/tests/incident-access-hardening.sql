@@ -64,4 +64,9 @@ SELECT 'tabelas novas nascem fechadas para visitantes e contas comuns',
        NOT EXISTS (SELECT 1 FROM pg_default_acl d JOIN pg_namespace n ON n.oid = d.defaclnamespace
                    WHERE n.nspname = 'public' AND pg_get_userbyid(d.defaclrole) = 'postgres'
                      AND d.defaclobjtype IN ('r', 'S')
-                     AND (d.defaclacl::text LIKE '%anon=%' OR d.defaclacl::text LIKE '%authenticated=%'));
+                     AND (d.defaclacl::text LIKE '%anon=%' OR d.defaclacl::text LIKE '%authenticated=%'))
+UNION ALL
+SELECT 'carteira de pontos suspensa, bloqueada ou encerrada não reserva pontos',
+       (SELECT strpos(p.prosrc, 'wallet_not_active') > 0
+               AND NOT has_function_privilege('authenticated', p.oid, 'EXECUTE')
+        FROM pg_proc p WHERE p.pronamespace = 'public'::regnamespace AND p.proname = 'points_reserve');
