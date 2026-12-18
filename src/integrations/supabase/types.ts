@@ -4352,6 +4352,31 @@ export type Database = {
         }
         Relationships: []
       }
+      internal_function_tickets: {
+        Row: {
+          created_at: string
+          expires_at: string
+          id: string
+          purpose: string
+          used_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          purpose: string
+          used_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          purpose?: string
+          used_at?: string | null
+        }
+        Relationships: []
+      }
       magenpay_charges: {
         Row: {
           amount: number
@@ -8483,6 +8508,14 @@ export type Database = {
       consume_bid_lots_for_bid: {
         Args: { p_amount: number; p_bid_id: string; p_user_id: string }
         Returns: boolean
+      }
+      consume_internal_function_ticket: {
+        Args: { p_purpose: string; p_ticket: string }
+        Returns: boolean
+      }
+      create_internal_function_ticket: {
+        Args: { p_purpose: string }
+        Returns: string
       }
       credit_paid_bid_purchase: {
         Args: {

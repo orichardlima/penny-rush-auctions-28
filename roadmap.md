@@ -168,8 +168,8 @@
 - [x] 23:13 UTC: administrador suspenso de novo porque a credencial emitida ao invasor às 22:40:29 ainda valia
 - [x] 23:43 UTC: `c793d66c…` reativado como único administrador após a expiração da credencial do invasor; zero sessões da conta e zero sessões do programa externo, nenhum login com senha dele desde 23:01, contratos e saques sem alteração desde 23:13
 - [ ] Reconferir os registros de requisições do programa externo após 23:40 UTC — a consulta de registros voltou vazia na hora da reativação
-- [ ] Exigir identificação de quem chama o fechamento de repasses semanais (`partner-weekly-payouts`) e o envio de e-mails (`send-email`), hoje abertos a qualquer chamada (aguarda autorização do Richard)
-- [ ] Forçar senha nova nas 18 contas de clientes cuja senha o invasor conhece (aguarda autorização do Richard)
+- [x] Proteger `partner-weekly-payouts` e `send-email` com bilhetes internos de uso único, sem nova chave secreta; fechamento manual só com administrador autenticado. Agendamento `5 2 * * 1` e três gatilhos de e-mail preservados; anônimo 401, bilhete válido aceito e reutilização 401; build OK.
+- [x] Senhas das 18 contas de clientes invalidadas em 18/12 00:53 UTC com autorização de Richard; quatro sessões encerradas e verificação confirmou zero sessões/tokens ativos; 18 registros na auditoria; cada cliente deve usar “Esqueci minha senha”
 - [ ] Aguardando Richard: conferir extrato VeoPag; dizer se foi teste contratado; confirmar se os acessos de Camaçari (Mac) e Salvador (iPad) são dele; verificar onde as senhas estavam guardadas
 - [ ] Restaurar 71 contratos reais, cancelar repasses/saques/bônus falsos, zerar lances sem pagamento (só depois da troca de senha)
 - [ ] Avisar os 126 clientes cujas contas foram acessadas e forçar nova senha

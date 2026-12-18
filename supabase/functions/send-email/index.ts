@@ -1,4 +1,6 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { z } from "npm:zod@3.23.8";
 import { Resend } from "npm:resend@2.0.0";
 import { renderAsync } from "npm:@react-email/components@0.0.22";
 import React from "npm:react@18.3.1";
@@ -19,14 +21,17 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-interface EmailRequest {
-  type: 'welcome' | 'auction_win' | 'order_status' | 'payment_reminder'
-      | 'network_exit_partner' | 'network_exit_old_sponsor'
-      | 'network_exit_reminder' | 'network_exit_new_sponsor'
-      | 'network_exit_reverted';
-  to: string;
-  data: any;
-}
+const emailRequestSchema = z.object({
+  type: z.enum([
+    'welcome', 'auction_win', 'order_status', 'payment_reminder',
+    'network_exit_partner', 'network_exit_old_sponsor',
+    'network_exit_reminder', 'network_exit_new_sponsor',
+    'network_exit_reverted',
+  ]),
+  to: z.string().email(),
+  data: z.record(z.any()),
+  ticket: z.string().uuid().optional(),
+});
 
 const handler = async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") {
@@ -34,7 +39,36 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
-    const { type, to, data }: EmailRequest = await req.json();
+    const parsedBody = emailRequestSchema.safeParse(await req.json().catch(() => null));
+    if (!parsedBody.success) {
+      return new Response(JSON.stringify({ error: 'Invalid request body', fields: parsedBody.error.flatten().fieldErrors }), {
+        status: 400,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
+    }
+
+    const { type, to, data, ticket } = parsedBody.data;
+    if (!ticket) {
+      return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+        status: 401,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
+    }
+
+    const supabase = createClient(
+      Deno.env.get('SUPABASE_URL')!,
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+    );
+    const { data: ticketValid, error: ticketError } = await supabase.rpc('consume_internal_function_ticket', {
+      p_purpose: 'send-email',
+      p_ticket: ticket,
+    });
+    if (ticketError || ticketValid !== true) {
+      return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+        status: 401,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
+    }
     
     let subject = "";
     let html = "";

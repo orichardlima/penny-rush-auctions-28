@@ -27,3 +27,4 @@
 
 - Incident lock: sensitive admin functions (PIX out, impersonation, password/email change, user delete, manual purchase confirmation) check `_shared/incident-lock.ts` right after CORS and return 503 while `INCIDENT_LOCK` is true. Why: one switch cuts account takeover and payouts when an admin account is compromised.
 - `incident_20261217_*` tables are service-only evidence copies; never edit or drop them. Why: they are the reference for restoring tampered contracts and for any legal report.
+- Internal calls to `partner-weekly-payouts` and `send-email` use expiring single-use tickets from `public.internal_function_tickets`; creation is owner/service-only and consumption service-only, with admin JWT only for manual weekly closes. Why: block anonymous financial/email actions without storing new secrets or breaking cron/triggers.

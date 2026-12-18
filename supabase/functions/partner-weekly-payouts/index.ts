@@ -1,4 +1,11 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { z } from 'npm:zod@3.23.8'
+
+const requestSchema = z.object({
+  force: z.boolean().nullish(),
+  weekStart: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullish(),
+  ticket: z.string().uuid().nullish(),
+})
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -100,20 +107,56 @@ Deno.serve(async (req) => {
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL')!
   const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
-  
+  const supabaseAnonKey = Deno.env.get('SUPABASE_ANON_KEY')
   const supabase = createClient(supabaseUrl, supabaseServiceKey)
 
   try {
-    // Parse request body
-    let force = false
-    let weekStartOverride: string | null = null
-    
-    try {
-      const body = await req.json()
-      force = body.force === true
-      weekStartOverride = body.weekStart || null
-    } catch {
-      // Body vazio é OK
+    const parsedBody = requestSchema.safeParse(await req.json().catch(() => ({})))
+    if (!parsedBody.success) {
+      return new Response(JSON.stringify({ error: 'Invalid request body', fields: parsedBody.error.flatten().fieldErrors }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+
+    const force = parsedBody.data.force === true
+    const weekStartOverride = parsedBody.data.weekStart || null
+    const ticket = parsedBody.data.ticket
+    let authorized = false
+
+    // O agendamento interno usa um bilhete de uso único criado pelo banco.
+    if (ticket) {
+      const { data: ticketValid, error: ticketError } = await supabase.rpc('consume_internal_function_ticket', {
+        p_purpose: 'partner-weekly-payouts',
+        p_ticket: ticket,
+      })
+      authorized = !ticketError && ticketValid === true
+    }
+
+    // Uma execução manual continua disponível somente para um administrador autenticado.
+    if (!authorized) {
+      const authHeader = req.headers.get('Authorization')
+      if (authHeader?.startsWith('Bearer ') && supabaseAnonKey) {
+        const userClient = createClient(supabaseUrl, supabaseAnonKey, {
+          global: { headers: { Authorization: authHeader } },
+        })
+        const { data: { user }, error: userError } = await userClient.auth.getUser()
+        if (!userError && user) {
+          const { data: profile } = await userClient
+            .from('profiles')
+            .select('is_admin')
+            .eq('user_id', user.id)
+            .maybeSingle()
+          authorized = profile?.is_admin === true
+        }
+      }
+    }
+
+    if (!authorized) {
+      return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+        status: 401,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
     }
 
     const brazilNow = getBrazilNow()
