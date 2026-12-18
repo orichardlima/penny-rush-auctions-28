@@ -1,3 +1,8 @@
+# Origem das 72 sessões de teste — 18/12
+- [x] Verificação somente leitura: 72 sessões curl criadas em 25/10 (70) e 21/11 (2), nunca renovadas; zero sessões/renovações restantes; a varredura de 17/12 só cobria sessões Python. Marcação manual de pago: exige admin com MFA (regra do banco), auditoria gravada pela tela (não garantida pelo banco), sem PIX. DNGG e Oberdan: PAID, reservas confirmadas uma vez.
+- [ ] Decisão do Richard: bloquear a conta `xbt.atk.1794051458@gmail.com` (criada por programa em 07/11, sem sessão ativa).
+- [ ] Decisão do Richard: impedir também o login das 121 contas bloqueadas só para operações (118 Probe, I1548 Renamed, i70692 test, Josilene Alves — esta com 1 sessão antiga de fevereiro).
+
 # Auditoria de integridade pós-restauração — 18/12
 - [x] Auditoria somente leitura dos 7 pontos pedidos pelo Richard; relatório `Auditoria_Integridade_Pos_Restauracao_18-12-2026.md` e planilha de extratos nos Arquivos. 137/137 contratos e 24/24 carteiras conferem; chave do invasor só nas cópias de evidência.
 - [x] Richard confirmou em 18/12 04:50 UTC que marcou os dois saques como pagos e enviou os PIX por fora da plataforma (DNGG R$ 8.041,99; Oberdan R$ 746,00). Confirmação do responsável, sem comprovante verificado.
