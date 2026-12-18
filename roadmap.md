@@ -2,7 +2,7 @@
 - [x] Verificação somente leitura: 72 sessões curl criadas em 25/10 (70) e 21/11 (2), nunca renovadas; zero sessões/renovações restantes; a varredura de 17/12 só cobria sessões Python. Marcação manual de pago: exige admin com MFA (regra do banco), auditoria gravada pela tela (não garantida pelo banco), sem PIX. DNGG e Oberdan: PAID, reservas confirmadas uma vez.
 - [x] Autorizado e aplicado: bloqueio de operações da conta suspeita de 07/11; estado anterior/posterior preservado na auditoria.
 - [x] Login das 121 contas autorizado e bloqueado pela API oficial de autenticação: 121/121 com banned_until futuro; 121 autorizações e 121 resultados na auditoria; sem alterar saldos/senhas. Endpoint interno com bilhete de uso único; chamada sem bilhete 401; dois testes de escopo aprovados.
-- [ ] Sessão residual de Josilene (última renovação 09/02) e 7 registros de refresh tokens permanecem; ban não os apaga. Login/renovação impedidos pelo ban. Encerrar via invalidação de senha aguarda resposta específica do Richard; sem editar tabelas auth diretamente.
+- [x] Autorização de Richard às 05:09 UTC executada: senha de Josilene invalidada pela API oficial; zero sessões e zero refresh tokens, login e operações continuam bloqueados. Evidências anteriores e resultado preservados na auditoria, sem senhas/tokens; se desbloqueada no futuro, precisará recuperar a senha. Teste de escopo exclusivo e chamada sem autorização (401) aprovados.
 
 # Auditoria de integridade pós-restauração — 18/12
 - [x] Auditoria somente leitura dos 7 pontos pedidos pelo Richard; relatório `Auditoria_Integridade_Pos_Restauracao_18-12-2026.md` e planilha de extratos nos Arquivos. 137/137 contratos e 24/24 carteiras conferem; chave do invasor só nas cópias de evidência.

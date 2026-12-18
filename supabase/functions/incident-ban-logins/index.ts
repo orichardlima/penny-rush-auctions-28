@@ -1,9 +1,9 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.120.1';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2.120.1/cors';
 import { z } from 'npm:zod@3.23.8';
-import { authorizationAction, completionAction, purpose, validScope } from './scope.ts';
+import { authorizationAction, completionAction, purpose, validScope, resetPurpose, resetAuthorizationAction, resetTarget, validResetScope } from './scope.ts';
 
-const schema = z.object({ ticket: z.string().uuid() }).strict();
+const schema = z.object({ ticket: z.string().uuid(), operation: z.enum(['ban', 'reset-josilene']).default('ban') }).strict();
 const response = (status: number, data: object) => new Response(JSON.stringify(data), {
   status, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
 });
@@ -17,13 +17,35 @@ Deno.serve(async req => {
   const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
   if (!url || !key) return response(503, { error: 'unavailable' });
   const client = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+  const resetting = parsed.data.operation === 'reset-josilene';
   const ticket = await client.rpc('consume_internal_function_ticket', {
-    p_purpose: purpose, p_ticket: parsed.data.ticket,
+    p_purpose: resetting ? resetPurpose : purpose, p_ticket: parsed.data.ticket,
   });
   if (ticket.error || ticket.data !== true) return response(401, { error: 'unauthorized' });
   const { data: rows, error } = await client.from('admin_audit_log')
-    .select('target_id,admin_user_id,admin_name,old_values').eq('action_type', authorizationAction);
-  if (error || !rows || !validScope(rows)) return response(409, { error: 'scope_mismatch' });
+    .select('target_id,admin_user_id,admin_name,old_values').eq('action_type', resetting ? resetAuthorizationAction : authorizationAction);
+  if (error || !rows || !(resetting ? validResetScope(rows) : validScope(rows))) return response(409, { error: 'scope_mismatch' });
+  if (resetting) {
+    const row = rows[0];
+    const { data: profile, error: profileError } = await client.from('profiles')
+      .select('is_blocked').eq('user_id', resetTarget).single();
+    if (profileError || profile?.is_blocked !== true) return response(409, { error: 'account_not_blocked' });
+    const { data: current, error: userError } = await client.auth.admin.getUserById(resetTarget);
+    if (userError || !current.user || !('banned_until' in current.user)
+      || Date.parse(String(current.user.banned_until)) <= Date.now()
+      || !Number.isFinite(Date.parse(String(current.user.banned_until)))) return response(409, { error: 'login_not_banned' });
+    // Ephemeral replacement is discarded, never logged, persisted or returned.
+    const result = await client.auth.admin.updateUserById(resetTarget, { password: crypto.randomUUID() + crypto.randomUUID() });
+    if (result.error || !result.data.user) return response(500, { error: 'password_reset_failed' });
+    const audit = await client.from('admin_audit_log').insert({
+      admin_user_id: row.admin_user_id, admin_name: row.admin_name,
+      action_type: 'incident_password_invalidated_20261218', target_type: 'profile', target_id: resetTarget,
+      old_values: { authorization_record: resetAuthorizationAction },
+      new_values: { password_invalidated: true, official_auth_api: true },
+      description: 'Senha de Josilene invalidada pela API oficial de autenticação com autorização de Richard de 18/12/2026 05:09 UTC. Substituição aleatória descartada; bloqueios preservados; nenhuma transferência.',
+    });
+    return audit.error ? response(500, { error: 'audit_failed_after_reset' }) : response(200, { completed: 1 });
+  }
   let completed = 0;
   let failed = 0;
   for (const row of rows) {
