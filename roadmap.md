@@ -1,3 +1,15 @@
+# Verificação final da contenção — 18/12
+- [x] Auditar uma a uma as 24 funções de visitantes e as 114 de contas cadastradas; 3 brechas fechadas (liquidação de pontos, contratos indicados, situação de contrato); tabelas novas fechadas por padrão; testes simulados aprovados.
+- [x] Publicação conferida em showdelances.com, www e lovable.app (mesmo pacote, versão b653f44d); testeleilao.site não serve mais o site.
+- [x] Causa dos "job startup timeout" comprovada (87 agendamentos por minuto, limite de 32 simultâneos); anterior ao incidente.
+- [x] Ciclo do leilão validado em teste desfeito ao final: débito, registro, cronômetro de 15 s, lance automático, encerramento e recusas.
+- [x] Sem novas tentativas ou adulterações desde as correções; relatório `Verificacao_Final_Contencao_18-12-2026.md` nos Arquivos.
+- [ ] Decisão do Richard: suspender a carteira de pontos do invasor (81.416 pontos) e cancelar os dois resgates de PS5 — nada alterado até lá; não enviar os aparelhos.
+- [ ] Decisão do Richard: reorganizar os agendamentos dos leilões para acabar com as falhas de inicialização.
+- [ ] Richard conferir o conteúdo dos dois PDFs (não abertos por falta de sessão) e decidir quem pode baixá-los.
+- [ ] Richard remover ou renovar o domínio testeleilao.site.
+- [ ] Restauração dos registros adulterados e reativação dos saques — só com autorização específica do Richard.
+
 # Correções da auditoria dos alertas críticos — 18/12
 - [x] Auditar os 4 alertas críticos e exposições equivalentes; relatório nos Arquivos.
 - [x] Richard autorizou o plano inteiro e confirmou que cadastrou o autenticador (17/12 22:50, iPad).

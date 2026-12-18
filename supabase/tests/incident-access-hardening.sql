@@ -48,4 +48,20 @@ SELECT 'legado binário, carreira e regras de pontos sem leitura geral',
        NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public'
                    AND tablename IN ('binary_cycle_closures','expansion_career_config','points_rules',
                                      'daily_revenue_config','weekly_revenue_snapshots')
-                   AND cmd = 'SELECT' AND qual IN ('true', '(auth.uid() IS NOT NULL)'));
+                   AND cmd = 'SELECT' AND qual IN ('true', '(auth.uid() IS NOT NULL)'))
+UNION ALL
+SELECT 'liquidação de pontos e rotina interna de contrato fechadas para contas comuns',
+       NOT EXISTS (SELECT 1 FROM pg_proc p WHERE p.pronamespace = 'public'::regnamespace
+                   AND p.proname IN ('points_settle_auction', '_check_contract_version_status_impl')
+                   AND has_function_privilege('authenticated', p.oid, 'EXECUTE'))
+UNION ALL
+SELECT 'contratos indicados e situação de contrato conferem quem chama',
+       (SELECT bool_and(strpos(p.prosrc, 'auth.uid()') > 0) FROM pg_proc p
+        WHERE p.pronamespace = 'public'::regnamespace
+          AND p.proname IN ('get_referred_contracts_info', 'check_contract_version_status'))
+UNION ALL
+SELECT 'tabelas novas nascem fechadas para visitantes e contas comuns',
+       NOT EXISTS (SELECT 1 FROM pg_default_acl d JOIN pg_namespace n ON n.oid = d.defaclnamespace
+                   WHERE n.nspname = 'public' AND pg_get_userbyid(d.defaclrole) = 'postgres'
+                     AND d.defaclobjtype IN ('r', 'S')
+                     AND (d.defaclacl::text LIKE '%anon=%' OR d.defaclacl::text LIKE '%authenticated=%'));

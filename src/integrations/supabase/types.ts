@@ -8216,6 +8216,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      _check_contract_version_status_impl: {
+        Args: { p_user_id?: string }
+        Returns: Json
+      }
       _ensure_partner_referral_bonuses_impl: {
         Args: { p_contract_id: string }
         Returns: undefined
