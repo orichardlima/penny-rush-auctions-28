@@ -1,3 +1,9 @@
+# Auditoria dos alertas críticos — 18/12
+- [x] Auditar os 4 alertas críticos e exposições equivalentes, sem alterações; relatório nos Arquivos.
+- [ ] Fechar funções do banco abertas a visitantes (as que alteram pontos, bônus, lances e leilões primeiro) — aguarda autorização do Richard.
+- [ ] Separar configurações públicas das administrativas; restringir leitura de lances, legado binário, arquivos e demais leituras amplas — aguarda autorização.
+- [ ] Richard confirmar o cadastro do autenticador (17/12 22:50, iPad) e ligar a proteção de senhas vazadas no Supabase.
+
 # Acessibilidade visual — 14/12
 - [x] Encerramento técnico aprovado integralmente em 14/12: Central `/acessibilidade` no menu/rodapé; atalho L desligado/configurável e inerte na digitação; títulos sem saltos; senha/autopreenchimento/colagem; 29 rotas de conteúdo com axe sem violações nos estados simulados; 3 redirecionamentos não avaliados; testes funcionais e 10 testes unitários aprovados; relatório consolidado com desempenho e reversão. Backend inalterado; não publicado.
 - [ ] Publicar a versão final somente com autorização expressa de Richard.
