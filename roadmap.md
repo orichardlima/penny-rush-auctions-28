@@ -1,3 +1,14 @@
+# Restauração do incidente — 18/12
+- [x] Autorização expressa do Richard (18/12 00:50); cópia integral do estado anterior em `restore_20261218`; simulação e aplicação em operação única com conferências.
+- [x] Removidos 131 contratos fraudulentos, 5.436 repasses, 220 saques, 120 bônus, 7.425.165 lances e créditos falsos; 71 contratos reais conferidos (15 aportes, 31 reativações, totais recalculados); chave PIX do invasor retirada de 6 saques legítimos.
+- [x] Relatório `Relatorio_Restauracao_18-12-2026.md` nos Arquivos; conferências em `supabase/tests/incident-restore-checks.sql` (7 de 7).
+- [ ] Richard confirmar a chave PIX com os 6 parceiros antes de pagar os saques aprovados (R$ 21.648,83).
+- [ ] Decisão do Richard: devolver ou não os 165.678 lances de 173 clientes expirados em 17/12 10:30:48 (lotes já vencidos desde 16/07; autor da expiração não comprovado).
+- [ ] Decisão do Richard: 5 contratos ativos cujo titular não tem mais conta (3 devolvidos na restauração, 2 anteriores).
+- [ ] Richard conferir backups/PITR no painel do Supabase e o extrato do gateway para os 2 saques de afiliado do invasor (R$ 146).
+- [ ] Conferir o painel administrativo na tela (sem NaN% e sem valores trilionários) — exige o autenticador do Richard; conferido só nos dados.
+- [ ] Fechamentos semanais (repasses, carreira, desempenho) pausados; próximo seria 21/12 — religar só com autorização do Richard, junto com saques e funções travadas.
+
 # Verificação final da contenção — 18/12
 - [x] Auditar uma a uma as 24 funções de visitantes e as 114 de contas cadastradas; 3 brechas fechadas (liquidação de pontos, contratos indicados, situação de contrato); tabelas novas fechadas por padrão; testes simulados aprovados.
 - [x] Publicação conferida em showdelances.com, www e lovable.app (mesmo pacote, versão b653f44d); testeleilao.site não serve mais o site.
@@ -9,7 +20,7 @@
 - [x] Richard decidiu (18/12) manter os agendamentos dos leilões como estão; as falhas "job startup timeout" continuam conhecidas.
 - [x] Richard decidiu (18/12) manter a Apresentação e o PlayBook para qualquer conta cadastrada.
 - [ ] Richard remover ou renovar o domínio testeleilao.site.
-- [ ] Restauração dos registros adulterados e reativação dos saques — só com autorização específica do Richard.
+- [x] Restauração dos registros adulterados concluída em 18/12 (ver bloco acima); saques seguem desligados até autorização do Richard.
 
 # Correções da auditoria dos alertas críticos — 18/12
 - [x] Auditar os 4 alertas críticos e exposições equivalentes; relatório nos Arquivos.
