@@ -1,5 +1,8 @@
 project_id = "tlcdidkkxigofdhxnzzo"
 
+[functions.incident-ban-logins]
+verify_jwt = false
+
 [functions.sync-timers-and-protection]
 verify_jwt = false
 
