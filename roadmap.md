@@ -1,9 +1,9 @@
 # Auditoria de integridade pós-restauração — 18/12
 - [x] Auditoria somente leitura dos 7 pontos pedidos pelo Richard; relatório `Auditoria_Integridade_Pos_Restauracao_18-12-2026.md` e planilha de extratos nos Arquivos. 137/137 contratos e 24/24 carteiras conferem; chave do invasor só nas cópias de evidência.
-- [ ] Richard confirmar se foi ele quem marcou como pagos, em 18/12 01:18, os saques da DNGG (R$ 8.041,99) e de Oberdan Gomes (R$ 746,00), e se o PIX foi enviado.
-- [ ] Decisão do Richard: retirar o nome do recebedor do invasor ("Brasil 8 SPSAV LTDA") que ficou nos 6 saques legítimos (falha da restauração).
-- [ ] Decisão do Richard: travar a marcação manual de saque como pago enquanto os saques estiverem bloqueados (hoje fica fora das travas).
-- [ ] Decisão do Richard: encerrar 72 sessões antigas de 4 contas de teste (3 da fraude de 25/10 e "i70692 test", de 21/11, não bloqueada) e bloquear essa conta.
+- [x] Richard confirmou em 18/12 04:50 UTC que marcou os dois saques como pagos e enviou os PIX por fora da plataforma (DNGG R$ 8.041,99; Oberdan R$ 746,00). Confirmação do responsável, sem comprovante verificado.
+- [x] Corrigidos os nomes dos 6 saques autorizados; 6 cópias completas antes/depois em admin_audit_log. Conferido: só holder_name mudou, contratos intactos, zero nomes do invasor nos saques atuais.
+- [x] Richard decidiu manter liberada a marcação manual de saque como pago; não adicionar trava nesse fluxo.
+- [x] Encerradas as 72 sessões das quatro contas de teste; zero sessões e renovações ativas restantes, 72 registros preservados em admin_audit_log; i70692 test bloqueada, demais já bloqueadas. Sessões de terceiros e saldos preservados.
 - [ ] Decisão do Richard: anular os 1.000 pontos de carreira criados no ataque para Abraão Resende (contrato `f02ddc7a`), mantidos por engano na restauração.
 - [ ] Decisão do Richard: destino dos 5 contratos sem titular (3 são de cadastros antigos de Edjavan Leandro e Abraão Resende); voltam a receber repasse quando os fechamentos semanais forem religados.
 - [ ] Plano de proteção de saques (8 medidas) aguardando autorização; nada implementado.
