@@ -8216,6 +8216,120 @@ export type Database = {
         }
         Returns: undefined
       }
+      _ensure_partner_referral_bonuses_impl: {
+        Args: { p_contract_id: string }
+        Returns: undefined
+      }
+      _get_auction_financials_impl: {
+        Args: { auction_uuid: string }
+        Returns: {
+          auction_id: string
+          bot_bids_count: number
+          bot_bids_percentage: number
+          current_price: number
+          market_value: number
+          profit_margin: number
+          real_revenue: number
+          revenue_target: number
+          roi_percentage: number
+          status: string
+          target_percentage: number
+          title: string
+          total_bids_count: number
+          user_bids_count: number
+          user_bids_percentage: number
+        }[]
+      }
+      _get_auction_participants_impl: {
+        Args: { auction_uuid: string }
+        Returns: {
+          avg_time_between_bids: string
+          bid_count: number
+          first_bid_at: string
+          is_bot: boolean
+          last_bid_at: string
+          total_spent: number
+          user_id: string
+          user_name: string
+        }[]
+      }
+      _get_binary_tree_impl: {
+        Args: { p_contract_id: string; p_depth?: number }
+        Returns: Json
+      }
+      _get_financial_summary_filtered_impl: {
+        Args: { end_date?: string; real_only?: boolean; start_date?: string }
+        Returns: {
+          active_auctions: number
+          auction_revenue: number
+          average_auction_revenue: number
+          bot_bids: number
+          conversion_rate: number
+          finished_auctions: number
+          package_revenue: number
+          paying_users: number
+          total_auctions: number
+          total_bids: number
+          total_revenue: number
+          total_users: number
+          user_bids: number
+        }[]
+      }
+      _get_hourly_activity_impl: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          bid_count: number
+          day_of_week: number
+          hour_of_day: number
+          revenue: number
+          user_count: number
+        }[]
+      }
+      _get_revenue_trends_filtered_impl: {
+        Args: { end_date?: string; real_only?: boolean; start_date?: string }
+        Returns: {
+          auction_revenue: number
+          bids_count: number
+          date_period: string
+          package_revenue: number
+          total_revenue: number
+        }[]
+      }
+      _get_user_analytics_impl: {
+        Args: { user_uuid: string }
+        Returns: {
+          auctions_participated: number
+          auctions_won: number
+          avg_bid_cost: number
+          email: string
+          favorite_time_slot: string
+          first_activity: string
+          full_name: string
+          is_bot: boolean
+          last_activity: string
+          total_bids: number
+          total_spent: number
+          user_classification: string
+          user_id: string
+        }[]
+      }
+      _get_user_orders_impl: {
+        Args: { user_uuid: string }
+        Returns: {
+          auction_id: string
+          created_at: string
+          estimated_delivery: string
+          final_price: number
+          id: string
+          market_value: number
+          payment_method: string
+          product_name: string
+          savings: number
+          status: string
+          tracking_code: string
+          updated_at: string
+        }[]
+      }
       _is_active_manager_affiliate: {
         Args: { _affiliate_id: string }
         Returns: boolean
@@ -8229,6 +8343,10 @@ export type Database = {
       _is_valid_cnpj: { Args: { p: string }; Returns: boolean }
       _is_valid_cpf: { Args: { p: string }; Returns: boolean }
       _points_ensure_wallet: { Args: { p_user: string }; Returns: undefined }
+      _preview_binary_cycle_closure_impl: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       _profile_data_complete: {
         Args: {
           p: Omit<
@@ -8238,6 +8356,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      _request_role: { Args: Record<PropertyKey, never>; Returns: string }
       _schedule_bot_only_finalization: {
         Args: { p_auction_id: string; p_reason: string; p_title: string }
         Returns: string
@@ -9277,6 +9396,13 @@ export type Database = {
           user_name: string
         }[]
       }
+      get_auction_recent_bidders: {
+        Args: { p_auction_id: string }
+        Returns: {
+          created_at: string
+          full_name: string
+        }[]
+      }
       get_auction_revenue: { Args: { auction_uuid: string }; Returns: number }
       get_auction_time_left: { Args: { auction_uuid: string }; Returns: number }
       get_binary_tree: {
@@ -10061,6 +10187,7 @@ export type Database = {
       }
       session_has_mfa: { Args: Record<PropertyKey, never>; Returns: boolean }
       store_visible_for: { Args: { p_user: string }; Returns: boolean }
+      system_setting_is_public: { Args: { p_key: string }; Returns: boolean }
       tick_bot_executor: {
         Args: Record<PropertyKey, never>
         Returns: undefined

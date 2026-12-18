@@ -170,30 +170,15 @@ export const AuctionRealtimeProvider: React.FC<AuctionRealtimeProviderProps> = (
     return formatUserNameForDisplay(baseName);
   };
 
-  // Buscar últimos lances
+  // Buscar últimos lances (função pública: devolve só nome e horário)
   const fetchRecentBidders = async (auctionId: string): Promise<string[]> => {
     try {
       const { data: bids, error } = await supabase
-        .from('bids')
-        .select('user_id, created_at')
-        .eq('auction_id', auctionId)
-        .order('created_at', { ascending: false })
-        .limit(5);
+        .rpc('get_auction_recent_bidders', { p_auction_id: auctionId });
 
       if (error || !bids?.length) return [];
 
-      const userIds = bids.map(bid => bid.user_id);
-      const { data: profiles } = await supabase
-        .from('profiles')
-        .select('user_id, full_name')
-        .in('user_id', userIds);
-
-      const userNameMap = new Map<string, string>();
-      profiles?.forEach(profile => {
-        userNameMap.set(profile.user_id, formatUserNameForDisplay(profile.full_name || ''));
-      });
-
-      return bids.map(bid => userNameMap.get(bid.user_id) || 'Usuário');
+      return bids.map(bid => (bid.full_name ? formatUserNameForDisplay(bid.full_name) : 'Usuário'));
     } catch {
       return [];
     }

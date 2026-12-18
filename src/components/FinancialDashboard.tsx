@@ -80,7 +80,7 @@ export const FinancialDashboard = () => {
         .order('created_at', { ascending: false });
 
       // Fetch bids
-      const { data: bidsData } = await supabase
+      let bidsQuery = supabase
         .from('bids')
         .select(`
           *,
@@ -90,8 +90,10 @@ export const FinancialDashboard = () => {
             winner_id,
             current_price
           )
-        `)
-        .order('created_at', { ascending: false });
+        `);
+      // Cada conta só enxerga os próprios lances; o filtro evita varrer a tabela inteira
+      if (profile?.user_id) bidsQuery = bidsQuery.eq('user_id', profile.user_id);
+      const { data: bidsData } = await bidsQuery.order('created_at', { ascending: false });
 
       setPurchases(purchasesData || []);
       setBids(bidsData || []);
