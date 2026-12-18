@@ -4,10 +4,10 @@ from playwright.async_api import async_playwright,expect
 ROOT=Path('/tmp/browser/a11y-forms-regression')
 ROOT.mkdir(parents=True,exist_ok=True)
 AXE=Path('/dev-server/node_modules/axe-core/axe.min.js').read_text()
-USER={'id':'00000000-0000-4000-8000-000000000001','email':'a11y-fixture@example.invalid','aud':'authenticated','role':'authenticated','app_metadata':{},'user_metadata':{},'created_at':'2026-01-01T00:00:00Z'}
+USER={'id':'00000000-0000-4000-8000-000000000001','email':'a11y-fixture@example.invalid','aud':'authenticated','role':'authenticated','app_metadata':{},'user_metadata':{},'created_at':'2026-01-01T00:00:00Z','factors':[{'id':'fixture-factor','factor_type':'totp','status':'verified'}]}
 def token():
  enc=lambda o:base64.urlsafe_b64encode(json.dumps(o).encode()).decode().rstrip('=')
- return enc({'alg':'HS256'})+'.'+enc({'sub':USER['id'],'exp':int(time.time())+3600})+'.fixture-not-a-real-signature'
+ return enc({'alg':'HS256'})+'.'+enc({'sub':USER['id'],'exp':int(time.time())+3600,'aal':'aal2','amr':[{'method':'totp','timestamp':int(time.time())}]})+'.fixture-not-a-real-signature'
 async def main():
  async with async_playwright() as p:
   b=await p.chromium.launch(headless=True)

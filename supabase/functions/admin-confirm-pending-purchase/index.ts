@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
+import { sessionHasMfa, mfaRequiredResponse } from '../_shared/mfa.ts';
 import { INCIDENT_LOCK, incidentLockResponse } from '../_shared/incident-lock.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.53.0'
 
@@ -45,6 +46,9 @@ serve(async (req) => {
       return jsonResponse({ error: 'Forbidden — admin only' }, 403)
     }
 
+
+    // Operação sensível: exige verificação em duas etapas.
+    if (!sessionHasMfa(authHeader)) return mfaRequiredResponse(corsHeaders);
     const body = await req.json()
     const { purchase_id, justification, payment_reference } = body
 

@@ -174,4 +174,7 @@
 - [ ] Restaurar 71 contratos reais, cancelar repasses/saques/bônus falsos, zerar lances sem pagamento (só depois da troca de senha)
 - [ ] Avisar os 126 clientes cujas contas foram acessadas e forçar nova senha
 - [ ] Reativar funções (INCIDENT_LOCK=false) e saques (`withdrawals_enabled`) após a restauração
-- [ ] Reforçar o acesso de administrador (segundo fator, alerta de valores fora do padrão)
+- [x] Verificação em duas etapas (18/12 01:32 UTC): permissões de administrador e diretor financeiro exigem código do autenticador no banco (ponto central + 19 regras e 5 funções que conferiam por fora) e em 11 funções; tela de configuração/código nas rotas do painel; 6 testes e fluxo no navegador com dados fictícios aprovados
+- [ ] Publicar o site para a tela de verificação em duas etapas chegar ao showdelances.com — depende de autorização do Richard (publica junto os ajustes de acessibilidade pendentes)
+- [ ] Richard configurar o autenticador na conta Administrador; conferir depois que há um único autenticador confirmado — não foi possível testar a configuração real sem a sessão dele
+- [ ] Alerta de valores financeiros fora do padrão

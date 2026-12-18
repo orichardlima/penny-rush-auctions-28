@@ -1,4 +1,5 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { sessionHasMfa, mfaRequiredResponse } from '../_shared/mfa.ts';
 import { INCIDENT_LOCK, incidentLockResponse } from '../_shared/incident-lock.ts';
 import { getImpersonationRedirect } from './redirect.ts';
 
@@ -65,6 +66,9 @@ Deno.serve(async (req) => {
       return json(403, { error: 'Acesso restrito ao super-admin' });
     }
 
+
+    // Operação sensível: exige verificação em duas etapas.
+    if (!sessionHasMfa(authHeader)) return mfaRequiredResponse(corsHeaders);
     let body: any;
     try {
       body = await req.json();

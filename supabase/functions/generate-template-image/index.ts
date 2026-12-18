@@ -1,4 +1,5 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { sessionHasMfa, mfaRequiredResponse } from '../_shared/mfa.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -255,6 +256,9 @@ Deno.serve(async (req) => {
       })
     }
 
+
+    // Operação sensível: exige verificação em duas etapas.
+    if (!sessionHasMfa(authHeader)) return mfaRequiredResponse(corsHeaders);
     const body = await req.json().catch(() => ({}))
     const templateId: string | undefined = body.template_id
     const customPrompt: string | undefined = body.prompt

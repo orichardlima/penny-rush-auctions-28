@@ -10059,6 +10059,7 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      session_has_mfa: { Args: Record<PropertyKey, never>; Returns: boolean }
       store_visible_for: { Args: { p_user: string }; Returns: boolean }
       tick_bot_executor: {
         Args: Record<PropertyKey, never>

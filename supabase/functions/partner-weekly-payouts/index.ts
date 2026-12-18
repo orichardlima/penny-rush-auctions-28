@@ -1,4 +1,5 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { sessionHasMfa } from '../_shared/mfa.ts';
 import { z } from 'npm:zod@3.23.8'
 
 const requestSchema = z.object({
@@ -147,7 +148,8 @@ Deno.serve(async (req) => {
             .select('is_admin')
             .eq('user_id', user.id)
             .maybeSingle()
-          authorized = profile?.is_admin === true
+          // Fechamento manual: administrador com verificação em duas etapas.
+          authorized = profile?.is_admin === true && sessionHasMfa(authHeader)
         }
       }
     }

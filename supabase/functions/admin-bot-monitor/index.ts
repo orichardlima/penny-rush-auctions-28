@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { sessionHasMfa, mfaRequiredResponse } from '../_shared/mfa.ts';
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -50,6 +51,9 @@ Deno.serve(async (req) => {
       });
     }
 
+
+    // Operação sensível: exige verificação em duas etapas.
+    if (!sessionHasMfa(authHeader)) return mfaRequiredResponse(corsHeaders);
     // Query cron.job and last run details via RPC
     const { data: jobs, error: jobsErr } = await admin.rpc("admin_get_cron_jobs_status");
 

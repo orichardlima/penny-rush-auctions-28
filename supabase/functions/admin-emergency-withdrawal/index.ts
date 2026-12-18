@@ -2,6 +2,7 @@
 // Allows admins to create an APPROVED withdrawal bypassing standard restrictions
 // (window, minimum amount, 7-day grace period for PENDING bonuses).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { sessionHasMfa, mfaRequiredResponse } from '../_shared/mfa.ts';
 import { INCIDENT_LOCK, incidentLockResponse } from '../_shared/incident-lock.ts';
 import { z } from "https://esm.sh/zod@3.23.8";
 
@@ -72,6 +73,9 @@ Deno.serve(async (req) => {
       );
     }
 
+
+    // Operação sensível: exige verificação em duas etapas.
+    if (!sessionHasMfa(authHeader)) return mfaRequiredResponse(corsHeaders);
     // Validate body
     const parsed = BodySchema.safeParse(await req.json());
     if (!parsed.success) {

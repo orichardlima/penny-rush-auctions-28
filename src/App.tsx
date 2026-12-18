@@ -14,6 +14,7 @@ import { useProfileCompleteGuard } from "@/hooks/useProfileCompleteGuard";
 import { CookieConsent } from "@/components/CookieConsent";
 import { ImpersonationBanner } from "@/components/ImpersonationBanner";
 import { SiteMaintenanceGate } from "@/components/SiteMaintenanceGate";
+import { StaffMfaGate } from "@/components/Security/StaffMfaGate";
 import { logChunkError, markReloadAttempted, wasReloadRecent } from "@/utils/chunkErrorTelemetry";
 import Index from "./pages/Index";
 import { ContractReacceptGuard } from "@/components/ContractReacceptGuard";
@@ -198,7 +199,7 @@ const AppContent = () => {
       <Route path="/auth" element={<LazyRoute><Auth /></LazyRoute>} />
       <Route path="/auth/callback" element={<LazyRoute><AuthCallback /></LazyRoute>} />
       <Route path="/complete-profile" element={<LazyRoute><CompleteProfile /></LazyRoute>} />
-      <Route path="/dashboard" element={<LazyRoute><Dashboard /></LazyRoute>} />
+      <Route path="/dashboard" element={<LazyRoute><StaffMfaGate><Dashboard /></StaffMfaGate></LazyRoute>} />
       <Route path="/afiliado" element={<LazyRoute><AffiliateDashboard /></LazyRoute>} />
       <Route path="/parceiro" element={<LazyRoute><PartnerLanding /></LazyRoute>} />
       <Route path="/investir" element={<LazyRoute><InvestirRedirect /></LazyRoute>} />
@@ -207,9 +208,9 @@ const AppContent = () => {
       <Route path="/meus-contratos" element={<LazyRoute><MeusContratos /></LazyRoute>} />
 
 
-      <Route path="/admin/parceiros" element={<LazyRoute><AdminParceiros /></LazyRoute>} />
-      <Route path="/admin/central-performance" element={<LazyRoute><AdminCentralPerformance /></LazyRoute>} />
-      <Route path="/admin/pontos-loja" element={<LazyRoute><AdminPontosLoja /></LazyRoute>} />
+      <Route path="/admin/parceiros" element={<LazyRoute><StaffMfaGate><AdminParceiros /></StaffMfaGate></LazyRoute>} />
+      <Route path="/admin/central-performance" element={<LazyRoute><StaffMfaGate><AdminCentralPerformance /></StaffMfaGate></LazyRoute>} />
+      <Route path="/admin/pontos-loja" element={<LazyRoute><StaffMfaGate><AdminPontosLoja /></StaffMfaGate></LazyRoute>} />
       <Route path="/loja-show" element={<LazyRoute><LojaShow /></LazyRoute>} />
       <Route path="/loja-show/checkout" element={<LazyRoute><CheckoutResgate /></LazyRoute>} />
       <Route path="/loja-show/:slug" element={<LazyRoute><ProdutoShow /></LazyRoute>} />
