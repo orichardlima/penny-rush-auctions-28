@@ -13,20 +13,17 @@ import { NetworkExitOldSponsorEmail } from "./_templates/network-exit-old-sponso
 import { NetworkExitReminderEmail } from "./_templates/network-exit-reminder.tsx";
 import { NetworkExitNewSponsorEmail } from "./_templates/network-exit-new-sponsor.tsx";
 import { NetworkExitRevertedEmail } from "./_templates/network-exit-reverted.tsx";
+import { securityAlertSchema, securityAlertHtml } from './security-alert.ts';
+import { corsHeaders } from 'npm:@supabase/supabase-js@2.120.1/cors';
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
 
 const emailRequestSchema = z.object({
   type: z.enum([
     'welcome', 'auction_win', 'order_status', 'payment_reminder',
     'network_exit_partner', 'network_exit_old_sponsor',
     'network_exit_reminder', 'network_exit_new_sponsor',
-    'network_exit_reverted',
+    'network_exit_reverted', 'signup_security_alert',
   ]),
   to: z.string().email(),
   data: z.record(z.any()),
@@ -72,8 +69,24 @@ const handler = async (req: Request): Promise<Response> => {
     
     let subject = "";
     let html = "";
+    let securityEventIds: string[] = [];
 
     switch (type) {
+      case 'signup_security_alert': {
+        const input = securityAlertSchema.parse(data);
+        // The internal caller cannot redirect an alert to anyone outside the admin account.
+        const recipient = await supabase.from('profiles').select('user_id')
+          .eq('email', to).eq('is_admin', true).eq('is_blocked', false).maybeSingle();
+        if (recipient.error || !recipient.data) throw new Error('security_recipient_not_authorized');
+        const events = await supabase.from('signup_risk_events').select('id')
+          .in('id', input.eventIds).is('email_notified_at', null);
+        if (events.error) throw new Error('security_events_unavailable');
+        securityEventIds = (events.data || []).map(event => event.id);
+        if (!securityEventIds.length) return new Response(JSON.stringify({ skipped: true }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+        subject = 'Show de Lances: cadastros para revisão';
+        html = securityAlertHtml(securityEventIds.length);
+        break;
+      }
       case 'welcome':
         subject = "Bem-vindo à nossa plataforma de leilões!";
         html = await renderAsync(
@@ -169,6 +182,13 @@ const handler = async (req: Request): Promise<Response> => {
       subject,
       html,
     });
+
+    if (type === 'signup_security_alert') {
+      if (emailResponse.error || !emailResponse.data?.id) throw new Error('security_email_not_delivered');
+      const recorded = await supabase.from('signup_risk_events')
+        .update({ email_notified_at: new Date().toISOString(), updated_at: new Date().toISOString() }).in('id', securityEventIds);
+      if (recorded.error) throw new Error('security_email_audit_failed');
+    }
 
     console.log(`Email ${type} sent successfully to ${to}:`, emailResponse);
 

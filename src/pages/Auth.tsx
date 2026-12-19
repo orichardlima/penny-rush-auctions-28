@@ -353,7 +353,7 @@ const Auth = () => {
       };
 
 
-      const { error } = await signUp(formData.email, formData.password, userData, captchaToken);
+      const { error, requiresEmailConfirmation } = await signUp(formData.email, formData.password, userData, captchaToken);
       captchaRef.current?.reset();
 
       if (error) {
@@ -382,16 +382,10 @@ const Auth = () => {
         
         toast({
           title: "Cadastro realizado!",
-          description: "Verifique seu email para confirmar a conta.",
+          description: requiresEmailConfirmation
+            ? "Verifique seu email e confirme a conta antes de entrar. Confira também a pasta de spam."
+            : "Sua conta está pronta para entrar.",
         });
-
-        setTimeout(() => {
-          toast({
-            title: "🎉 Bônus Creditado!",
-            description: "Você já recebeu lances gratuitos e pode começar a participar dos leilões imediatamente!",
-            duration: 6000,
-          });
-        }, 2000);
 
         setFormData({
           email: "",

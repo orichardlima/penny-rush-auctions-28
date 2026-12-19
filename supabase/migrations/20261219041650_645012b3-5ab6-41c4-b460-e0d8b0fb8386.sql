@@ -1,0 +1,1 @@
+INSERT INTO public.blocked_email_domains(domain,reason,is_active,created_by) VALUES ('euploading.com','Domínio usado em conta de teste de 18/12/2026; bloqueio aprovado por Richard.',true,'c793d66c-06c5-4fdf-9c2c-0baedd2694f6') ON CONFLICT(domain) DO UPDATE SET is_active=true,reason=EXCLUDED.reason,updated_at=now();

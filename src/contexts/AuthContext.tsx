@@ -57,7 +57,7 @@ interface AuthContextType {
   profile: Profile | null;
   loading: boolean;
   signIn: (email: string, password: string, captchaToken?: string | null) => Promise<{ error?: any }>;
-  signUp: (email: string, password: string, userData: SignUpData, captchaToken?: string | null) => Promise<{ error?: any }>;
+  signUp: (email: string, password: string, userData: SignUpData, captchaToken?: string | null) => Promise<{ error?: any; requiresEmailConfirmation?: boolean }>;
   signInWithGoogle: () => Promise<{ error?: any }>;
   signOut: () => Promise<void>;
   updateProfile: (updates: Partial<Profile>) => Promise<void>;
@@ -132,7 +132,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const signUp = async (email: string, password: string, userData: SignUpData, captchaToken?: string | null) => {
     const redirectUrl = `${window.location.origin}/`;
     
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
@@ -162,7 +162,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       },
     });
-    return { error };
+    return { error, requiresEmailConfirmation: !error && !data.session };
   };
 
   const signInWithGoogle = async () => {

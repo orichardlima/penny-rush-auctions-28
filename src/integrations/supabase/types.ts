@@ -7806,6 +7806,34 @@ export type Database = {
         }
         Relationships: []
       }
+      signup_risk_events: {
+        Row: {
+          created_at: string
+          email_notified_at: string | null
+          id: string
+          reasons: string[]
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email_notified_at?: string | null
+          id?: string
+          reasons: string[]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          email_notified_at?: string | null
+          id?: string
+          reasons?: string[]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       system_settings: {
         Row: {
           created_at: string
@@ -8220,6 +8248,10 @@ export type Database = {
         Args: { p_user_id?: string }
         Returns: Json
       }
+      _enqueue_signup_risk_alert: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       _ensure_partner_referral_bonuses_impl: {
         Args: { p_contract_id: string }
         Returns: undefined
@@ -8365,6 +8397,23 @@ export type Database = {
         Args: { p_auction_id: string; p_reason: string; p_title: string }
         Returns: string
       }
+      _signup_phone_is_fake: { Args: { p_phone: string }; Returns: boolean }
+      _signup_phone_limit_reached: {
+        Args: { p_count: number; p_limit: number }
+        Returns: boolean
+      }
+      _signup_suspicion_reasons: {
+        Args: {
+          p_address_matches: number
+          p_email: string
+          p_name: string
+          p_phone: string
+          p_phone_matches: number
+          p_recent_signups: number
+        }
+        Returns: string[]
+      }
+      _signup_validate_phone: { Args: { p_phone: string }; Returns: undefined }
       add_business_days: {
         Args: { p_days: number; p_ts: string }
         Returns: string
@@ -8402,6 +8451,10 @@ export type Database = {
           id: string
           referral_code: string
         }[]
+      }
+      admin_get_signup_risks: {
+        Args: { p_limit?: number; p_offset?: number }
+        Returns: Json
       }
       admin_preview_partner_sponsor_transfer: {
         Args: { p_contract_id: string }

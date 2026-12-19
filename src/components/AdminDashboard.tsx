@@ -28,6 +28,7 @@ import AdminPartnerManagement from '@/components/Admin/AdminPartnerManagement';
 import { FuryVaultConfigManager } from '@/components/Admin/FuryVaultConfigManager';
 import { Footer } from '@/components/Footer';
 import MagenQueueAlert from '@/components/Admin/MagenQueueAlert';
+import SignupRiskList from '@/components/Admin/SignupRiskList';
 
 import AuctionDetailsTab from './AdminDashboard/AuctionDetailsTab';
 import AuctionManagementTab from './AdminDashboard/AuctionManagementTab';
@@ -304,6 +305,7 @@ const AdminDashboard = () => {
           </TabsContent>
 
           <TabsContent value="users" className="space-y-6">
+            {mountedTabs.has('users') && <SignupRiskList />}
             <FinanceDirectorAccessCard />
             <UserManagementTab realUsers={realUsers} botUsers={botUsers} onRefresh={fetchAdminData} />
           </TabsContent>
