@@ -1,7 +1,8 @@
 // Trava de incidente (17/12/2026): desativa temporariamente funções administrativas
 // sensíveis enquanto a conta de administrador está comprometida.
-// Para reativar: mude INCIDENT_LOCK para false e publique as funções novamente.
-export const INCIDENT_LOCK = true;
+// Richard autorizou a reabertura administrativa em 19/12/2026, mantendo MFA.
+// Não controla withdrawals_enabled, contas bloqueadas ou fechamentos agendados.
+export const INCIDENT_LOCK = false;
 
 export function incidentLockResponse(headers: Record<string, string>): Response {
   return new Response(

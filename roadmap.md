@@ -1,3 +1,9 @@
+# Reabertura das funções administrativas — 19/12
+- [x] Richard autorizou todas as funções administrativas travadas pelo incidente; manter MFA, permissões existentes, contas bloqueadas e evidências.
+- [x] Sete funções implantadas; sete chamadas com identidade inválida recusadas (401), troca de senha sem autorização também 401. Nenhuma senha de cliente alterada, conta excluída ou transferência enviada nos testes.
+- [x] Oito testes de MFA/reabertura aprovados; configuração geral withdrawals_enabled=false confirmada por leitura. Saques gerais e fechamentos automáticos não foram religados.
+- [ ] Richard testar a troca de senha no painel com sua sessão MFA; sessão real de administrador não disponível nas ferramentas deste Supabase externo.
+
 # Proteção contra contas falsas — plano aprovado
 - [x] Três novas contas Probe: operações e login bloqueados pela API oficial; zero sessões e tokens de renovação; 3 autorizações e 3 resultados auditados; resposta 200 completed=3, failed=0; sem bilhete 401; 4 testes de escopo passaram.
 - [x] Barreiras aplicadas ao cadastro: telefone falso, máximo 2 contas por número normalizado (configuração privada, trava contra concorrência), domínio euploading.com (preservado em migração); Gmail permitido. Teste SQL desfeito com tabela temporária passou, incluindo PJ sem nascimento e acesso comum/admin aal1/admin aal2.

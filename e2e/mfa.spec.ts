@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { mfaStep, normalizeMfaCode } from '../src/lib/mfa';
 import { sessionHasMfa } from '../supabase/functions/_shared/mfa';
+import { INCIDENT_LOCK, incidentLockResponse } from '../supabase/functions/_shared/incident-lock';
 
 const token = (payload: object) =>
   `Bearer h.${Buffer.from(JSON.stringify(payload)).toString('base64url')}.s`;
@@ -33,4 +34,17 @@ test('operações sensíveis recusam sessão feita só com senha', () => {
   expect(sessionHasMfa(null)).toBe(false);
   expect(sessionHasMfa('Bearer lixo')).toBe(false);
   expect(sessionHasMfa(token({ sub: 'u', aal: 'aal2' }))).toBe(true);
+});
+
+test('reabertura autorizada das funções administrativas não dispensa MFA', () => {
+  expect(INCIDENT_LOCK).toBe(false);
+  expect(sessionHasMfa(token({ sub: 'u', aal: 'aal1' }))).toBe(false);
+  expect(sessionHasMfa(token({ sub: 'u', aal: 'aal2' }))).toBe(true);
+});
+
+test('trava de emergência permanece disponível para um novo incidente', async () => {
+  const response = incidentLockResponse({ 'Access-Control-Allow-Origin': '*' });
+  expect(response.status).toBe(503);
+  expect(response.headers.get('Access-Control-Allow-Origin')).toBe('*');
+  expect((await response.json()).code).toBe('incident_lock');
 });
