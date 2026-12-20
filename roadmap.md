@@ -3,7 +3,7 @@
 - [x] Simulação da semana 14–20/12 (planilha em Arquivos): 57 contratos, 3 sem titular ficam fora; R$ 21.999,44 a 100%, R$ 8.799,72 a 40%; pela regra atual R$ 11.109,72 se os 6 em dia confirmarem em 20/12.
 - [x] Fechamento semanal passa a pular contrato sem cadastro de titular ou de conta bloqueada; teste com bilhete fora de hora recusado (400) e sem autorização 401.
 - [x] Agendamento `partner-weekly-payouts` religado (domingo 23:05 Brasília), com auditoria.
-- [ ] Decisão do Richard (cartão): faltas de divulgação em 17–19/12 — manter 40% (em uso) ou desconsiderar só nesta semana (13 parceiros, até R$ 1.319,88).
+- [x] Richard autorizou desconsiderar faltas em 17–19/12 somente na semana 14–20/12; fechamento exige 14, 15, 16 e 20/12, sem criar confirmações fictícias. Testes cobrem a exceção e semanas normais.
 - [ ] Depois do fechamento de domingo: conferir um repasse por contrato e totais contra a simulação; se o agendamento falhar por "job startup timeout", rodar o fechamento manual da semana 2026-12-14.
 - [ ] Religar carreira/expansão (7 agendamentos) e desempenho (1) depois da conferência; antes, simular e deixar fora os 1.000 pontos de carreira do ataque (contrato `f02ddc7a`).
 - [ ] Religar saques gerais (`withdrawals_enabled`) na segunda 21/12 após conferência dos saldos — precisa do Richard chamar antes das 8h.

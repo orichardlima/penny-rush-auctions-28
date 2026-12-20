@@ -1,5 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import { sessionHasMfa } from '../_shared/mfa.ts';
+import { getAdCenterRule } from './ad-center-rule.ts';
 import { z } from 'npm:zod@3.23.8'
 
 const requestSchema = z.object({
@@ -93,12 +94,6 @@ interface ProcessResult {
   ad_center_multiplier?: number
   reason?: string
 }
-
-// Constantes da Central de Anúncios
-// Regra: 7/7 dias confirmados = 100%; qualquer falta = 40%
-const AD_CENTER_REQUIRED_DAYS = 7
-const AD_CENTER_FULL_PERCENTAGE = 100
-const AD_CENTER_PENALTY_PERCENTAGE = 40
 
 Deno.serve(async (req) => {
   // Handle CORS preflight
@@ -415,29 +410,28 @@ Deno.serve(async (req) => {
         let amountAfterCaps = totalCapApplied ? remainingCap : amountAfterWeeklyCap
 
         // 7. Buscar confirmações da Central de Anúncios para esta semana
-        const { count: adCenterCompletions, error: adCenterError } = await supabase
+        const { data: adCenterCompletions, error: adCenterError } = await supabase
           .from('ad_center_completions')
-          .select('*', { count: 'exact', head: true })
+          .select('completion_date')
           .eq('partner_contract_id', contract.id)
           .gte('completion_date', weekStartStr)
           .lte('completion_date', weekEndStr)
 
         if (adCenterError) {
           console.error(`[partner-weekly-payouts] Erro ao buscar ad_center_completions:`, adCenterError)
-          // Continua sem aplicar desconto da central de anúncios
+          throw adCenterError
         }
 
         // 8. Calcular multiplicador da Central de Anúncios (tudo ou quase nada)
-        const completedAdDays = adCenterCompletions || 0
-        const adCenterUnlockPercentage = completedAdDays >= AD_CENTER_REQUIRED_DAYS
-          ? AD_CENTER_FULL_PERCENTAGE
-          : AD_CENTER_PENALTY_PERCENTAGE
+        const adRule = getAdCenterRule(weekStartStr, weekEndStr, (adCenterCompletions || []).map(row => row.completion_date))
+        const completedAdDays = adRule.completedDays
+        const adCenterUnlockPercentage = adRule.percentage
         const adCenterMultiplier = adCenterUnlockPercentage / 100
 
         // 9. Aplicar multiplicador da Central de Anúncios
         const finalAmount = Math.round(amountAfterCaps * adCenterMultiplier * 100) / 100
 
-        console.log(`[partner-weekly-payouts] Contrato ${contract.id}: Calculado=${calculatedAmount.toFixed(2)}, AposCaps=${amountAfterCaps.toFixed(2)}, AdCenter=${completedAdDays}/${AD_CENTER_REQUIRED_DAYS} dias (${adCenterUnlockPercentage}%), Final=${finalAmount.toFixed(2)}`)
+        console.log(`[partner-weekly-payouts] Contrato ${contract.id}: Calculado=${calculatedAmount.toFixed(2)}, AposCaps=${amountAfterCaps.toFixed(2)}, AdCenter=${completedAdDays}/${adRule.requiredDays} dias (${adCenterUnlockPercentage}%), Dispensados=${adRule.waivedDates.join(',') || 'nenhum'}, Final=${finalAmount.toFixed(2)}`)
 
         if (finalAmount <= 0) {
           console.log(`[partner-weekly-payouts] Contrato ${contract.id} já atingiu teto total. Fechando.`)
