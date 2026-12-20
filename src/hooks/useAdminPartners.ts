@@ -1198,22 +1198,8 @@ export const useAdminPartners = () => {
 
       if (wError) throw wError;
 
-      // Audit log
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('full_name')
-        .eq('user_id', user.id)
-        .maybeSingle();
-
-      await supabase.from('admin_audit_log').insert({
-        admin_user_id: user.id,
-        admin_name: profile?.full_name || 'Admin',
-        action_type: 'MANUAL_WITHDRAWAL_PAYMENT',
-        target_type: 'partner_withdrawal',
-        target_id: withdrawalId,
-        description: `Pagamento manual confirmado: R$ ${withdrawal.amount.toFixed(2)} para ${withdrawal.user_name || 'parceiro'}`,
-        new_values: { status: 'PAID', paid_via: 'manual', amount: withdrawal.amount }
-      });
+      // O registro de auditoria é gravado pelo banco na mesma operação
+      // (trg_withdrawal_audit_manual_paid); a tela não grava um segundo registro.
 
       toast({
         title: "Pagamento confirmado ✅",

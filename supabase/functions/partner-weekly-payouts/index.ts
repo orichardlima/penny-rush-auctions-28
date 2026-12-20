@@ -236,6 +236,22 @@ Deno.serve(async (req) => {
 
     console.log(`[partner-weekly-payouts] ${contracts.length} contratos ativos encontrados.`)
 
+    // Titulares: contrato sem cadastro de titular ou com conta bloqueada não recebe repasse.
+    // Se a leitura falhar, o fechamento é interrompido em vez de pagar sem conferir.
+    const ownerIds = [...new Set((contracts as Contract[]).map(c => c.user_id).filter(Boolean))]
+    const ownerBlocked = new Map<string, boolean>()
+    for (let i = 0; i < ownerIds.length; i += 200) {
+      const { data: owners, error: ownersError } = await supabase
+        .from('profiles')
+        .select('user_id, is_blocked')
+        .in('user_id', ownerIds.slice(i, i + 200))
+      if (ownersError) {
+        console.error('[partner-weekly-payouts] Erro ao buscar titulares:', ownersError)
+        throw ownersError
+      }
+      owners?.forEach(o => ownerBlocked.set(o.user_id, o.is_blocked === true))
+    }
+
     // Buscar configuração de rendimentos diários da semana
     const { data: dailyRevenues, error: revenueError } = await supabase
       .from('daily_revenue_config')
@@ -284,6 +300,18 @@ Deno.serve(async (req) => {
           plan_name: contract.plan_name,
           status: 'skipped',
           reason: 'Contrato demo (sem repasses)'
+        })
+        continue
+      }
+
+      const ownerState = ownerBlocked.get(contract.user_id)
+      if (ownerState === undefined || ownerState === true) {
+        results.push({
+          contract_id: contract.id,
+          user_id: contract.user_id,
+          plan_name: contract.plan_name,
+          status: 'skipped',
+          reason: ownerState === undefined ? 'Contrato sem cadastro de titular' : 'Conta do titular bloqueada'
         })
         continue
       }

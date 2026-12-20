@@ -1,3 +1,15 @@
+# Retomada de saques e fechamentos — 20/12
+- [x] Conferências antes de religar: 8 da restauração e 12 de acesso/saques, todas ok; nenhuma semana sem fechamento; sem repasse gravado para 14–20/12; zero sessões em contas bloqueadas.
+- [x] Simulação da semana 14–20/12 (planilha em Arquivos): 57 contratos, 3 sem titular ficam fora; R$ 21.999,44 a 100%, R$ 8.799,72 a 40%; pela regra atual R$ 11.109,72 se os 6 em dia confirmarem em 20/12.
+- [x] Fechamento semanal passa a pular contrato sem cadastro de titular ou de conta bloqueada; teste com bilhete fora de hora recusado (400) e sem autorização 401.
+- [x] Agendamento `partner-weekly-payouts` religado (domingo 23:05 Brasília), com auditoria.
+- [ ] Decisão do Richard (cartão): faltas de divulgação em 17–19/12 — manter 40% (em uso) ou desconsiderar só nesta semana (13 parceiros, até R$ 1.319,88).
+- [ ] Depois do fechamento de domingo: conferir um repasse por contrato e totais contra a simulação; se o agendamento falhar por "job startup timeout", rodar o fechamento manual da semana 2026-12-14.
+- [ ] Religar carreira/expansão (7 agendamentos) e desempenho (1) depois da conferência; antes, simular e deixar fora os 1.000 pontos de carreira do ataque (contrato `f02ddc7a`).
+- [ ] Religar saques gerais (`withdrawals_enabled`) na segunda 21/12 após conferência dos saldos — precisa do Richard chamar antes das 8h.
+- [ ] Richard confirmar se a conta "Teste de Saldo 2" (Diamond R$ 25.000, R$ 3.905 recebidos, nunca sacou) deve continuar recebendo repasse.
+- [ ] Alerta de chave PIX repetida fica só registrado no banco; não há tela nem retenção automática do saque.
+
 # Reabertura das funções administrativas — 19/12
 - [x] Richard autorizou todas as funções administrativas travadas pelo incidente; manter MFA, permissões existentes, contas bloqueadas e evidências.
 - [x] Sete funções implantadas; sete chamadas com identidade inválida recusadas (401), troca de senha sem autorização também 401. Nenhuma senha de cliente alterada, conta excluída ou transferência enviada nos testes.
@@ -27,7 +39,7 @@
 - [x] Encerradas as 72 sessões das quatro contas de teste; zero sessões e renovações ativas restantes, 72 registros preservados em admin_audit_log; i70692 test bloqueada, demais já bloqueadas. Sessões de terceiros e saldos preservados.
 - [ ] Decisão do Richard: anular os 1.000 pontos de carreira criados no ataque para Abraão Resende (contrato `f02ddc7a`), mantidos por engano na restauração.
 - [ ] Decisão do Richard: destino dos 5 contratos sem titular (3 são de cadastros antigos de Edjavan Leandro e Abraão Resende); voltam a receber repasse quando os fechamentos semanais forem religados.
-- [ ] Plano de proteção de saques (8 medidas) aguardando autorização; nada implementado.
+- [x] Proteções mínimas dos saques aplicadas em 20/12 (4 das 8): conta bloqueada/sem titular não saca, recebedor fixo após o pedido, alerta de chave PIX repetida, auditoria da marcação manual gravada pelo banco. Demais medidas opcionais.
 
 # Restauração do incidente — 18/12
 - [x] Autorização expressa do Richard (18/12 00:50); cópia integral do estado anterior em `restore_20261218`; simulação e aplicação em operação única com conferências.
@@ -38,7 +50,7 @@
 - [ ] Decisão do Richard: 5 contratos ativos cujo titular não tem mais conta (3 devolvidos na restauração, 2 anteriores).
 - [ ] Richard conferir backups/PITR no painel do Supabase e o extrato do gateway para os 2 saques de afiliado do invasor (R$ 146).
 - [ ] Conferir o painel administrativo na tela (sem NaN% e sem valores trilionários) — exige o autenticador do Richard; conferido só nos dados.
-- [ ] Fechamentos semanais (repasses, carreira, desempenho) pausados; próximo seria 21/12 — religar só com autorização do Richard, junto com saques e funções travadas.
+- [x] Fechamento semanal de repasses religado em 20/12 (plano de retomada aprovado); carreira/expansão e desempenho seguem pausados até a conferência do fechamento.
 
 # Verificação final da contenção — 18/12
 - [x] Auditar uma a uma as 24 funções de visitantes e as 114 de contas cadastradas; 3 brechas fechadas (liquidação de pontos, contratos indicados, situação de contrato); tabelas novas fechadas por padrão; testes simulados aprovados.
