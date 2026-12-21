@@ -6,7 +6,7 @@
 - [x] Richard autorizou desconsiderar faltas em 17–19/12 somente na semana 14–20/12; fechamento exige 14, 15, 16 e 20/12, sem criar confirmações fictícias. Testes cobrem a exceção e semanas normais.
 - [ ] Depois do fechamento de domingo: conferir um repasse por contrato e totais contra a simulação; se o agendamento falhar por "job startup timeout", rodar o fechamento manual da semana 2026-12-14.
 - [ ] Religar carreira/expansão (7 agendamentos) e desempenho (1) depois da conferência; antes, simular e deixar fora os 1.000 pontos de carreira do ataque (contrato `f02ddc7a`).
-- [ ] Religar saques gerais (`withdrawals_enabled`) na segunda 21/12 após conferência dos saldos — precisa do Richard chamar antes das 8h.
+- [x] Religar saques gerais (`withdrawals_enabled=true`) em 21/12 12:06 Brasília, com autorização do Richard. Teste desfeito: pedido de R$ 100 → taxa R$ 5 → líquido R$ 95, reserva de repasse correta, zero resíduo (0 saques, 0 reservas, 0 movimentos de carteira, 0 alertas); conta bloqueada recusada. Pagamento continua manual e aprovado pelo administrador.
 - [ ] Richard confirmar se a conta "Teste de Saldo 2" (Diamond R$ 25.000, R$ 3.905 recebidos, nunca sacou) deve continuar recebendo repasse.
 - [ ] Alerta de chave PIX repetida fica só registrado no banco; não há tela nem retenção automática do saque.
 
@@ -251,7 +251,7 @@
 - [ ] Aguardando Richard: conferir extrato VeoPag; dizer se foi teste contratado; confirmar se os acessos de Camaçari (Mac) e Salvador (iPad) são dele; verificar onde as senhas estavam guardadas
 - [ ] Restaurar 71 contratos reais, cancelar repasses/saques/bônus falsos, zerar lances sem pagamento (só depois da troca de senha)
 - [ ] Avisar os 126 clientes cujas contas foram acessadas e forçar nova senha
-- [ ] Reativar funções (INCIDENT_LOCK=false) e saques (`withdrawals_enabled`) após a restauração
+- [x] Reativar funções (INCIDENT_LOCK=false em 19/12) e saques (`withdrawals_enabled=true` em 21/12 12:06 Brasília), ambos com autorização expressa do Richard
 - [x] Verificação em duas etapas (18/12 01:32 UTC): permissões de administrador e diretor financeiro exigem código do autenticador no banco (ponto central + 19 regras e 5 funções que conferiam por fora) e em 11 funções; tela de configuração/código nas rotas do painel; 6 testes e fluxo no navegador com dados fictícios aprovados
 - [ ] Publicar o site para a tela de verificação em duas etapas chegar ao showdelances.com — depende de autorização do Richard (publica junto os ajustes de acessibilidade pendentes)
 - [ ] Richard configurar o autenticador na conta Administrador; conferir depois que há um único autenticador confirmado — não foi possível testar a configuração real sem a sessão dele
