@@ -2,7 +2,10 @@ import React from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Trophy, Clock, Target, TrendingUp, Calendar, User, Settings, UserCheck, Link2, Phone, MapPin, IdCard } from 'lucide-react';
+import { Trophy, Clock, Target, TrendingUp, Calendar, User, Settings, UserCheck, Link2, Phone, MapPin, IdCard, Copy, ExternalLink } from 'lucide-react';
+import { toast } from 'sonner';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { formatCNPJ, formatCPF, formatPhone } from '@/utils/validators';
 import { useUserAnalytics } from '@/hooks/useUserAnalytics';
 import { useAuth } from '@/contexts/AuthContext';
@@ -29,17 +32,32 @@ const UserProfileCard: React.FC<UserProfileCardProps> = ({
   const { profile } = useAuth();
   const isAdmin = profile?.is_admin;
 
-  const { data: partnerContract } = useQuery({
+  const { data: partnerContract, isLoading: partnerContractLoading } = useQuery({
     queryKey: ['user-partner-contract', userId],
     queryFn: async () => {
       const { data } = await supabase
         .from('partner_contracts')
-        .select('plan_name, is_demo, cotas, status')
+        .select('plan_name, is_demo, cotas, status, referral_code')
         .eq('user_id', userId)
         .eq('status', 'ACTIVE')
         .maybeSingle();
       return data;
     },
+  });
+
+  const { data: affiliate, isLoading: affiliateLoading } = useQuery({
+    queryKey: ['user-affiliate-link', userId],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('affiliates')
+        .select('affiliate_code')
+        .eq('user_id', userId)
+        .maybeSingle();
+
+      if (error) throw error;
+      return data;
+    },
+    enabled: !!isAdmin,
   });
 
   const { data: contactInfo } = useQuery({
@@ -227,6 +245,22 @@ const UserProfileCard: React.FC<UserProfileCardProps> = ({
     ? (analytics.auctions_won / analytics.auctions_participated * 100) 
     : 0;
 
+  const affiliateLink = affiliate?.affiliate_code
+    ? `${window.location.origin}/?ref=${affiliate.affiliate_code}`
+    : null;
+  const partnerReferralLink = partnerContract?.referral_code
+    ? `${window.location.origin}/parceiro?ref=${partnerContract.referral_code}`
+    : null;
+
+  const copyReferralLink = async (link: string, label: string) => {
+    try {
+      await navigator.clipboard.writeText(link);
+      toast.success(`${label} copiado!`);
+    } catch {
+      toast.error(`Não foi possível copiar o ${label.toLowerCase()}.`);
+    }
+  };
+
   return (
     <Card>
       <CardHeader>
@@ -372,6 +406,74 @@ const UserProfileCard: React.FC<UserProfileCardProps> = ({
           </div>
         )}
 
+        {/* Links de indicação - Visíveis apenas para admins */}
+        {isAdmin && (
+          <div className="p-4 bg-muted/30 border border-border rounded-lg space-y-4" role="group" aria-labelledby={`referral-links-${userId}`}>
+            <h5 id={`referral-links-${userId}`} className="font-medium text-sm flex items-center gap-2 text-muted-foreground">
+              <Link2 className="h-4 w-4" />
+              Links de indicação
+            </h5>
+            {affiliateLoading || partnerContractLoading ? (
+              <p className="text-sm text-muted-foreground">Carregando links...</p>
+            ) : (
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <p className="text-sm font-medium">Link de afiliado</p>
+                  {affiliateLink ? (
+                    <div className="flex gap-2">
+                      <Input aria-label="Link de afiliado" value={affiliateLink} readOnly className="font-mono text-xs" />
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon"
+                        className="shrink-0"
+                        aria-label="Copiar link de afiliado"
+                        title="Copiar link de afiliado"
+                        onClick={() => copyReferralLink(affiliateLink, 'Link de afiliado')}
+                      >
+                        <Copy className="h-4 w-4" />
+                      </Button>
+                      <Button type="button" variant="outline" size="icon" className="shrink-0" asChild>
+                        <a href={affiliateLink} target="_blank" rel="noopener noreferrer" aria-label="Abrir link de afiliado" title="Abrir link de afiliado">
+                          <ExternalLink className="h-4 w-4" />
+                        </a>
+                      </Button>
+                    </div>
+                  ) : (
+                    <p className="text-sm text-muted-foreground">Este usuário ainda não possui conta de afiliado.</p>
+                  )}
+                </div>
+
+                <div className="space-y-2">
+                  <p className="text-sm font-medium">Link para indicar parceiros</p>
+                  {partnerReferralLink ? (
+                    <div className="flex gap-2">
+                      <Input aria-label="Link para indicar parceiros" value={partnerReferralLink} readOnly className="font-mono text-xs" />
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon"
+                        className="shrink-0"
+                        aria-label="Copiar link para indicar parceiros"
+                        title="Copiar link para indicar parceiros"
+                        onClick={() => copyReferralLink(partnerReferralLink, 'Link para indicar parceiros')}
+                      >
+                        <Copy className="h-4 w-4" />
+                      </Button>
+                      <Button type="button" variant="outline" size="icon" className="shrink-0" asChild>
+                        <a href={partnerReferralLink} target="_blank" rel="noopener noreferrer" aria-label="Abrir link para indicar parceiros" title="Abrir link para indicar parceiros">
+                          <ExternalLink className="h-4 w-4" />
+                        </a>
+                      </Button>
+                    </div>
+                  ) : (
+                    <p className="text-sm text-muted-foreground">Disponível quando houver um contrato de parceiro ativo.</p>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="text-center p-3 bg-primary/5 rounded-lg">
