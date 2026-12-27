@@ -177,7 +177,7 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     const emailResponse = await resend.emails.send({
-      from: "Leilões <noreply@resend.dev>",
+      from: "Show de Lances <contato@showdelances.com>",
       to: [to],
       subject,
       html,
