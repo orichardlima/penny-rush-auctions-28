@@ -54,7 +54,7 @@ const Auth = () => {
   const [birthMonth, setBirthMonth] = useState('');
   const [birthYear, setBirthYear] = useState('');
   
-  const { signIn, signUp, signInWithGoogle, user, resetPassword } = useAuth();
+  const { signIn, signUp, signInWithGoogle, user, resetPassword, signOut } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -63,6 +63,31 @@ const Auth = () => {
   // Determinar tab padrão baseado no parâmetro da URL
   const defaultTab = searchParams.get('tab') === 'signup' ? 'signup' : 'signin';
   const [activeTab, setActiveTab] = useState<string>(defaultTab);
+
+  // O link do e-mail de confirmação chega com ?confirmada=1
+  const [contaConfirmada, setContaConfirmada] = useState(false);
+  const avisoConfirmacaoExibido = useRef(false);
+  const sessaoConfirmadaEncerrada = useRef(false);
+
+  useEffect(() => {
+    if (searchParams.get('confirmada') !== '1') return;
+    setContaConfirmada(true);
+    setActiveTab('signin');
+    if (!avisoConfirmacaoExibido.current) {
+      avisoConfirmacaoExibido.current = true;
+      toast({
+        title: 'Cadastro confirmado!',
+        description: 'Sua conta é válida. Faça login para continuar.',
+      });
+    }
+  }, [searchParams, toast]);
+
+  // A confirmação assina a conta automaticamente; voltamos à tela de login
+  useEffect(() => {
+    if (!contaConfirmada || !user || sessaoConfirmadaEncerrada.current) return;
+    sessaoConfirmadaEncerrada.current = true;
+    void signOut();
+  }, [contaConfirmada, user, signOut]);
 
   // Buscar nome do parceiro indicador quando tiver ref na URL
   useEffect(() => {
@@ -109,10 +134,11 @@ const Auth = () => {
   }, [searchParams]);
 
   useEffect(() => {
+    if (contaConfirmada) return;
     if (user) {
       navigate(redirectUrl);
     }
-  }, [user, navigate, redirectUrl]);
+  }, [user, navigate, redirectUrl, contaConfirmada]);
 
   // Debounced validation
   const debounceTimeout = React.useRef<NodeJS.Timeout>();
@@ -517,6 +543,14 @@ const Auth = () => {
           </p>
         </CardHeader>
         <CardContent>
+          {contaConfirmada && (
+            <div
+              role="status"
+              className="mb-4 rounded-md border border-primary/30 bg-primary/10 px-4 py-3 text-sm text-foreground"
+            >
+              Cadastro confirmado com sucesso. Sua conta é válida — faça login para continuar.
+            </div>
+          )}
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger value="signin">Entrar</TabsTrigger>

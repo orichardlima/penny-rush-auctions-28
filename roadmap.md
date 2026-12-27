@@ -257,3 +257,9 @@
 - [ ] Richard configurar o autenticador na conta Administrador; conferir depois que há um único autenticador confirmado — não foi possível testar a configuração real sem a sessão dele
 - [ ] Alerta de valores financeiros fora do padrão
 - [x] 18/12 16:44 UTC (somente leitura): 3 novas contas de teste criadas hoje pelo mesmo padrão do ataque — `i7132probe2udf2a1romlg@gmail.com` (07:28:57, novo login 07:49:03), `i7145probe1797579007@euploading.com` (07:30:12), `i7139probexz77bdj2of7j@gmail.com` (07:31:22). Todas com telefone falso 11987654321, CEP 01001000 e nascimento em 1990-05; nenhuma bloqueada, nenhuma banida, 4 tokens de renovação ainda válidos. Zero contratos, lances, saques, carteiras de pontos, resgates, cobranças PIX e notificações. Nenhuma ação administrativa desde 05:10:57 UTC. `INCIDENT_LOCK=true`, `withdrawals_enabled=false`, 135 contas banidas com zero sessões e zero tokens, evidências intactas. Bloqueio autorizado no plano e concluído: zero sessões e tokens nas 3 contas.
+
+# E-mail de confirmação de cadastro — 27/12
+- [x] Link de confirmação passa a levar à tela de login com aviso de conta válida (testado na prévia).
+- [ ] Richard: verificar showdelances.com na Resend e configurar SMTP no Supabase (host smtp.resend.com, porta 465, usuário resend, senha = chave re_..., remetente no domínio verificado).
+- [ ] Richard: adicionar https://showdelances.com/auth em Authentication → URL Configuration → Redirect URLs.
+- [ ] Após o domínio verificado: trocar o remetente do e-mail de boas-vindas (hoje noreply@resend.dev) com autorização do Richard.
