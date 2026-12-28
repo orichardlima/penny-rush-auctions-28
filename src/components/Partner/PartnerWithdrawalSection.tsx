@@ -598,7 +598,7 @@ const PartnerWithdrawalSection: React.FC<PartnerWithdrawalSectionProps> = ({ con
                   <TableHead>Valor Bruto</TableHead>
 
                   <TableHead>Taxa</TableHead>
-                  <TableHead>Líquido (recebido)</TableHead>
+                  <TableHead>Valor Líquido Registrado</TableHead>
                   <TableHead>PIX</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead>Observação</TableHead>
@@ -636,7 +636,7 @@ const PartnerWithdrawalSection: React.FC<PartnerWithdrawalSectionProps> = ({ con
                       <TableCell>{getStatusBadge(withdrawal.status)}</TableCell>
                       <TableCell className="text-sm">
                         {withdrawal.status === 'PAID' && withdrawal.paid_at && (
-                          <span className="text-green-600">Pago em {formatDate(withdrawal.paid_at)}</span>
+                          <span className="text-green-600">Marcado como pago em {formatDate(withdrawal.paid_at)}</span>
                         )}
                         {withdrawal.status === 'REJECTED' && withdrawal.rejection_reason && (
                           <span className="text-red-600">{withdrawal.rejection_reason}</span>

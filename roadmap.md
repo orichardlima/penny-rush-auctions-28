@@ -1,3 +1,8 @@
+# Separação entre créditos e saques — 28/12
+- [x] Acumulado renomeado para “Créditos Acumulados no Contrato”; progresso, repasses e histórico usam crédito/registro, sem alterar cálculos.
+- [x] Novo cartão “Saques Marcados como Pagos” mostra bruto, quantidade e líquido dos saques PAID, com aviso de que não comprova recebimento bancário; não usa `total_withdrawn`.
+- [x] Quatro testes aprovados; compilação OK; tela conferida em computador e celular com dados simulados e sem escrita real. Não publicado.
+
 # Retomada de saques e fechamentos — 20/12
 - [x] Conferências antes de religar: 8 da restauração e 12 de acesso/saques, todas ok; nenhuma semana sem fechamento; sem repasse gravado para 14–20/12; zero sessões em contas bloqueadas.
 - [x] Simulação da semana 14–20/12 (planilha em Arquivos): 57 contratos, 3 sem titular ficam fora; R$ 21.999,44 a 100%, R$ 8.799,72 a 40%; pela regra atual R$ 11.109,72 se os 6 em dia confirmarem em 20/12.
