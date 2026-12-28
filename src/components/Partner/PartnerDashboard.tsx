@@ -863,9 +863,6 @@ const PartnerDashboard: React.FC<PartnerDashboardProps> = ({ preselectedPlanId }
                   ? 'Não foi possível carregar os saques.'
                   : `${paidWithdrawalTotals?.count ?? 0} ${(paidWithdrawalTotals?.count ?? 0) === 1 ? 'saque' : 'saques'} • líquido registrado ${formatPrice(paidWithdrawalTotals?.net ?? 0)}`}
             </p>
-            <p className="text-xs text-muted-foreground mt-1">
-              Registro na plataforma; não comprova recebimento bancário.
-            </p>
           </CardContent>
         </Card>
 
