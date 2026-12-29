@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { FunctionsHttpError } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
+import { purchaseErrorMessage, SESSION_EXPIRED_PURCHASE_MESSAGE } from '@/lib/purchaseErrors';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import { getReferralCode } from '@/hooks/useReferralTracking';
@@ -52,6 +54,12 @@ export const usePurchaseProcessor = () => {
       // 2. Capturar código de referral se existir
       const referralCode = getReferralCode();
 
+      // O PIX só é gerado para uma sessão válida; sem ela, pedir novo login
+      const { data: { session: currentSession } } = await supabase.auth.getSession();
+      if (!currentSession) {
+        throw new Error(SESSION_EXPIRED_PURCHASE_MESSAGE);
+      }
+
       // 3. Criar pagamento via Asaas
       const { data: paymentResponse, error: paymentError } = await supabase.functions.invoke('veopag-payment', {
         body: {
@@ -65,7 +73,15 @@ export const usePurchaseProcessor = () => {
       });
 
       if (paymentError || !paymentResponse) {
-        throw new Error(paymentResponse?.error || 'Erro ao gerar pagamento PIX');
+        let serverMessage: string | undefined = paymentResponse?.error;
+        if (paymentError instanceof FunctionsHttpError) {
+          try {
+            serverMessage = (await paymentError.context.json())?.error;
+          } catch {
+            // resposta sem corpo legível: mantém a mensagem genérica
+          }
+        }
+        throw new Error(purchaseErrorMessage(serverMessage));
       }
 
       toast({
