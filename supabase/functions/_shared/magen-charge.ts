@@ -12,7 +12,11 @@ export async function prepareMagenCharge(sb: any, reference: string, amount: num
   if (!profile?.profile_complete || profile.is_blocked || (cpf.length !== 11 && cpf.length !== 14)) throw new Error('Perfil incompleto ou bloqueado');
   const [type, id, target] = reference.split(':');
   let snapshot: Record<string, unknown>; let expected: number;
-  if (['upgrade','cotas-upgrade','regularize'].includes(type)) {
+  if (type === 'plan-addition') {
+    const {data: a} = await sb.from('partner_plan_additions').select('*').eq('id',id).eq('user_id',userId).single();
+    if (!a || a.status !== 'pending') throw new Error('Adicional inválido');
+    expected = Number(a.amount); snapshot = {type:'plan_addition',entity_id:a.id};
+  } else if (['upgrade','cotas-upgrade','regularize'].includes(type)) {
     const { data: c } = await sb.from('partner_contracts').select('*').eq('id', id).eq('user_id', userId).single();
     if (!c || c.status !== 'ACTIVE') throw new Error('Contrato inválido');
     if (type === 'regularize') {
@@ -25,11 +29,12 @@ export async function prepareMagenCharge(sb: any, reference: string, amount: num
       if (!plan) throw new Error('Plano inválido');
       const cotas = type === 'upgrade' ? 1 : Number(target);
       if (!Number.isInteger(cotas) || cotas < 1 || cotas > plan.max_cotas || (type === 'cotas-upgrade' && cotas <= c.cotas)) throw new Error('Cotas inválidas');
-      const newAporte = Number(plan.aporte_value) * cotas;
+      const newAporte = Number(plan.aporte_value) * cotas + Number(c.additional_aporte || 0);
+      if (newAporte > Number(plan.aporte_value) * Number(plan.max_cotas || 1)) throw new Error('Máximo financeiro do plano atingido');
       expected = newAporte - Number(c.aporte_value);
       snapshot = { type, entity_id: id, previous_plan_name: c.plan_name, previous_cotas: c.cotas, previous_aporte: c.aporte_value,
-        new_plan_name: plan.name, new_cotas: cotas, new_aporte: newAporte, new_weekly_cap: Number(plan.weekly_cap)*cotas,
-        new_total_cap: type === 'cotas-upgrade' ? Number(c.total_cap) + Number(plan.total_cap)*(cotas - Number(c.cotas)) : Number(plan.total_cap)*cotas, new_bonus_bids: Number(plan.bonus_bids || 0)*cotas };
+        new_plan_name: plan.name, new_cotas: cotas, new_aporte: newAporte, new_weekly_cap: Number(plan.weekly_cap)*cotas + Number(c.additional_weekly_cap || 0),
+        new_total_cap: type === 'cotas-upgrade' ? Number(c.total_cap) + Number(plan.total_cap)*(cotas - Number(c.cotas)) : Number(plan.total_cap)*cotas + Number(c.additional_total_cap || 0), new_bonus_bids: Number(plan.bonus_bids || 0)*cotas + Math.floor(Number(c.additional_bonus_bids || 0)) };
     }
   } else if (type === 'credit') {
     const { data: d } = await sb.from('partner_credit_debts').select('*').eq('id', id).eq('user_id', userId).single();

@@ -54,7 +54,7 @@ const PartnerUpgradeDialog: React.FC<PartnerUpgradeDialogProps> = ({
   };
 
   const currentPlan = plans.find(p => p.name === contract.plan_name);
-  const availableUpgrades = plans.filter(p => p.aporte_value > contract.aporte_value);
+  const availableUpgrades = plans.filter(p => p.aporte_value > contract.aporte_value - (contract.additional_aporte || 0));
   const maxCotas = currentPlan?.max_cotas || 1;
   const canUpgradeCotas = contract.cotas < maxCotas;
 
@@ -181,9 +181,10 @@ const PartnerUpgradeDialog: React.FC<PartnerUpgradeDialogProps> = ({
                     const newCotas = contract.cotas + i + 1;
                     const cotasDiff = newCotas - contract.cotas;
                     const unitAporte = currentPlan!.aporte_value;
+                    if (unitAporte * newCotas + (contract.additional_aporte || 0) > unitAporte * maxCotas) return null;
                     const difference = unitAporte * cotasDiff;
-                    const newTotalCap = currentPlan!.total_cap * newCotas;
-                    const newWeeklyCap = currentPlan!.weekly_cap * newCotas;
+                    const newTotalCap = contract.total_cap + currentPlan!.total_cap * cotasDiff;
+                    const newWeeklyCap = currentPlan!.weekly_cap * newCotas + (contract.additional_weekly_cap || 0);
 
                     return (
                       <Card 
@@ -242,8 +243,8 @@ const PartnerUpgradeDialog: React.FC<PartnerUpgradeDialogProps> = ({
                 <div className="space-y-3">
                   <p className="text-sm font-medium">Escolha o novo plano:</p>
                   {availableUpgrades.map((plan) => {
-                    const difference = plan.aporte_value - contract.aporte_value;
-                    const newRemaining = plan.total_cap - contract.total_received;
+                    const difference = plan.aporte_value - (contract.aporte_value - (contract.additional_aporte || 0));
+                    const newRemaining = plan.total_cap + (contract.additional_total_cap || 0) - contract.total_received;
 
                     return (
                       <Card 
@@ -330,19 +331,19 @@ const PartnerUpgradeDialog: React.FC<PartnerUpgradeDialogProps> = ({
                       </div>
                       <div className="flex justify-between text-sm">
                         <span>Novo aporte total:</span>
-                        <span>{formatPrice(currentPlan.aporte_value * selectedCotas)}</span>
+                        <span>{formatPrice(currentPlan.aporte_value * selectedCotas + (contract.additional_aporte || 0))}</span>
                       </div>
                       <div className="flex justify-between text-sm">
                         <span>Novo teto total:</span>
-                        <span>{formatPrice(currentPlan.total_cap * selectedCotas)}</span>
+                        <span>{formatPrice(contract.total_cap + currentPlan.total_cap * (selectedCotas - contract.cotas))}</span>
                       </div>
                       <div className="flex justify-between text-sm">
                         <span>Novo limite semanal:</span>
-                        <span>{formatPrice(currentPlan.weekly_cap * selectedCotas)}</span>
+                        <span>{formatPrice(currentPlan.weekly_cap * selectedCotas + (contract.additional_weekly_cap || 0))}</span>
                       </div>
                       <div className="flex justify-between text-sm font-medium border-t pt-2">
                         <span>Novo restante até o teto:</span>
-                        <span className="text-green-600">{formatPrice(currentPlan.total_cap * selectedCotas - contract.total_received)}</span>
+                        <span className="text-green-600">{formatPrice(contract.total_cap + currentPlan.total_cap * (selectedCotas - contract.cotas) - contract.total_received)}</span>
                       </div>
                     </>
                   )}
@@ -351,7 +352,7 @@ const PartnerUpgradeDialog: React.FC<PartnerUpgradeDialogProps> = ({
                       <div className="flex justify-between text-sm">
                         <span>Diferença a pagar via PIX:</span>
                         <span className="font-bold text-lg text-purple-600">
-                          {formatPrice(selectedPlan.aporte_value - contract.aporte_value)}
+                          {formatPrice(selectedPlan.aporte_value - (contract.aporte_value - (contract.additional_aporte || 0)))}
                         </span>
                       </div>
                       <div className="flex justify-between text-sm">
@@ -360,15 +361,15 @@ const PartnerUpgradeDialog: React.FC<PartnerUpgradeDialogProps> = ({
                       </div>
                       <div className="flex justify-between text-sm">
                         <span>Novo teto total:</span>
-                        <span>{formatPrice(selectedPlan.total_cap)}</span>
+                        <span>{formatPrice(selectedPlan.total_cap + (contract.additional_total_cap || 0))}</span>
                       </div>
                       <div className="flex justify-between text-sm">
                         <span>Novo limite semanal:</span>
-                        <span>{formatPrice(selectedPlan.weekly_cap)}</span>
+                        <span>{formatPrice(selectedPlan.weekly_cap + (contract.additional_weekly_cap || 0))}</span>
                       </div>
                       <div className="flex justify-between text-sm font-medium border-t pt-2">
                         <span>Novo restante até o teto:</span>
-                        <span className="text-green-600">{formatPrice(selectedPlan.total_cap - contract.total_received)}</span>
+                        <span className="text-green-600">{formatPrice(selectedPlan.total_cap + (contract.additional_total_cap || 0) - contract.total_received)}</span>
                       </div>
                     </>
                   )}

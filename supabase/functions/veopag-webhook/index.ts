@@ -96,6 +96,16 @@ serve(async (req) => {
       return new Response(JSON.stringify({ error: 'unauthorized' }), { status: 401, headers: corsHeaders })
     }
 
+    // Plan additions register confirmation and contract effects together, after signature verification.
+    if (String(external_id).startsWith('plan-addition:')) {
+      if (!isApproved) return new Response('OK', {headers:corsHeaders});
+      const id = String(external_id).slice('plan-addition:'.length);
+      if (!/^[0-9a-f-]{36}$/i.test(id) || !transaction_id || !Number.isFinite(Number(amount))) return new Response('Invalid addition payment', {status:400,headers:corsHeaders});
+      const {data:r} = await supabase.from('partner_plan_additions').select('snapshot').eq('id',id).single();
+      const {error} = await supabase.rpc('partner_apply_plan_addition',{p_addition_id:id,p_provider:'veopag',p_tx_id:String(transaction_id),p_amount:Number(amount),p_cpf:r?.snapshot?.payer_cpf});
+      return new Response(error ? 'Addition requires review' : 'OK', {status:error ? 409 : 200,headers:corsHeaders});
+    }
+
     // 🔁 Anti-reuso: cada transação do provedor confirma uma única referência.
     if (isApproved) {
       const txKey = String(transaction_id || external_id)
@@ -598,11 +608,11 @@ async function processCotasUpgradePayment(supabase: any, isApproved: boolean, is
 
     const cotasDiff = newCotas - contract.cotas
     const differencePaid = currentPlan.aporte_value * cotasDiff
-    const newAporteValue = currentPlan.aporte_value * newCotas
+    const newAporteValue = currentPlan.aporte_value * newCotas + Number(contract.additional_aporte || 0)
     // Preserva o teto já contratado; só as cotas novas usam o teto atual do plano
     const newTotalCap = Number(contract.total_cap) + Number(currentPlan.total_cap) * cotasDiff
-    const newWeeklyCap = currentPlan.weekly_cap * newCotas
-    const newBonusBids = currentPlan.bonus_bids * newCotas
+    const newWeeklyCap = currentPlan.weekly_cap * newCotas + Number(contract.additional_weekly_cap || 0)
+    const newBonusBids = currentPlan.bonus_bids * newCotas + Math.floor(Number(contract.additional_bonus_bids || 0))
 
     await supabase.from('partner_upgrades').insert({
       partner_contract_id: contract.id,
@@ -738,7 +748,7 @@ async function processUpgradePayment(supabase: any, isApproved: boolean, isRejec
   if (isApproved) {
     console.log('✅ Upgrade payment approved')
 
-    const differencePaid = newPlan.aporte_value - contract.aporte_value
+    const differencePaid = newPlan.aporte_value - (contract.aporte_value - Number(contract.additional_aporte || 0))
 
     await supabase.from('partner_upgrades').insert({
       partner_contract_id: contract.id,
@@ -747,9 +757,9 @@ async function processUpgradePayment(supabase: any, isApproved: boolean, isRejec
       previous_weekly_cap: contract.weekly_cap,
       previous_total_cap: contract.total_cap,
       new_plan_name: newPlan.name,
-      new_aporte_value: newPlan.aporte_value,
-      new_weekly_cap: newPlan.weekly_cap,
-      new_total_cap: newPlan.total_cap,
+      new_aporte_value: newPlan.aporte_value + Number(contract.additional_aporte || 0),
+      new_weekly_cap: newPlan.weekly_cap + Number(contract.additional_weekly_cap || 0),
+      new_total_cap: newPlan.total_cap + Number(contract.additional_total_cap || 0),
       total_received_at_upgrade: contract.total_received,
       difference_paid: differencePaid,
       notes: `VeoPag TX: ${transactionId}`
@@ -759,9 +769,10 @@ async function processUpgradePayment(supabase: any, isApproved: boolean, isRejec
       .from('partner_contracts')
       .update({
         plan_name: newPlan.name,
-        aporte_value: newPlan.aporte_value,
-        weekly_cap: newPlan.weekly_cap,
-        total_cap: newPlan.total_cap,
+        cotas: 1,
+        aporte_value: newPlan.aporte_value + Number(contract.additional_aporte || 0),
+        weekly_cap: newPlan.weekly_cap + Number(contract.additional_weekly_cap || 0),
+        total_cap: newPlan.total_cap + Number(contract.additional_total_cap || 0),
         updated_at: new Date().toISOString()
       })
       .eq('id', contract.id)

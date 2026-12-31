@@ -1,6 +1,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import { sessionHasMfa } from '../_shared/mfa.ts';
 import { getAdCenterRule } from './ad-center-rule.ts';
+import { additionAccrualAdjustment } from '../_shared/partner-addition-calculation.ts';
 import { z } from 'npm:zod@3.23.8'
 
 const requestSchema = z.object({
@@ -397,8 +398,16 @@ Deno.serve(async (req) => {
           continue
         }
 
-        // 4. Calcular valor do repasse baseado no aporte
-        const calculatedAmount = (contract.aporte_value * totalPercentage) / 100
+        // Additional plans start on their confirmation calendar day, never on earlier days.
+        const {data: additions, error: additionsError} = await supabase.from('partner_plan_additions')
+          .select('amount,confirmed_at').eq('partner_contract_id',contract.id).eq('status','completed');
+        if (additionsError) throw additionsError;
+        const priorDaysAdjustment = eligibleDates.reduce((sum, dateStr) => {
+          const percentage = hasOverride ? Number(overridePercentage)/7 : Number(revenueByDate.get(dateStr)?.percentage || 0);
+          return sum + additionAccrualAdjustment(additions || [], dateStr, percentage);
+        },0);
+        // Preserve all other closing modes and the existing weekly/total caps.
+        const calculatedAmount = Math.max(0, (contract.aporte_value * totalPercentage) / 100 - priorDaysAdjustment)
         
         // 5. Verificar teto semanal
         const weeklyCapApplied = calculatedAmount > contract.weekly_cap

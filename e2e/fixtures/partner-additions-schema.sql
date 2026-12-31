@@ -1,0 +1,17 @@
+CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role;
+CREATE SCHEMA auth;
+CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql AS $$ SELECT null::uuid $$;
+CREATE FUNCTION public._request_role() RETURNS text LANGUAGE sql AS $$ SELECT coalesce(current_setting('test.role',true),'service_role') $$;
+CREATE FUNCTION public.update_updated_at_column() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN NEW.updated_at=now(); RETURN NEW; END $$;
+CREATE FUNCTION public.add_business_days(t timestamptz,n integer) RETURNS timestamptz LANGUAGE sql AS $$ SELECT t + n * interval '1 day' $$;
+CREATE TABLE public.profiles(user_id uuid PRIMARY KEY,cpf text,profile_complete boolean,is_blocked boolean,bids_balance integer DEFAULT 0,updated_at timestamptz);
+CREATE TABLE public.partner_plans(id uuid PRIMARY KEY,name text,aporte_value numeric,total_cap numeric,weekly_cap numeric,max_cotas integer,bonus_bids integer,is_active boolean);
+CREATE TABLE public.partner_contracts(id uuid PRIMARY KEY,user_id uuid,plan_name text,aporte_value numeric,total_cap numeric,weekly_cap numeric,cotas integer,status text,financial_status text,is_demo boolean,total_received numeric,available_balance numeric,bonus_bids_received integer,updated_at timestamptz);
+CREATE TABLE public.partner_upgrades(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),partner_contract_id uuid,previous_plan_name text,previous_aporte_value numeric,previous_weekly_cap numeric,previous_total_cap numeric,new_plan_name text,new_aporte_value numeric,new_weekly_cap numeric,new_total_cap numeric,total_received_at_upgrade numeric,difference_paid numeric,notes text,created_at timestamptz DEFAULT now());
+CREATE TABLE public.partner_level_points(plan_name text,points numeric);
+CREATE TABLE public.system_settings(setting_key text,setting_value text);
+CREATE TABLE public.partner_referral_bonuses(id uuid DEFAULT gen_random_uuid(),referrer_contract_id uuid,referred_contract_id uuid,referred_user_id uuid,aporte_value numeric,bonus_percentage numeric,bonus_value numeric,referral_level integer,status text,available_at timestamptz,suspended_expires_at timestamptz,source_event text,is_fast_start_bonus boolean DEFAULT false);
+CREATE TABLE public.payment_confirmations(id uuid DEFAULT gen_random_uuid(),provider text,external_transaction_id text,external_reference text,entity_type text,amount numeric,raw_payload jsonb,UNIQUE(provider,external_transaction_id),UNIQUE(provider,external_reference));
+CREATE TABLE public.magenpay_charges(id uuid PRIMARY KEY,tx_id text,amount numeric,payer_cpf text,user_id uuid,external_reference text,snapshot jsonb,status text,processed_at timestamptz,lease_until timestamptz,last_error text);
+CREATE TABLE public.cajupay_charges(LIKE public.magenpay_charges INCLUDING ALL);
+CREATE TABLE public.mercadopago_charges(LIKE public.magenpay_charges INCLUDING ALL);

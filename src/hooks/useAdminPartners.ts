@@ -1591,9 +1591,10 @@ export const useAdminPartners = () => {
       if (newCotas > maxCotas) throw new Error(`Máximo de ${maxCotas} cotas para este plano`);
 
       // Calculate new proportional values
-      const newAporte = plan.aporte_value * newCotas;
-      const newWeeklyCap = plan.weekly_cap * newCotas;
-      const newTotalCap = plan.total_cap * newCotas;
+      const newAporte = plan.aporte_value * newCotas + Number((contract as any).additional_aporte || 0);
+      if (newAporte > plan.aporte_value * maxCotas) throw new Error("Máximo financeiro do plano atingido");
+      const newWeeklyCap = plan.weekly_cap * newCotas + Number((contract as any).additional_weekly_cap || 0);
+      const newTotalCap = plan.total_cap * newCotas + Number((contract as any).additional_total_cap || 0);
 
       const { error } = await supabase
         .from('partner_contracts')
@@ -1634,14 +1635,16 @@ export const useAdminPartners = () => {
         .from('partner_referral_bonuses')
         .select('id, bonus_percentage')
         .eq('referred_contract_id', contractId)
-        .eq('is_fast_start_bonus', false);
+        .eq('is_fast_start_bonus', false)
+        .eq('source_event', 'activation');
 
       if (existingBonuses?.length) {
         for (const bonus of existingBonuses) {
-          const newBonusValue = newAporte * (bonus.bonus_percentage / 100);
+          const baseAporte = newAporte - Number((contract as any).additional_aporte || 0);
+          const newBonusValue = baseAporte * (bonus.bonus_percentage / 100);
           await supabase
             .from('partner_referral_bonuses')
-            .update({ aporte_value: newAporte, bonus_value: newBonusValue })
+            .update({ aporte_value: baseAporte, bonus_value: newBonusValue })
             .eq('id', bonus.id);
         }
       }

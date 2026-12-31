@@ -26,6 +26,7 @@ interface PartnerPixPaymentModalProps {
     aporteValue: number;
     bonusBids: number;
   };
+  additionId?: string;
   intentId?: string;
   contractId?: string;
   onSuccess: () => void;
@@ -39,6 +40,7 @@ export const PartnerPixPaymentModal = ({
   paymentData, 
   planInfo,
   intentId,
+  additionId,
   contractId,
   onSuccess,
   isUpgrade = false,
@@ -46,7 +48,7 @@ export const PartnerPixPaymentModal = ({
 }: PartnerPixPaymentModalProps) => {
   const [copied, setCopied] = useState(false);
   const [checking, setChecking] = useState(false);
-  const [paymentStatus, setPaymentStatus] = useState<'pending' | 'approved' | 'failed'>('pending');
+  const [paymentStatus, setPaymentStatus] = useState<'pending' | 'approved' | 'failed' | 'review'>('pending');
   const { toast } = useToast();
   usePixAnnouncement(open, !!paymentData.pixCopyPaste);
 
@@ -63,7 +65,7 @@ export const PartnerPixPaymentModal = ({
 
     const channels: any[] = [];
 
-    if (isUpgrade && contractId) {
+    if (isUpgrade && contractId && !additionId) {
       // UPGRADE: monitor contract for plan change
       const channel = supabase
         .channel(`partner-upgrade-${contractId}-${Date.now()}`)
@@ -115,8 +117,13 @@ export const PartnerPixPaymentModal = ({
           body: checkBody
         });
 
+        if (additionId && checkResult?.status === 'review') { setPaymentStatus('review'); toast({title:'Pagamento em conferência',description:'Nenhum benefício foi liberado. Não faça outro PIX para esta compra.',variant:'destructive'}); return; }
         if (!checkError && checkResult?.status === 'paid' && (checkResult.processed || checkResult.already_processed)) {
-          handleApproved(isUpgrade ? 'Seu plano foi atualizado com sucesso.' : paymentData.externalReference?.startsWith('regularize:') ? 'Seu pagamento foi regularizado.' : 'Seu contrato de parceiro foi ativado com sucesso.');
+          handleApproved(additionId ? 'Seu plano adicional foi registrado na carteira.' : isUpgrade ? 'Seu plano foi atualizado com sucesso.' : paymentData.externalReference?.startsWith('regularize:') ? 'Seu pagamento foi regularizado.' : 'Seu contrato de parceiro foi ativado com sucesso.');
+        } else if (additionId) {
+          const {data: addition} = await supabase.from('partner_plan_additions').select('status,payment_id').eq('id',additionId).single();
+          if (addition?.status === 'review') { setPaymentStatus('review'); return; }
+          if (addition?.status === 'completed' && addition.payment_id === paymentData.paymentId) handleApproved('Seu plano adicional foi registrado na carteira.');
         } else {
           // Fallback: also check DB directly for status changes from webhook
           if (intentId) {
@@ -152,7 +159,7 @@ export const PartnerPixPaymentModal = ({
       clearInterval(pollingInterval);
       clearTimeout(timeoutId);
     };
-  }, [open, intentId, contractId, paymentStatus, onSuccess, onClose, toast, isUpgrade, previousPlanName, planInfo.name, paymentData.paymentId, paymentData.chargeId, paymentData.externalReference]);
+  }, [open, intentId, additionId, contractId, paymentStatus, onSuccess, onClose, toast, isUpgrade, previousPlanName, planInfo.name, paymentData.paymentId, paymentData.chargeId, paymentData.externalReference]);
 
   const handleApproved = (message: string) => {
     setPaymentStatus('approved');
@@ -195,9 +202,15 @@ export const PartnerPixPaymentModal = ({
         body: checkBody
       });
 
+      if (additionId && checkResult?.status === 'review') { setPaymentStatus('review'); toast({title:'Pagamento em conferência',description:'Nenhum benefício foi liberado. Não faça outro PIX para esta compra.',variant:'destructive'}); return; }
       if (!checkError && checkResult?.status === 'paid' && (checkResult.processed || checkResult.already_processed)) {
-        handleApproved(isUpgrade ? 'Seu plano foi atualizado com sucesso.' : paymentData.externalReference?.startsWith('regularize:') ? 'Seu pagamento foi regularizado.' : 'Seu contrato de parceiro foi ativado com sucesso.');
+        handleApproved(additionId ? 'Seu plano adicional foi registrado na carteira.' : isUpgrade ? 'Seu plano foi atualizado com sucesso.' : paymentData.externalReference?.startsWith('regularize:') ? 'Seu pagamento foi regularizado.' : 'Seu contrato de parceiro foi ativado com sucesso.');
       } else {
+        if (additionId) {
+          const {data: addition} = await supabase.from('partner_plan_additions').select('status,payment_id').eq('id',additionId).single();
+          if (addition?.status === 'review') { setPaymentStatus('review'); return; }
+          if (addition?.status === 'completed' && addition.payment_id === paymentData.paymentId) { handleApproved('Seu plano adicional foi registrado na carteira.'); return; }
+        }
         toast({ title: "Pagamento ainda pendente", description: "Aguarde a confirmação do seu banco.", variant: "default" });
       }
     } catch (error) {
@@ -217,7 +230,7 @@ export const PartnerPixPaymentModal = ({
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle className="text-center">
-            {isUpgrade ? 'Pagamento PIX - Upgrade de Plano' : 'Pagamento PIX - Parceria'}
+            {additionId ? 'Pagamento PIX - Plano adicional' : isUpgrade ? 'Pagamento PIX - Upgrade de Plano' : 'Pagamento PIX - Parceria'}
           </DialogTitle>
         </DialogHeader>
 
@@ -232,7 +245,7 @@ export const PartnerPixPaymentModal = ({
               <p className="text-2xl font-bold text-primary">{formatPrice(planInfo.aporteValue)}</p>
               <div className="space-y-1">
                 <Badge variant="secondary" className="text-xs">
-                  {isUpgrade ? 'Diferença para upgrade' : 'Aporte para participação'}
+                  {additionId ? 'Valor do plano adicional' : isUpgrade ? 'Diferença para upgrade' : 'Aporte para participação'}
                 </Badge>
                 {planInfo.bonusBids > 0 && (
                   <div className="flex items-center justify-center gap-1 text-xs text-amber-600">
@@ -325,7 +338,7 @@ export const PartnerPixPaymentModal = ({
                 <Check className="w-12 h-12 mx-auto mb-2" />
                 <p className="font-semibold">Pagamento aprovado!</p>
                 <p className="text-sm">
-                  {isUpgrade 
+                  {additionId ? 'Seu plano adicional foi registrado na carteira.' : isUpgrade 
                     ? 'Seu plano foi atualizado com sucesso.' 
                     : 'Seu contrato de parceiro foi ativado.'
                   }
@@ -338,6 +351,12 @@ export const PartnerPixPaymentModal = ({
               </div>
             </div>
           )}
+
+          {paymentStatus === 'review' && <div className="text-center space-y-4" role="status">
+            <p className="font-semibold">Pagamento em conferência</p>
+            <p className="text-sm">Nenhum benefício foi liberado. Não faça outro PIX para esta compra. Entre em contato com a plataforma para conferir este pagamento.</p>
+            <Button onClick={onClose} variant="outline" className="w-full">Fechar</Button>
+          </div>}
 
           {paymentStatus === 'failed' && (
             <div className="text-center space-y-4">

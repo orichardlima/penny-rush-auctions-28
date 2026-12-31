@@ -41,6 +41,7 @@ import PartnerReferralSection from './PartnerReferralSection';
 import PartnerEarlyTerminationDialog from './PartnerEarlyTerminationDialog';
 import PartnerWithdrawalSection from './PartnerWithdrawalSection';
 import PartnerUpgradeDialog from './PartnerUpgradeDialog';
+import PartnerAddPlanDialog from './PartnerAddPlanDialog';
 import { PartnerBadge } from './PartnerBadge';
 import { PartnerCareerRankBadge } from './PartnerCareerRankBadge';
 import { usePartnerReferrals } from '@/hooks/usePartnerReferrals';
@@ -82,6 +83,17 @@ const PartnerDashboard: React.FC<PartnerDashboardProps> = ({ preselectedPlanId }
     refreshData 
   } = usePartnerContract();
   
+  const additionsQuery = useQuery({
+    queryKey: ['partner-plan-additions', contract?.id],
+    enabled: !!contract?.id,
+    queryFn: async () => {
+      const { data, error } = await supabase.from('partner_plan_additions')
+        .select('id,selected_plan_name,selected_cotas,amount,status,confirmed_at')
+        .eq('partner_contract_id', contract!.id).eq('status','completed').order('confirmed_at', {ascending:false});
+      if (error) throw error;
+      return data || [];
+    }
+  });
   const { getSettingValue } = useSystemSettings();
   const { fetchPendingRequest } = usePartnerEarlyTermination();
   const { totalPoints, loading: referralLoading } = usePartnerReferrals();
@@ -255,6 +267,7 @@ const PartnerDashboard: React.FC<PartnerDashboardProps> = ({ preselectedPlanId }
     setUpgradePaymentModalOpen(false);
     setUpgradePaymentData(null);
     refreshData();
+    additionsQuery.refetch();
   };
 
   // Regularização de pagamento
@@ -718,7 +731,8 @@ const PartnerDashboard: React.FC<PartnerDashboardProps> = ({ preselectedPlanId }
             <p className="text-muted-foreground">Acompanhe sua participação e repasses</p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
+          <PartnerAddPlanDialog contract={contract} plans={plans} onPaymentData={handleUpgradePaymentData} />
           {canUpgrade() && contract.financial_status === 'paid' && (
             <PartnerUpgradeDialog
               contract={contract}
@@ -729,7 +743,7 @@ const PartnerDashboard: React.FC<PartnerDashboardProps> = ({ preselectedPlanId }
               submitting={submitting}
             />
           )}
-          <Button variant="outline" onClick={refreshData}>
+          <Button variant="outline" onClick={() => { refreshData(); additionsQuery.refetch(); }}>
             <RefreshCw className="h-4 w-4 mr-2" />
             Atualizar
           </Button>
@@ -1356,6 +1370,11 @@ const PartnerDashboard: React.FC<PartnerDashboardProps> = ({ preselectedPlanId }
         </AlertDescription>
       </Alert>
 
+      {(additionsQuery.data?.length > 0 || additionsQuery.isError) && <Card>
+        <CardHeader><CardTitle>Planos adicionais na carteira</CardTitle><CardDescription>Compras somadas ao aporte, mantendo seu plano atual.</CardDescription></CardHeader>
+        <CardContent>{additionsQuery.isError ? <p role="alert">Não foi possível carregar os adicionais. Atualize para tentar novamente.</p> : <ul className="space-y-2">{additionsQuery.data?.map(a=><li key={a.id} className="flex flex-wrap justify-between gap-2 border-b pb-2"><span>{a.selected_plan_name} — {a.selected_cotas} cota{a.selected_cotas>1?'s':''}</span><span>{new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(a.amount))} · {a.confirmed_at ? new Date(a.confirmed_at).toLocaleDateString('pt-BR') : ''}</span></li>)}</ul>}</CardContent>
+      </Card>}
+
       {/* Modal de Pagamento PIX para Upgrade */}
       {upgradePaymentData && (
         <PartnerPixPaymentModal
@@ -1372,13 +1391,14 @@ const PartnerDashboard: React.FC<PartnerDashboardProps> = ({ preselectedPlanId }
             pixCopyPaste: upgradePaymentData.pixCopyPaste
           }}
           planInfo={{
-            name: `Upgrade: ${upgradePaymentData.previousPlanName} → ${upgradePaymentData.newPlanName}`,
+            name: upgradePaymentData.isAddition ? `Adicional: ${upgradePaymentData.selectedPlanName}` : `Upgrade: ${upgradePaymentData.previousPlanName} → ${upgradePaymentData.newPlanName}`,
             aporteValue: upgradePaymentData.differenceToPay,
             bonusBids: 0
           }}
           contractId={upgradePaymentData.contractId}
           onSuccess={handleUpgradePaymentSuccess}
           isUpgrade={true}
+          additionId={upgradePaymentData.additionId}
           previousPlanName={upgradePaymentData.previousPlanName}
         />
       )}

@@ -4747,6 +4747,10 @@ export type Database = {
       }
       partner_contracts: {
         Row: {
+          additional_aporte: number
+          additional_bonus_bids: number
+          additional_total_cap: number
+          additional_weekly_cap: number
           aporte_value: number
           available_balance: number
           bank_details: Json | null
@@ -4781,6 +4785,10 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          additional_aporte?: number
+          additional_bonus_bids?: number
+          additional_total_cap?: number
+          additional_weekly_cap?: number
           aporte_value: number
           available_balance?: number
           bank_details?: Json | null
@@ -4814,6 +4822,10 @@ export type Database = {
           weekly_cap: number
         }
         Update: {
+          additional_aporte?: number
+          additional_bonus_bids?: number
+          additional_total_cap?: number
+          additional_weekly_cap?: number
           aporte_value?: number
           available_balance?: number
           bank_details?: Json | null
@@ -5616,6 +5628,79 @@ export type Database = {
           },
         ]
       }
+      partner_plan_additions: {
+        Row: {
+          amount: number
+          confirmed_at: string | null
+          created_at: string
+          current_plan_name: string
+          expires_at: string
+          id: string
+          partner_contract_id: string
+          payment_id: string | null
+          provider: string | null
+          selected_cotas: number
+          selected_plan_id: string
+          selected_plan_name: string
+          snapshot: NonNullable<Json>
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          confirmed_at?: string | null
+          created_at?: string
+          current_plan_name: string
+          expires_at?: string
+          id?: string
+          partner_contract_id: string
+          payment_id?: string | null
+          provider?: string | null
+          selected_cotas: number
+          selected_plan_id: string
+          selected_plan_name: string
+          snapshot: NonNullable<Json>
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          confirmed_at?: string | null
+          created_at?: string
+          current_plan_name?: string
+          expires_at?: string
+          id?: string
+          partner_contract_id?: string
+          payment_id?: string | null
+          provider?: string | null
+          selected_cotas?: number
+          selected_plan_id?: string
+          selected_plan_name?: string
+          snapshot?: NonNullable<Json>
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_plan_additions_partner_contract_id_fkey"
+            columns: ["partner_contract_id"]
+            isOneToOne: false
+            referencedRelation: "partner_contracts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_plan_additions_selected_plan_id_fkey"
+            columns: ["selected_plan_id"]
+            isOneToOne: false
+            referencedRelation: "partner_plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       partner_plans: {
         Row: {
           aporte_value: number
@@ -5903,6 +5988,7 @@ export type Database = {
       }
       partner_upgrades: {
         Row: {
+          addition_id: string | null
           created_at: string
           difference_paid: number
           id: string
@@ -5920,6 +6006,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          addition_id?: string | null
           created_at?: string
           difference_paid: number
           id?: string
@@ -5936,6 +6023,7 @@ export type Database = {
           total_received_at_upgrade?: number
         }
         Update: {
+          addition_id?: string | null
           created_at?: string
           difference_paid?: number
           id?: string
@@ -5952,6 +6040,13 @@ export type Database = {
           total_received_at_upgrade?: number
         }
         Relationships: [
+          {
+            foreignKeyName: "partner_upgrades_addition_id_fkey"
+            columns: ["addition_id"]
+            isOneToOne: false
+            referencedRelation: "partner_plan_additions"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "partner_upgrades_partner_contract_id_fkey"
             columns: ["partner_contract_id"]
@@ -8244,6 +8339,16 @@ export type Database = {
         }
         Returns: undefined
       }
+      _cajupay_apply_paid_without_additions: {
+        Args: {
+          p_amount: number
+          p_charge_id: string
+          p_confirmed_at?: string
+          p_cpf: string
+          p_tx_id: string
+        }
+        Returns: Json
+      }
       _check_contract_version_status_impl: {
         Args: { p_user_id?: string }
         Returns: Json
@@ -8378,6 +8483,26 @@ export type Database = {
       }
       _is_valid_cnpj: { Args: { p: string }; Returns: boolean }
       _is_valid_cpf: { Args: { p: string }; Returns: boolean }
+      _magenpay_apply_paid_without_additions: {
+        Args: {
+          p_amount: number
+          p_charge_id: string
+          p_confirmed_at?: string
+          p_cpf: string
+          p_tx_id: string
+        }
+        Returns: Json
+      }
+      _mercadopago_apply_paid_without_additions: {
+        Args: {
+          p_amount: number
+          p_charge_id: string
+          p_confirmed_at?: string
+          p_cpf: string
+          p_tx_id: string
+        }
+        Returns: Json
+      }
       _points_ensure_wallet: { Args: { p_user: string }; Returns: undefined }
       _preview_binary_cycle_closure_impl: {
         Args: Record<PropertyKey, never>
@@ -9853,6 +9978,21 @@ export type Database = {
         Returns: string
       }
       panic_tick_loop: { Args: Record<PropertyKey, never>; Returns: undefined }
+      partner_apply_plan_addition: {
+        Args: {
+          p_addition_id: string
+          p_amount: number
+          p_charge_id?: string
+          p_cpf: string
+          p_provider: string
+          p_tx_id: string
+        }
+        Returns: Json
+      }
+      partner_cancel_plan_addition: {
+        Args: { p_addition_id: string; p_user_id: string }
+        Returns: undefined
+      }
       partner_check_leave_eligibility: {
         Args: { p_contract_id: string }
         Returns: Json
@@ -9860,6 +10000,38 @@ export type Database = {
       partner_choose_new_sponsor: {
         Args: { p_contract_id: string; p_new_sponsor_user_id: string }
         Returns: Json
+      }
+      partner_create_plan_addition: {
+        Args: {
+          p_contract_id: string
+          p_cotas: number
+          p_plan_id: string
+          p_user_id: string
+        }
+        Returns: {
+          amount: number
+          confirmed_at: string | null
+          created_at: string
+          current_plan_name: string
+          expires_at: string
+          id: string
+          partner_contract_id: string
+          payment_id: string | null
+          provider: string | null
+          selected_cotas: number
+          selected_plan_id: string
+          selected_plan_name: string
+          snapshot: NonNullable<Json>
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "partner_plan_additions"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       partner_credit_available: { Args: { _user_id: string }; Returns: number }
       partner_credit_is_blocked: {
@@ -9910,6 +10082,16 @@ export type Database = {
       }
       partner_leave_sponsor_network: {
         Args: { p_contract_id: string; p_ip?: string; p_reason?: string }
+        Returns: Json
+      }
+      partner_mark_addition_review: {
+        Args: {
+          p_addition_id: string
+          p_amount: number
+          p_charge_id: string
+          p_provider: string
+          p_tx_id: string
+        }
         Returns: Json
       }
       partner_preview_leave_network: {

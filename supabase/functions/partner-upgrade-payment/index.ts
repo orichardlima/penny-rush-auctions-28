@@ -29,7 +29,14 @@ serve(async (req) => {
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
 
     const supabase = createClient(supabaseUrl, supabaseServiceKey)
-    const { contractId, newPlanId, upgradeCotas, userId, userEmail, userName, userCpf }: PartnerUpgradePaymentRequest = await req.json()
+    const { contractId, newPlanId, upgradeCotas }: PartnerUpgradePaymentRequest = await req.json()
+    const authorization = req.headers.get('Authorization') || ''
+    const { data: auth, error: authError } = await supabase.auth.getUser(authorization.replace(/^Bearer /, ''))
+    if (authError || !auth.user) return new Response(JSON.stringify({error:'Sessão inválida'}),{status:401,headers:{...corsHeaders,'Content-Type':'application/json'}})
+    const userId=auth.user.id, userEmail=auth.user.email || ''
+    const {data: profile} = await supabase.from('profiles').select('cpf,full_name,profile_complete,is_blocked').eq('user_id',userId).single()
+    if (!profile?.profile_complete || profile.is_blocked) return new Response(JSON.stringify({error:'Perfil incompleto ou bloqueado'}),{status:403,headers:{...corsHeaders,'Content-Type':'application/json'}})
+    const userName=profile.full_name, userCpf=profile.cpf
 
     if (!userCpf) {
       return new Response(
@@ -112,7 +119,7 @@ async function processCotasUpgrade(supabase: any, contract: any, upgradeCotas: n
     )
   }
 
-  if (upgradeCotas > (currentPlan.max_cotas || 1)) {
+  if (upgradeCotas > (currentPlan.max_cotas || 1) || currentPlan.aporte_value * upgradeCotas + Number(contract.additional_aporte || 0) > currentPlan.aporte_value * (currentPlan.max_cotas || 1)) {
     return new Response(
       JSON.stringify({ error: `O plano ${currentPlan.display_name} permite no máximo ${currentPlan.max_cotas} cotas` }),
       { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
@@ -132,9 +139,9 @@ async function processCotasUpgrade(supabase: any, contract: any, upgradeCotas: n
     payerDocument: userCpf
   })
 
-  const newAporteValue = currentPlan.aporte_value * upgradeCotas
+  const newAporteValue = currentPlan.aporte_value * upgradeCotas + Number(contract.additional_aporte || 0)
   const newTotalCap = Number(contract.total_cap) + Number(currentPlan.total_cap) * cotasDiff
-  const newWeeklyCap = currentPlan.weekly_cap * upgradeCotas
+  const newWeeklyCap = currentPlan.weekly_cap * upgradeCotas + Number(contract.additional_weekly_cap || 0)
 
   const response = {
     paymentId: depositResult.transactionId,
@@ -176,14 +183,14 @@ async function processPlanUpgrade(supabase: any, contract: any, newPlanId: strin
     )
   }
 
-  if (newPlan.aporte_value <= contract.aporte_value) {
+  if (newPlan.aporte_value <= contract.aporte_value - Number(contract.additional_aporte || 0)) {
     return new Response(
       JSON.stringify({ error: 'Só é possível fazer upgrade para um plano superior' }),
       { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     )
   }
 
-  const differenceToPay = newPlan.aporte_value - contract.aporte_value
+  const differenceToPay = newPlan.aporte_value - (contract.aporte_value - Number(contract.additional_aporte || 0))
   const externalReference = `upgrade:${contract.id}:${newPlanId}`
 
   const depositResult = await createDeposit(supabase, {
@@ -205,9 +212,9 @@ async function processPlanUpgrade(supabase: any, contract: any, newPlanId: strin
     previousPlanName: contract.plan_name,
     newPlanName: newPlan.display_name,
     differenceToPay: differenceToPay,
-    newAporteValue: newPlan.aporte_value,
-    newTotalCap: newPlan.total_cap,
-    newWeeklyCap: newPlan.weekly_cap
+    newAporteValue: newPlan.aporte_value + Number(contract.additional_aporte || 0),
+    newTotalCap: newPlan.total_cap + Number(contract.additional_total_cap || 0),
+    newWeeklyCap: newPlan.weekly_cap + Number(contract.additional_weekly_cap || 0)
   }
 
   console.log('✅ Partner upgrade payment response ready')

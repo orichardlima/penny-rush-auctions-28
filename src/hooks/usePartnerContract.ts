@@ -50,12 +50,19 @@ export interface PartnerUpgradePaymentData {
   newAporteValue: number;
   newTotalCap: number;
   newWeeklyCap: number;
+  isAddition?: boolean;
+  additionId?: string;
+  selectedPlanName?: string;
   isCotasUpgrade?: boolean;
   previousCotas?: number;
   newCotas?: number;
 }
 
 export interface PartnerContract {
+  additional_aporte?: number;
+  additional_weekly_cap?: number;
+  additional_total_cap?: number;
+  additional_bonus_bids?: number;
   id: string;
   user_id: string;
   plan_name: string;
@@ -217,6 +224,10 @@ export const usePartnerContract = () => {
         referred_by_user_id: data.referred_by_user_id,
         referral_code: data.referral_code,
         cotas: data.cotas || 1,
+        additional_aporte: Number(data.additional_aporte || 0),
+        additional_weekly_cap: Number(data.additional_weekly_cap || 0),
+        additional_total_cap: Number(data.additional_total_cap || 0),
+        additional_bonus_bids: Number(data.additional_bonus_bids || 0),
         sponsor_name: sponsorName,
         sponsor_plan_name: sponsorPlanName,
         // Campos de pagamento PIX
@@ -381,7 +392,7 @@ export const usePartnerContract = () => {
     }
 
     // Validação 1: Apenas planos superiores
-    if (newPlan.aporte_value <= contract.aporte_value) {
+    if (newPlan.aporte_value <= contract.aporte_value - (contract.additional_aporte || 0)) {
       toast({
         variant: "destructive",
         title: "Upgrade inválido",
@@ -567,7 +578,7 @@ export const usePartnerContract = () => {
 
   const getAvailableUpgrades = useCallback(() => {
     if (!contract) return [];
-    return plans.filter(p => p.aporte_value > contract.aporte_value);
+    return plans.filter(p => p.aporte_value > contract.aporte_value - (contract.additional_aporte || 0));
   }, [contract, plans]);
 
   const canUpgrade = useCallback(() => {

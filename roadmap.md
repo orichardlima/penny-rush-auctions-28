@@ -268,3 +268,8 @@
 - [ ] Richard: verificar showdelances.com na Resend e configurar SMTP no Supabase (host smtp.resend.com, porta 465, usuário resend, senha = chave re_..., remetente no domínio verificado).
 - [ ] Richard: adicionar https://showdelances.com/auth em Authentication → URL Configuration → Redirect URLs.
 - [ ] Após o domínio verificado: trocar o remetente do e-mail de boas-vindas (hoje noreply@resend.dev) com autorização do Richard.
+
+# Planos adicionais — 31/12
+- [ ] Solicitação e confirmação atômica seguras, benefícios proporcionais e preservação dos upgrades posteriores.
+- [ ] Seleção de plano adicional, PIX e histórico no painel sem substituir o plano atual.
+- [ ] Compatibilidade dos repasses e documentos; testes, revisão e validação visual sem pagamentos reais.
