@@ -1,7 +1,7 @@
-# Acrescentar aporte ao contrato atual
+# Comprar planos adicionais mantendo o plano atual
 
 ## Objetivo
-Permitir que o parceiro acrescente R$ 50 mil a um contrato de R$ 300 mil, passando a R$ 350 mil no mesmo contrato e no mesmo plano. O acréscimo segue as proporções do plano atual, preservando todos os créditos anteriores.
+Permitir selecionar qualquer plano disponível como compra adicional, inclusive um plano menor, mantendo o plano atual e preservando os créditos anteriores. Exemplo: manter R$ 100 mil e adquirir Diamond de R$ 25 mil, somando R$ 125 mil na carteira. Manter também o upgrade tradicional para um plano maior. A regra dos ganhos do plano adicional aguarda confirmação após esta mudança de escopo.
 
 ## Situação verificada
 - A compra normal em `partner-payment` recusa quem já tem contrato ativo.
@@ -12,11 +12,14 @@ Permitir que o parceiro acrescente R$ 50 mil a um contrato de R$ 300 mil, passan
 - A função de propagação de pontos consultada arredonda o aporte para cotas inteiras. Ela também referencia `binary_points`, coluna que a consulta aos planos recusou. Validar o caminho efetivamente usado antes de adaptar os pontos do acréscimo; não pressupor que esse caminho funciona hoje.
 
 ## Experiência do parceiro
-1. Acrescentar a opção **Adicionar aporte** junto às opções de aumento do contrato, sem remover as existentes.
-2. Permitir informar o valor adicional, em reais, sem exigir uma cota inteira.
+1. Acrescentar a opção **Adicionar plano** junto às opções de aumento do contrato, sem remover as existentes.
+2. Exibir os planos ativos disponíveis para compra adicional, inclusive os menores que o atual, com seleção de cotas do plano escolhido conforme seus limites. Não oferecer aporte livre nesta proposta.
 3. Mostrar antes do pagamento: aporte atual, valor adicional, novo aporte, aumento do teto, novo teto e novo limite semanal. Deixar claro que créditos anteriores permanecem contabilizados.
 4. Cobrar somente o valor adicional por PIX. Atualizar o contrato apenas depois da confirmação autenticada do pagamento.
 5. Mostrar o acréscimo no histórico e atualizar os indicadores do mesmo contrato, sem criar outro contrato nem mudar a posição na rede.
+
+## Definição pendente
+Confirmar se o plano adicional segue suas próprias regras ou as proporções do plano maior, conforme a escolha anterior. As fórmulas abaixo eram da proposta de aporte livre e serão ajustadas após essa confirmação. Não implementar antes de revisar esta seção.
 
 ## Regras financeiras
 - Usar as proporções do plano atual para o novo valor; não aplicar as regras do Diamond de R$ 25 mil a um contrato Diamond 2 ou Diamond 3.
