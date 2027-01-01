@@ -270,6 +270,7 @@
 - [ ] Após o domínio verificado: trocar o remetente do e-mail de boas-vindas (hoje noreply@resend.dev) com autorização do Richard.
 
 # Planos adicionais — 31/12
-- [ ] Solicitação e confirmação atômica seguras, benefícios proporcionais e preservação dos upgrades posteriores.
-- [ ] Seleção de plano adicional, PIX e histórico no painel sem substituir o plano atual.
-- [ ] Compatibilidade dos repasses e documentos; testes, revisão e validação visual sem pagamentos reais.
+- [x] Solicitação e confirmação atômica seguras, benefícios proporcionais e preservação dos upgrades posteriores; expiração/desistência e pagamentos tardios em conferência.
+- [x] Seleção de qualquer plano elegível como adicional, PIX e histórico no painel sem substituir o plano atual; tela validada com dados fictícios em computador e celular.
+- [x] Totais e documentos existentes usam o aporte acumulado; histórico preserva datas, fechamento não rende adicionais antes da confirmação. Revisão: dois alertas altos corrigidos; 28 testes e 7 verificações de navegador aprovados; acesso sem sessão recusado (401), dados de clientes intactos.
+- [ ] Publicar a tela e validar uma compra PIX real com o parceiro — aguardam publicação e pagamento autorizado por Richard; testes usaram apenas dados fictícios.

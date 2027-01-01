@@ -15,7 +15,7 @@ const currency = (n: number) => new Intl.NumberFormat('pt-BR', {style:'currency'
 export default function PartnerAddPlanDialog({contract,plans,onPaymentData}:{contract:PartnerContract;plans:PartnerPlan[];onPaymentData:(data:PartnerUpgradePaymentData)=>void}) {
   const [open,setOpen]=useState(false), [planId,setPlanId]=useState(''), [cotas,setCotas]=useState(1);
   const {toast}=useToast();
-  const pendingQuery=useQuery({queryKey:['pending-plan-addition',contract.id],enabled:open,queryFn:async()=>{
+  const pendingQuery=useQuery({queryKey:['pending-plan-addition',contract.id],enabled:open,staleTime:0,queryFn:async()=>{
     const {data,error}=await supabase.from('partner_plan_additions').select('id,selected_plan_id,selected_cotas,expires_at').eq('partner_contract_id',contract.id).eq('status','pending').gt('expires_at',new Date().toISOString()).order('created_at',{ascending:false}).limit(1).maybeSingle();
     if(error) throw error;return data;
   }});
